@@ -1,0 +1,26 @@
+{
+ "day": "2026-12-01",
+ "half_spread_1dte": {
+  "QQQ": 0.01,
+  "SPY": 0.01,
+  "IWM": 0.005
+ },
+ "half_spread_0dte": {
+  "QQQ": 0.005,
+  "SPY": 0.005,
+  "IWM": 0.005
+ },
+ "warmup_days": [
+  "2026-11-25",
+  "2026-11-30"
+ ],
+ "runs": [
+  "1dte_bars_cap",
+  "0dte_bars_cap",
+  "1dte_bars_nocap",
+  "0dte_bars_nocap",
+  "0dte_bars_nocap_1dte_spread",
+  "1dte_realquotes_cap"
+ ],
+ "generated_at": "2026-12-01T13:11:21.266216-05:00"
+}

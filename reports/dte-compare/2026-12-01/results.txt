@@ -1,0 +1,37 @@
+0 DTE vs 1 DTE, new-code engine, 2026-12-01. Webull data only.
+Fill model (bar runs): option 1-min bar close -/+ half-spread; buy at ask, sell at bid.
+Measured half-spreads (median of paired 0/1 DTE ATM snapshots, 5 taken 13:06-13:11 ET):
+  1 DTE {'QQQ': 0.01, 'SPY': 0.01, 'IWM': 0.005}   0 DTE {'QQQ': 0.005, 'SPY': 0.005, 'IWM': 0.005}
+Option bars on hand: 0 DTE 74 contracts, 1 DTE 74 contracts
+
+run                            trades       P&L  wins      avg  blocked
+1dte_bars_cap                       9     +2290     5   +254.4  {'LOSS_ROOM': 66}
+0dte_bars_cap                       9     +2180     5   +242.2  {'LOSS_ROOM': 66}
+1dte_bars_nocap                    19     +4526    12   +238.2  
+0dte_bars_nocap                    19     +4266    12   +224.5  
+0dte_bars_nocap_1dte_spread        19     +4036    12   +212.4  
+1dte_realquotes_cap                 5      +770     3   +154.0  {'LOSS_ROOM': 68}
+
+Per trade, cap off (same signals; 0 DTE vs 1 DTE contract):
+bot        entry-exit   1DTE contract          in/out           P&L | 0DTE contract          in/out           P&L
+QQQ-VWAP   09:33-09:35  QQQ261202C00662000     4.96/4.24     -720.0 | QQQ261201C00662000     2.92/2.12     -800.0
+SPY-VWAP   09:33-09:36  SPY261202C00736000     3.7/3.11      -590.0 | SPY261201C00736000     2.3/1.71      -590.0
+IWM-VWAP   09:50-09:52  IWM261202C00274000     1.55/1.33     -220.0 | IWM261201C00274000     1.06/0.84     -220.0
+QQQ-VWAP   09:45-10:01  QQQ261202C00662000     4.72/6.03     1310.0 | QQQ261201C00662000     2.6/3.93      1330.0
+QQQ-RANGE  09:46-10:01  QQQ261202C00663000     4.37/5.38     1010.0 | QQQ261201C00663000     2.26/3.27     1010.0
+SPY-VWAP   09:45-10:01  SPY261202C00736000     3.61/3.87      260.0 | SPY261201C00736000     2.17/2.43      260.0
+SPY-RANGE  09:51-10:01  SPY261202C00737000     3.48/3.28     -200.0 | SPY261201C00737000     2.09/1.85     -240.0
+IWM-RANGE  10:01-10:02  IWM261202P00274000     1.36/1.21     -150.0 | IWM261201P00274000     0.93/0.72     -210.0
+QQQ-VWAP   10:06-10:14  QQQ261202C00663000     4.64/4.0      -640.0 | QQQ261201C00663000     2.5/1.88      -620.0
+SPY-VWAP   10:10-10:19  SPY261202P00736000     3.43/3.78      350.0 | SPY261201P00736000     2.02/2.29      270.0
+SPY-RANGE  10:15-10:19  SPY261202P00734000     3.62/2.89     -730.0 | SPY261201P00734000     2.11/1.44     -670.0
+IWM-EMA50  10:05-10:20  IWM261202P00273000     1.07/1.33      156.0 | IWM261201P00273000     0.62/0.78       96.0
+IWM-RANGE  10:04-10:20  IWM261202P00273000     1.05/1.33      280.0 | IWM261201P00273000     0.58/0.78      200.0
+IWM-VWAP   10:29-10:59  IWM261202C00274000     1.07/2.08     1010.0 | IWM261201C00274000     0.56/1.54      980.0
+IWM-EMA50  10:30-10:59  IWM261202C00274000     1.16/2.08      460.0 | IWM261201C00274000     0.6/1.54       470.0
+IWM-RANGE  10:47-10:59  IWM261202C00275000     1.26/1.4       140.0 | IWM261201C00275000     0.68/0.79      110.0
+SPY-VWAP   10:33-11:00  SPY261202C00737000     3.18/4.0       820.0 | SPY261201C00737000     1.62/2.46      840.0
+SPY-RANGE  10:38-11:00  SPY261202C00737000     3.19/4.0       810.0 | SPY261201C00737000     1.59/2.46      870.0
+QQQ-VWAP   10:33-11:01  QQQ261202C00664000     4.6/5.77      1170.0 | QQQ261201C00664000     2.31/3.49     1180.0
+
+Caveat: one day. Spreads measured in the afternoon, entries are before 11:00 ET. Not evidence of an edge either way.
