@@ -1,0 +1,736 @@
+{
+ "generated": "2026-12-10T08:20:20",
+ "eras": [
+  "A 10-09..10-27 pre-5m-EMA50",
+  "B 10-28..11-05 5m EMA50",
+  "C 11-06..11-10 trend filter, 11:00 cutoff, loss cap",
+  "D 11-11..now V2 trail (main only)"
+ ],
+ "shared_days": [
+  "2026-10-29",
+  "2026-10-30",
+  "2026-11-02",
+  "2026-11-03",
+  "2026-11-04",
+  "2026-11-05",
+  "2026-11-06",
+  "2026-11-09",
+  "2026-11-10",
+  "2026-11-11",
+  "2026-11-12",
+  "2026-11-13",
+  "2026-11-16",
+  "2026-11-17",
+  "2026-11-18",
+  "2026-11-19",
+  "2026-11-20",
+  "2026-11-23",
+  "2026-11-24",
+  "2026-11-25",
+  "2026-11-30",
+  "2026-12-01",
+  "2026-12-03",
+  "2026-12-04",
+  "2026-12-07",
+  "2026-12-08",
+  "2026-12-09",
+  "2026-12-10"
+ ],
+ "follow_through": {
+  "all": {
+   "n": 1023,
+   "no_follow": 341,
+   "no_follow_pct": 33.3,
+   "no_follow_net": -103316
+  },
+  "era D main": {
+   "n": 148,
+   "no_follow": 49,
+   "no_follow_pct": 33.1,
+   "no_follow_net": -22853
+  },
+  "era D ema5": {
+   "n": 170,
+   "no_follow": 56,
+   "no_follow_pct": 32.9,
+   "no_follow_net": -26953
+  }
+ },
+ "tables": [
+  {
+   "name": "By rule era (both engines pooled)",
+   "rows": [
+    {
+     "n": 392,
+     "net": -8530,
+     "per_trade": -21.8,
+     "t": -1.33,
+     "win_pct": 37.8,
+     "avg_win": 305,
+     "avg_loss": -220,
+     "breakeven_win_pct": 41.9,
+     "worst": -940,
+     "key": "A 10-09..10-27 pre-5m-EMA50"
+    },
+    {
+     "n": 239,
+     "net": -1780,
+     "per_trade": -7.4,
+     "t": -0.22,
+     "win_pct": 38.9,
+     "avg_win": 488,
+     "avg_loss": -323,
+     "breakeven_win_pct": 39.8,
+     "worst": -1900,
+     "key": "B 10-28..11-05 5m EMA50"
+    },
+    {
+     "n": 74,
+     "net": -12504,
+     "per_trade": -169.0,
+     "t": -2.29,
+     "win_pct": 32.4,
+     "avg_win": 557,
+     "avg_loss": -517,
+     "breakeven_win_pct": 48.2,
+     "worst": -1950,
+     "key": "C 11-06..11-10 trend filter, 11:00 cutoff, loss cap"
+    },
+    {
+     "n": 318,
+     "net": -3763,
+     "per_trade": -11.8,
+     "t": -0.25,
+     "win_pct": 36.8,
+     "avg_win": 816,
+     "avg_loss": -494,
+     "breakeven_win_pct": 37.7,
+     "worst": -1690,
+     "key": "D 11-11..now V2 trail (main only)"
+    }
+   ]
+  },
+  {
+   "name": "Era D by engine (main = V2 trail, ema5 = V1 2-ATR target)",
+   "rows": [
+    {
+     "n": 170,
+     "net": -2636,
+     "per_trade": -15.5,
+     "t": -0.24,
+     "win_pct": 38.2,
+     "avg_win": 840,
+     "avg_loss": -545,
+     "breakeven_win_pct": 39.4,
+     "worst": -1690,
+     "key": "ema5"
+    },
+    {
+     "n": 148,
+     "net": -1127,
+     "per_trade": -7.6,
+     "t": -0.11,
+     "win_pct": 35.1,
+     "avg_win": 786,
+     "avg_loss": -437,
+     "breakeven_win_pct": 35.8,
+     "worst": -1360,
+     "key": "main"
+    }
+   ]
+  },
+  {
+   "name": "Era D main (V2) by bot",
+   "rows": [
+    {
+     "n": 11,
+     "net": -716,
+     "per_trade": -65.1,
+     "t": -0.99,
+     "win_pct": 18.2,
+     "avg_win": 345,
+     "avg_loss": -156,
+     "breakeven_win_pct": 31.2,
+     "worst": -250,
+     "key": "IWM-EMA50"
+    },
+    {
+     "n": 20,
+     "net": -1290,
+     "per_trade": -64.5,
+     "t": -0.87,
+     "win_pct": 25.0,
+     "avg_win": 322,
+     "avg_loss": -193,
+     "breakeven_win_pct": 37.5,
+     "worst": -460,
+     "key": "IWM-RANGE"
+    },
+    {
+     "n": 20,
+     "net": 120,
+     "per_trade": 6.0,
+     "t": 0.09,
+     "win_pct": 50.0,
+     "avg_win": 278,
+     "avg_loss": -266,
+     "breakeven_win_pct": 48.9,
+     "worst": -450,
+     "key": "IWM-VWAP"
+    },
+    {
+     "n": 6,
+     "net": -1570,
+     "per_trade": -261.7,
+     "t": -1.59,
+     "win_pct": 33.3,
+     "avg_win": 145,
+     "avg_loss": -465,
+     "breakeven_win_pct": 76.2,
+     "worst": -770,
+     "key": "QQQ-EMA50"
+    },
+    {
+     "n": 31,
+     "net": 4630,
+     "per_trade": 149.4,
+     "t": 0.63,
+     "win_pct": 38.7,
+     "avg_win": 1337,
+     "avg_loss": -601,
+     "breakeven_win_pct": 31.0,
+     "worst": -1250,
+     "key": "QQQ-RANGE"
+    },
+    {
+     "n": 30,
+     "net": 1360,
+     "per_trade": 45.3,
+     "t": 0.22,
+     "win_pct": 36.7,
+     "avg_win": 1241,
+     "avg_loss": -647,
+     "breakeven_win_pct": 34.3,
+     "worst": -1210,
+     "key": "QQQ-VWAP"
+    },
+    {
+     "n": 3,
+     "net": 409,
+     "per_trade": 136.3,
+     "t": 0.49,
+     "win_pct": 66.7,
+     "avg_win": 346,
+     "avg_loss": -284,
+     "breakeven_win_pct": 45.0,
+     "worst": -284,
+     "key": "SPY-EMA50"
+    },
+    {
+     "n": 13,
+     "net": -130,
+     "per_trade": -10.0,
+     "t": -0.04,
+     "win_pct": 38.5,
+     "avg_win": 780,
+     "avg_loss": -504,
+     "breakeven_win_pct": 39.2,
+     "worst": -1360,
+     "key": "SPY-RANGE"
+    },
+    {
+     "n": 14,
+     "net": -3940,
+     "per_trade": -281.4,
+     "t": -2.16,
+     "win_pct": 21.4,
+     "avg_win": 403,
+     "avg_loss": -468,
+     "breakeven_win_pct": 53.7,
+     "worst": -1080,
+     "key": "SPY-VWAP"
+    }
+   ]
+  },
+  {
+   "name": "Era D main (V2) by direction",
+   "rows": [
+    {
+     "n": 71,
+     "net": -6348,
+     "per_trade": -89.4,
+     "t": -0.99,
+     "win_pct": 32.4,
+     "avg_win": 730,
+     "avg_loss": -482,
+     "breakeven_win_pct": 39.8,
+     "worst": -1250,
+     "key": "CALL"
+    },
+    {
+     "n": 77,
+     "net": 5221,
+     "per_trade": 67.8,
+     "t": 0.63,
+     "win_pct": 37.7,
+     "avg_win": 830,
+     "avg_loss": -393,
+     "breakeven_win_pct": 32.1,
+     "worst": -1360,
+     "key": "PUT"
+    }
+   ]
+  },
+  {
+   "name": "Era D main (V2) by exit reason",
+   "rows": [
+    {
+     "n": 64,
+     "net": -31423,
+     "per_trade": -491.0,
+     "t": -11.22,
+     "win_pct": 1.6,
+     "avg_win": 350,
+     "avg_loss": -504,
+     "breakeven_win_pct": 59.0,
+     "worst": -1360,
+     "key": "STOP"
+    },
+    {
+     "n": 4,
+     "net": 2340,
+     "per_trade": 585.0,
+     "t": 2.31,
+     "win_pct": 100.0,
+     "avg_win": 585,
+     "avg_loss": 0,
+     "breakeven_win_pct": -0.0,
+     "worst": 150,
+     "key": "TARGET"
+    },
+    {
+     "n": 80,
+     "net": 27956,
+     "per_trade": 349.4,
+     "t": 3.23,
+     "win_pct": 58.8,
+     "avg_win": 812,
+     "avg_loss": -310,
+     "breakeven_win_pct": 27.6,
+     "worst": -1210,
+     "key": "TRAIL_STOP"
+    }
+   ]
+  },
+  {
+   "name": "Era D main (V2) by entry hour",
+   "rows": [
+    {
+     "n": 59,
+     "net": -9690,
+     "per_trade": -164.2,
+     "t": -1.58,
+     "win_pct": 32.2,
+     "avg_win": 728,
+     "avg_loss": -588,
+     "breakeven_win_pct": 44.7,
+     "worst": -1360,
+     "key": "09"
+    },
+    {
+     "n": 89,
+     "net": 8563,
+     "per_trade": 96.2,
+     "t": 1.02,
+     "win_pct": 37.1,
+     "avg_win": 819,
+     "avg_loss": -330,
+     "breakeven_win_pct": 28.7,
+     "worst": -1210,
+     "key": "10"
+    }
+   ]
+  },
+  {
+   "name": "Era D ema5 (V1) by exit reason",
+   "rows": [
+    {
+     "n": 108,
+     "net": -56676,
+     "per_trade": -524.8,
+     "t": -13.36,
+     "win_pct": 3.7,
+     "avg_win": 132,
+     "avg_loss": -550,
+     "breakeven_win_pct": 80.6,
+     "worst": -1690,
+     "key": "STOP"
+    },
+    {
+     "n": 62,
+     "net": 54040,
+     "per_trade": 871.6,
+     "t": 11.33,
+     "win_pct": 98.4,
+     "avg_win": 886,
+     "avg_loss": -20,
+     "breakeven_win_pct": 2.2,
+     "worst": -20,
+     "key": "TARGET"
+    }
+   ]
+  },
+  {
+   "name": "Shared days only (28 days both engines traded)",
+   "rows": [
+    {
+     "n": 253,
+     "net": -5140,
+     "per_trade": -20.3,
+     "t": -0.41,
+     "win_pct": 39.1,
+     "avg_win": 767,
+     "avg_loss": -526,
+     "breakeven_win_pct": 40.7,
+     "worst": -1950,
+     "key": "ema5"
+    },
+    {
+     "n": 307,
+     "net": -5997,
+     "per_trade": -19.5,
+     "t": -0.47,
+     "win_pct": 36.5,
+     "avg_win": 646,
+     "avg_loss": -402,
+     "breakeven_win_pct": 38.3,
+     "worst": -1900,
+     "key": "main"
+    }
+   ]
+  },
+  {
+   "name": "Shared days in era D (19 days): V2 trail vs V1 target",
+   "rows": [
+    {
+     "n": 170,
+     "net": -2636,
+     "per_trade": -15.5,
+     "t": -0.24,
+     "win_pct": 38.2,
+     "avg_win": 840,
+     "avg_loss": -545,
+     "breakeven_win_pct": 39.4,
+     "worst": -1690,
+     "key": "ema5"
+    },
+    {
+     "n": 148,
+     "net": -1127,
+     "per_trade": -7.6,
+     "t": -0.11,
+     "win_pct": 35.1,
+     "avg_win": 786,
+     "avg_loss": -437,
+     "breakeven_win_pct": 35.8,
+     "worst": -1360,
+     "key": "main"
+    }
+   ]
+  },
+  {
+   "name": "era D main: entry ATR % of price",
+   "rows": [
+    {
+     "n": 1,
+     "net": -200,
+     "per_trade": -200.0,
+     "t": null,
+     "win_pct": 0.0,
+     "avg_win": 0,
+     "avg_loss": -200,
+     "breakeven_win_pct": 100.0,
+     "worst": -200,
+     "key": "<0.05"
+    },
+    {
+     "n": 17,
+     "net": 419,
+     "per_trade": 24.6,
+     "t": 0.16,
+     "win_pct": 47.1,
+     "avg_win": 440,
+     "avg_loss": -345,
+     "breakeven_win_pct": 43.9,
+     "worst": -830,
+     "key": "<0.08"
+    },
+    {
+     "n": 33,
+     "net": -2486,
+     "per_trade": -75.3,
+     "t": -1.14,
+     "win_pct": 30.3,
+     "avg_win": 370,
+     "avg_loss": -269,
+     "breakeven_win_pct": 42.1,
+     "worst": -670,
+     "key": "<0.11"
+    },
+    {
+     "n": 97,
+     "net": 1140,
+     "per_trade": 11.8,
+     "t": 0.11,
+     "win_pct": 35.1,
+     "avg_win": 989,
+     "avg_loss": -516,
+     "breakeven_win_pct": 34.3,
+     "worst": -1360,
+     "key": ">=0.11"
+    }
+   ]
+  },
+  {
+   "name": "era D main: entry spread % of mid",
+   "rows": [
+    {
+     "n": 108,
+     "net": -6306,
+     "per_trade": -58.4,
+     "t": -0.75,
+     "win_pct": 34.3,
+     "avg_win": 758,
+     "avg_loss": -484,
+     "breakeven_win_pct": 39.0,
+     "worst": -1360,
+     "key": "<1"
+    },
+    {
+     "n": 23,
+     "net": -426,
+     "per_trade": -18.5,
+     "t": -0.08,
+     "win_pct": 21.7,
+     "avg_win": 1078,
+     "avg_loss": -323,
+     "breakeven_win_pct": 23.1,
+     "worst": -1060,
+     "key": "<1.5"
+    },
+    {
+     "n": 14,
+     "net": 4105,
+     "per_trade": 293.2,
+     "t": 1.29,
+     "win_pct": 57.1,
+     "avg_win": 699,
+     "avg_loss": -248,
+     "breakeven_win_pct": 26.2,
+     "worst": -420,
+     "key": "<2.5"
+    },
+    {
+     "n": 3,
+     "net": 1500,
+     "per_trade": 500.0,
+     "t": 0.95,
+     "win_pct": 66.7,
+     "avg_win": 915,
+     "avg_loss": -330,
+     "breakeven_win_pct": 26.5,
+     "worst": -330,
+     "key": ">=2.5"
+    }
+   ]
+  },
+  {
+   "name": "era D main: strike distance % (+ = OTM)",
+   "rows": [
+    {
+     "n": 82,
+     "net": 1777,
+     "per_trade": 21.7,
+     "t": 0.2,
+     "win_pct": 37.8,
+     "avg_win": 858,
+     "avg_loss": -487,
+     "breakeven_win_pct": 36.2,
+     "worst": -1360,
+     "key": "<0.0"
+    },
+    {
+     "n": 66,
+     "net": -2904,
+     "per_trade": -44.0,
+     "t": -0.51,
+     "win_pct": 31.8,
+     "avg_win": 679,
+     "avg_loss": -381,
+     "breakeven_win_pct": 36.0,
+     "worst": -1250,
+     "key": "<0.3"
+    }
+   ]
+  },
+  {
+   "name": "era D main: trade number in day",
+   "rows": [
+    {
+     "n": 19,
+     "net": -2130,
+     "per_trade": -112.1,
+     "t": -0.49,
+     "win_pct": 36.8,
+     "avg_win": 833,
+     "avg_loss": -663,
+     "breakeven_win_pct": 44.3,
+     "worst": -1360,
+     "key": "1"
+    },
+    {
+     "n": 19,
+     "net": -5870,
+     "per_trade": -308.9,
+     "t": -2.43,
+     "win_pct": 26.3,
+     "avg_win": 356,
+     "avg_loss": -546,
+     "breakeven_win_pct": 60.6,
+     "worst": -1210,
+     "key": "2"
+    },
+    {
+     "n": 19,
+     "net": -3730,
+     "per_trade": -196.3,
+     "t": -1.32,
+     "win_pct": 21.1,
+     "avg_win": 800,
+     "avg_loss": -462,
+     "breakeven_win_pct": 36.6,
+     "worst": -1110,
+     "key": "3"
+    },
+    {
+     "n": 91,
+     "net": 10603,
+     "per_trade": 116.5,
+     "t": 1.23,
+     "win_pct": 39.6,
+     "avg_win": 835,
+     "avg_loss": -354,
+     "breakeven_win_pct": 29.8,
+     "worst": -1250,
+     "key": "4+"
+    }
+   ]
+  },
+  {
+   "name": "era D main: day of week",
+   "rows": [
+    {
+     "n": 24,
+     "net": 3465,
+     "per_trade": 144.4,
+     "t": 0.78,
+     "win_pct": 37.5,
+     "avg_win": 1013,
+     "avg_loss": -377,
+     "breakeven_win_pct": 27.1,
+     "worst": -1060,
+     "key": "Fri"
+    },
+    {
+     "n": 19,
+     "net": -2250,
+     "per_trade": -118.4,
+     "t": -0.53,
+     "win_pct": 31.6,
+     "avg_win": 927,
+     "avg_loss": -601,
+     "breakeven_win_pct": 39.3,
+     "worst": -1210,
+     "key": "Mon"
+    },
+    {
+     "n": 33,
+     "net": 2334,
+     "per_trade": 70.7,
+     "t": 0.38,
+     "win_pct": 39.4,
+     "avg_win": 874,
+     "avg_loss": -452,
+     "breakeven_win_pct": 34.1,
+     "worst": -1010,
+     "key": "Thu"
+    },
+    {
+     "n": 39,
+     "net": 2682,
+     "per_trade": 68.8,
+     "t": 0.52,
+     "win_pct": 38.5,
+     "avg_win": 759,
+     "avg_loss": -363,
+     "breakeven_win_pct": 32.3,
+     "worst": -1250,
+     "key": "Tue"
+    },
+    {
+     "n": 33,
+     "net": -7358,
+     "per_trade": -223.0,
+     "t": -2.53,
+     "win_pct": 27.3,
+     "avg_win": 381,
+     "avg_loss": -450,
+     "breakeven_win_pct": 54.1,
+     "worst": -1360,
+     "key": "Wed"
+    }
+   ]
+  },
+  {
+   "name": "era D main: DTE",
+   "rows": [
+    {
+     "n": 117,
+     "net": -3012,
+     "per_trade": -25.7,
+     "t": -0.32,
+     "win_pct": 35.0,
+     "avg_win": 761,
+     "avg_loss": -450,
+     "breakeven_win_pct": 37.2,
+     "worst": -1360,
+     "key": "1"
+    },
+    {
+     "n": 7,
+     "net": -1580,
+     "per_trade": -225.7,
+     "t": -1.26,
+     "win_pct": 28.6,
+     "avg_win": 270,
+     "avg_loss": -424,
+     "breakeven_win_pct": 61.1,
+     "worst": -1110,
+     "key": "2"
+    },
+    {
+     "n": 24,
+     "net": 3465,
+     "per_trade": 144.4,
+     "t": 0.78,
+     "win_pct": 37.5,
+     "avg_win": 1013,
+     "avg_loss": -377,
+     "breakeven_win_pct": 27.1,
+     "worst": -1060,
+     "key": "3"
+    }
+   ]
+  }
+ ]
+}
