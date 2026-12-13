@@ -1,0 +1,129 @@
+{
+  "all": {
+    "trades": 149,
+    "pnl": -610.0,
+    "wins": 55,
+    "win_rate": 36.9,
+    "avg": -4.09
+  },
+  "retry": {
+    "trades": 110,
+    "pnl": 4070.0,
+    "wins": 43,
+    "win_rate": 39.1,
+    "avg": 37.0
+  },
+  "fresh": {
+    "trades": 39,
+    "pnl": -4680.0,
+    "wins": 12,
+    "win_rate": 30.8,
+    "avg": -120.0
+  },
+  "by_trigger": {
+    "VWAP": {
+      "retry": {
+        "trades": 65,
+        "pnl": -1620.0,
+        "wins": 26,
+        "win_rate": 40.0,
+        "avg": -24.92
+      },
+      "fresh": {
+        "trades": 11,
+        "pnl": -1530.0,
+        "wins": 3,
+        "win_rate": 27.3,
+        "avg": -139.09
+      }
+    },
+    "RANGE": {
+      "retry": {
+        "trades": 45,
+        "pnl": 5690.0,
+        "wins": 17,
+        "win_rate": 37.8,
+        "avg": 126.44
+      },
+      "fresh": {
+        "trades": 28,
+        "pnl": -3150.0,
+        "wins": 9,
+        "win_rate": 32.1,
+        "avg": -112.5
+      }
+    }
+  },
+  "by_trigger_side": {
+    "VWAP-CALL": {
+      "retry": {
+        "trades": 26,
+        "pnl": -370.0,
+        "wins": 11,
+        "win_rate": 42.3,
+        "avg": -14.23
+      },
+      "fresh": {
+        "trades": 7,
+        "pnl": -2310.0,
+        "wins": 1,
+        "win_rate": 14.3,
+        "avg": -330.0
+      }
+    },
+    "VWAP-PUT": {
+      "retry": {
+        "trades": 39,
+        "pnl": -1250.0,
+        "wins": 15,
+        "win_rate": 38.5,
+        "avg": -32.05
+      },
+      "fresh": {
+        "trades": 4,
+        "pnl": 780.0,
+        "wins": 2,
+        "win_rate": 50.0,
+        "avg": 195.0
+      }
+    },
+    "RANGE-CALL": {
+      "retry": {
+        "trades": 24,
+        "pnl": -3990.0,
+        "wins": 6,
+        "win_rate": 25.0,
+        "avg": -166.25
+      },
+      "fresh": {
+        "trades": 9,
+        "pnl": 300.0,
+        "wins": 4,
+        "win_rate": 44.4,
+        "avg": 33.33
+      }
+    },
+    "RANGE-PUT": {
+      "retry": {
+        "trades": 21,
+        "pnl": 9680.0,
+        "wins": 11,
+        "win_rate": 52.4,
+        "avg": 460.95
+      },
+      "fresh": {
+        "trades": 19,
+        "pnl": -3450.0,
+        "wins": 5,
+        "win_rate": 26.3,
+        "avg": -181.58
+      }
+    }
+  },
+  "disagreements": 0,
+  "first_day": "2026-11-10",
+  "vwap_mem_disagree": 35,
+  "vwap_tests_disagree": 30,
+  "vwap_checked": 76,
+  "retry_confirmed_by_hold_text": 67
+}
