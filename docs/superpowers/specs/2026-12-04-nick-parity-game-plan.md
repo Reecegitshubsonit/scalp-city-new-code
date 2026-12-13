@@ -92,8 +92,33 @@ Each summary reports, in this order:
 6. First half of days against second half.
 7. Win rate, last.
 
-**Promotion rule.** A feature goes to live paper only if net per trade improves in both halves of the days and the
-report says what happened to trade count. A gain that comes mainly from fewer trades is labelled a workaround.
+**Promotion rule.** A feature goes to live paper only if all of these hold:
+
+1. Net per trade improves in both halves of the days, under both loss-cap settings.
+2. **The full-sample t-statistic is at least +1.0 in both the cap and the `--nocap` world.**
+3. The report says what happened to trade count. A gain that comes mainly from fewer trades is labelled a workaround.
+
+Condition 2 was added on 2026-12-13. Condition 1 alone is not a gate: `reports/ema50-1m-2026-12-13/report.md` ran 20
+null variants (the live 5-minute EMA50 brain with signals kept or dropped by `md5(seed | ticker | bar end)`, a hash
+of the clock that cannot carry information) and **four of the 20 passed condition 1**, a 20% false-positive rate at
+this sample size. The best null posted +$81.2 per trade with the cap and beat baseline in all four half-cells. So a
+search that keeps trying variants until one passes condition 1 returns a false winner in about five tries: 20% in
+one try, 67% in five, 89% in ten.
+
+The mechanism is trade count. Those nulls take 13 to 23 trades against baseline's 35, and halving the sample roughly
+doubles the standard error, so a null's per-trade number swings from −$141 to +$81 on noise alone. Condition 1 on its
+own therefore *rewards* cutting trades, which is the same failure mode condition 3 exists to catch. Against the same
+20 nulls, condition 2 rejects all 20 (the best null reaches t = +1.44 with the cap but +0.47 without), and so does
+the alternative "all four half-cells positive in absolute terms rather than merely better than baseline". Either is
+acceptable; condition 2 is the one in force because it is already in `summary.json`.
+
+**A variant picked by searching this sample is not promoted on this sample.** Confirm it on days it was not chosen
+on. `backtest/data/{SPY,QQQ,IWM}_1m_2025-11-17_2026-11-14.json` holds 250 days of 1-minute bars and `backtest/oos.py`
+already does train-60 / test-30 plus 3-block cross-validation; that set has no option snapshots, so it scores in
+underlying R multiples and modelled cost rather than real option P&L, but it is six times the days.
+`reports/ema50-oos-2026-12-13/report.md` is the worked example: 360 EMA50 cells searched on 250 days, the winner
+positive on the training half (+0.176 ATR per trade) and −0.211 out of sample (t = −2.24), with five
+shuffled-signal nulls failing the same way, and 0 of 360 cells reaching t >= +1 even in-sample.
 
 Baseline is V2 exactly as live today.
 
