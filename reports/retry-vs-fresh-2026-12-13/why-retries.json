@@ -1,0 +1,853 @@
+{
+  "summary": {
+    "bot_day_sides": 84,
+    "ever_failed": 83,
+    "pct_time_failed": 89.5,
+    "rejections": 1101,
+    "clears": 21,
+    "median_first_fail": "09:32",
+    "rejections_per_bot_day": 26.2
+  },
+  "rows": [
+    {
+      "day": "2026-11-10",
+      "bot": "IWM-VWAP",
+      "side": "CALL",
+      "bars": 389,
+      "first_fail": "09:31",
+      "failed_bars": 389,
+      "rejections": 16,
+      "clears": 0
+    },
+    {
+      "day": "2026-11-10",
+      "bot": "IWM-VWAP",
+      "side": "PUT",
+      "bars": 389,
+      "first_fail": "09:35",
+      "failed_bars": 276,
+      "rejections": 20,
+      "clears": 2
+    },
+    {
+      "day": "2026-11-10",
+      "bot": "QQQ-VWAP",
+      "side": "CALL",
+      "bars": 388,
+      "first_fail": "09:31",
+      "failed_bars": 388,
+      "rejections": 9,
+      "clears": 0
+    },
+    {
+      "day": "2026-11-10",
+      "bot": "QQQ-VWAP",
+      "side": "PUT",
+      "bars": 388,
+      "first_fail": "09:34",
+      "failed_bars": 144,
+      "rejections": 7,
+      "clears": 1
+    },
+    {
+      "day": "2026-11-10",
+      "bot": "SPY-VWAP",
+      "side": "CALL",
+      "bars": 388,
+      "first_fail": "09:31",
+      "failed_bars": 388,
+      "rejections": 24,
+      "clears": 0
+    },
+    {
+      "day": "2026-11-10",
+      "bot": "SPY-VWAP",
+      "side": "PUT",
+      "bars": 388,
+      "first_fail": "09:32",
+      "failed_bars": 387,
+      "rejections": 21,
+      "clears": 0
+    },
+    {
+      "day": "2026-11-11",
+      "bot": "IWM-VWAP",
+      "side": "CALL",
+      "bars": 389,
+      "first_fail": "09:31",
+      "failed_bars": 86,
+      "rejections": 10,
+      "clears": 1
+    },
+    {
+      "day": "2026-11-11",
+      "bot": "IWM-VWAP",
+      "side": "PUT",
+      "bars": 389,
+      "first_fail": "09:50",
+      "failed_bars": 370,
+      "rejections": 10,
+      "clears": 0
+    },
+    {
+      "day": "2026-11-11",
+      "bot": "QQQ-VWAP",
+      "side": "CALL",
+      "bars": 389,
+      "first_fail": "09:31",
+      "failed_bars": 78,
+      "rejections": 18,
+      "clears": 1
+    },
+    {
+      "day": "2026-11-11",
+      "bot": "QQQ-VWAP",
+      "side": "PUT",
+      "bars": 389,
+      "first_fail": "09:32",
+      "failed_bars": 388,
+      "rejections": 18,
+      "clears": 0
+    },
+    {
+      "day": "2026-11-11",
+      "bot": "SPY-VWAP",
+      "side": "CALL",
+      "bars": 389,
+      "first_fail": "09:35",
+      "failed_bars": 385,
+      "rejections": 10,
+      "clears": 0
+    },
+    {
+      "day": "2026-11-11",
+      "bot": "SPY-VWAP",
+      "side": "PUT",
+      "bars": 389,
+      "first_fail": "09:31",
+      "failed_bars": 389,
+      "rejections": 9,
+      "clears": 0
+    },
+    {
+      "day": "2026-11-12",
+      "bot": "IWM-VWAP",
+      "side": "CALL",
+      "bars": 389,
+      "first_fail": "09:32",
+      "failed_bars": 267,
+      "rejections": 9,
+      "clears": 1
+    },
+    {
+      "day": "2026-11-12",
+      "bot": "IWM-VWAP",
+      "side": "PUT",
+      "bars": 389,
+      "first_fail": "09:31",
+      "failed_bars": 333,
+      "rejections": 5,
+      "clears": 1
+    },
+    {
+      "day": "2026-11-12",
+      "bot": "QQQ-VWAP",
+      "side": "CALL",
+      "bars": 385,
+      "first_fail": "10:03",
+      "failed_bars": 353,
+      "rejections": 21,
+      "clears": 0
+    },
+    {
+      "day": "2026-11-12",
+      "bot": "QQQ-VWAP",
+      "side": "PUT",
+      "bars": 385,
+      "first_fail": "09:31",
+      "failed_bars": 385,
+      "rejections": 18,
+      "clears": 0
+    },
+    {
+      "day": "2026-11-12",
+      "bot": "SPY-VWAP",
+      "side": "CALL",
+      "bars": 385,
+      "first_fail": "10:02",
+      "failed_bars": 354,
+      "rejections": 12,
+      "clears": 0
+    },
+    {
+      "day": "2026-11-12",
+      "bot": "SPY-VWAP",
+      "side": "PUT",
+      "bars": 385,
+      "first_fail": "09:31",
+      "failed_bars": 385,
+      "rejections": 23,
+      "clears": 0
+    },
+    {
+      "day": "2026-11-13",
+      "bot": "IWM-VWAP",
+      "side": "CALL",
+      "bars": 149,
+      "first_fail": "09:32",
+      "failed_bars": 148,
+      "rejections": 6,
+      "clears": 0
+    },
+    {
+      "day": "2026-11-13",
+      "bot": "IWM-VWAP",
+      "side": "PUT",
+      "bars": 149,
+      "first_fail": "09:31",
+      "failed_bars": 149,
+      "rejections": 5,
+      "clears": 0
+    },
+    {
+      "day": "2026-11-13",
+      "bot": "QQQ-VWAP",
+      "side": "CALL",
+      "bars": 148,
+      "first_fail": "09:31",
+      "failed_bars": 148,
+      "rejections": 3,
+      "clears": 0
+    },
+    {
+      "day": "2026-11-13",
+      "bot": "QQQ-VWAP",
+      "side": "PUT",
+      "bars": 148,
+      "first_fail": "09:32",
+      "failed_bars": 147,
+      "rejections": 1,
+      "clears": 0
+    },
+    {
+      "day": "2026-11-13",
+      "bot": "SPY-VWAP",
+      "side": "CALL",
+      "bars": 149,
+      "first_fail": "09:31",
+      "failed_bars": 149,
+      "rejections": 2,
+      "clears": 0
+    },
+    {
+      "day": "2026-11-13",
+      "bot": "SPY-VWAP",
+      "side": "PUT",
+      "bars": 149,
+      "first_fail": "09:32",
+      "failed_bars": 148,
+      "rejections": 1,
+      "clears": 0
+    },
+    {
+      "day": "2026-11-17",
+      "bot": "IWM-VWAP",
+      "side": "CALL",
+      "bars": 389,
+      "first_fail": "09:32",
+      "failed_bars": 388,
+      "rejections": 14,
+      "clears": 0
+    },
+    {
+      "day": "2026-11-17",
+      "bot": "IWM-VWAP",
+      "side": "PUT",
+      "bars": 389,
+      "first_fail": "09:31",
+      "failed_bars": 288,
+      "rejections": 28,
+      "clears": 1
+    },
+    {
+      "day": "2026-11-17",
+      "bot": "QQQ-VWAP",
+      "side": "CALL",
+      "bars": 389,
+      "first_fail": "09:31",
+      "failed_bars": 389,
+      "rejections": 35,
+      "clears": 0
+    },
+    {
+      "day": "2026-11-17",
+      "bot": "QQQ-VWAP",
+      "side": "PUT",
+      "bars": 389,
+      "first_fail": "09:41",
+      "failed_bars": 379,
+      "rejections": 15,
+      "clears": 0
+    },
+    {
+      "day": "2026-11-17",
+      "bot": "SPY-VWAP",
+      "side": "CALL",
+      "bars": 389,
+      "first_fail": "09:32",
+      "failed_bars": 388,
+      "rejections": 17,
+      "clears": 0
+    },
+    {
+      "day": "2026-11-17",
+      "bot": "SPY-VWAP",
+      "side": "PUT",
+      "bars": 389,
+      "first_fail": "09:31",
+      "failed_bars": 389,
+      "rejections": 16,
+      "clears": 0
+    },
+    {
+      "day": "2026-11-18",
+      "bot": "IWM-VWAP",
+      "side": "CALL",
+      "bars": 389,
+      "first_fail": "09:49",
+      "failed_bars": 340,
+      "rejections": 34,
+      "clears": 1
+    },
+    {
+      "day": "2026-11-18",
+      "bot": "IWM-VWAP",
+      "side": "PUT",
+      "bars": 389,
+      "first_fail": "09:31",
+      "failed_bars": 389,
+      "rejections": 30,
+      "clears": 0
+    },
+    {
+      "day": "2026-11-18",
+      "bot": "QQQ-VWAP",
+      "side": "CALL",
+      "bars": 388,
+      "first_fail": "09:33",
+      "failed_bars": 386,
+      "rejections": 32,
+      "clears": 0
+    },
+    {
+      "day": "2026-11-18",
+      "bot": "QQQ-VWAP",
+      "side": "PUT",
+      "bars": 388,
+      "first_fail": "09:31",
+      "failed_bars": 374,
+      "rejections": 26,
+      "clears": 1
+    },
+    {
+      "day": "2026-11-18",
+      "bot": "SPY-VWAP",
+      "side": "CALL",
+      "bars": 388,
+      "first_fail": "09:34",
+      "failed_bars": 385,
+      "rejections": 32,
+      "clears": 0
+    },
+    {
+      "day": "2026-11-18",
+      "bot": "SPY-VWAP",
+      "side": "PUT",
+      "bars": 388,
+      "first_fail": "09:31",
+      "failed_bars": 388,
+      "rejections": 31,
+      "clears": 0
+    },
+    {
+      "day": "2026-11-30",
+      "bot": "IWM-VWAP",
+      "side": "CALL",
+      "bars": 327,
+      "first_fail": "11:16",
+      "failed_bars": 284,
+      "rejections": 12,
+      "clears": 0
+    },
+    {
+      "day": "2026-11-30",
+      "bot": "IWM-VWAP",
+      "side": "PUT",
+      "bars": 327,
+      "first_fail": "11:19",
+      "failed_bars": 281,
+      "rejections": 9,
+      "clears": 0
+    },
+    {
+      "day": "2026-11-30",
+      "bot": "QQQ-VWAP",
+      "side": "CALL",
+      "bars": 326,
+      "first_fail": "10:37",
+      "failed_bars": 321,
+      "rejections": 13,
+      "clears": 1
+    },
+    {
+      "day": "2026-11-30",
+      "bot": "QQQ-VWAP",
+      "side": "PUT",
+      "bars": 326,
+      "first_fail": "10:38",
+      "failed_bars": 321,
+      "rejections": 16,
+      "clears": 0
+    },
+    {
+      "day": "2026-11-30",
+      "bot": "SPY-VWAP",
+      "side": "CALL",
+      "bars": 326,
+      "first_fail": "10:39",
+      "failed_bars": 320,
+      "rejections": 13,
+      "clears": 0
+    },
+    {
+      "day": "2026-11-30",
+      "bot": "SPY-VWAP",
+      "side": "PUT",
+      "bars": 326,
+      "first_fail": "10:38",
+      "failed_bars": 321,
+      "rejections": 16,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-01",
+      "bot": "IWM-VWAP",
+      "side": "CALL",
+      "bars": 389,
+      "first_fail": "09:32",
+      "failed_bars": 388,
+      "rejections": 7,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-01",
+      "bot": "IWM-VWAP",
+      "side": "PUT",
+      "bars": 389,
+      "first_fail": "09:31",
+      "failed_bars": 389,
+      "rejections": 7,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-01",
+      "bot": "QQQ-VWAP",
+      "side": "CALL",
+      "bars": 387,
+      "first_fail": "09:31",
+      "failed_bars": 88,
+      "rejections": 8,
+      "clears": 2
+    },
+    {
+      "day": "2026-12-01",
+      "bot": "QQQ-VWAP",
+      "side": "PUT",
+      "bars": 387,
+      "first_fail": "09:32",
+      "failed_bars": 386,
+      "rejections": 9,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-01",
+      "bot": "SPY-VWAP",
+      "side": "CALL",
+      "bars": 388,
+      "first_fail": "09:31",
+      "failed_bars": 388,
+      "rejections": 7,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-01",
+      "bot": "SPY-VWAP",
+      "side": "PUT",
+      "bars": 388,
+      "first_fail": "09:32",
+      "failed_bars": 387,
+      "rejections": 8,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-02",
+      "bot": "IWM-VWAP",
+      "side": "CALL",
+      "bars": 300,
+      "first_fail": null,
+      "failed_bars": 0,
+      "rejections": 0,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-02",
+      "bot": "IWM-VWAP",
+      "side": "PUT",
+      "bars": 300,
+      "first_fail": "11:24",
+      "failed_bars": 276,
+      "rejections": 1,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-02",
+      "bot": "QQQ-VWAP",
+      "side": "CALL",
+      "bars": 300,
+      "first_fail": "11:02",
+      "failed_bars": 298,
+      "rejections": 8,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-02",
+      "bot": "QQQ-VWAP",
+      "side": "PUT",
+      "bars": 300,
+      "first_fail": "11:00",
+      "failed_bars": 300,
+      "rejections": 11,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-02",
+      "bot": "SPY-VWAP",
+      "side": "CALL",
+      "bars": 300,
+      "first_fail": "11:02",
+      "failed_bars": 298,
+      "rejections": 12,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-02",
+      "bot": "SPY-VWAP",
+      "side": "PUT",
+      "bars": 300,
+      "first_fail": "11:00",
+      "failed_bars": 300,
+      "rejections": 18,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-03",
+      "bot": "IWM-VWAP",
+      "side": "CALL",
+      "bars": 389,
+      "first_fail": "09:32",
+      "failed_bars": 388,
+      "rejections": 3,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-03",
+      "bot": "IWM-VWAP",
+      "side": "PUT",
+      "bars": 389,
+      "first_fail": "09:31",
+      "failed_bars": 387,
+      "rejections": 3,
+      "clears": 1
+    },
+    {
+      "day": "2026-12-03",
+      "bot": "QQQ-VWAP",
+      "side": "CALL",
+      "bars": 385,
+      "first_fail": "09:32",
+      "failed_bars": 384,
+      "rejections": 21,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-03",
+      "bot": "QQQ-VWAP",
+      "side": "PUT",
+      "bars": 385,
+      "first_fail": "09:31",
+      "failed_bars": 385,
+      "rejections": 23,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-03",
+      "bot": "SPY-VWAP",
+      "side": "CALL",
+      "bars": 388,
+      "first_fail": "09:32",
+      "failed_bars": 387,
+      "rejections": 9,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-03",
+      "bot": "SPY-VWAP",
+      "side": "PUT",
+      "bars": 388,
+      "first_fail": "09:31",
+      "failed_bars": 388,
+      "rejections": 12,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-04",
+      "bot": "IWM-VWAP",
+      "side": "CALL",
+      "bars": 389,
+      "first_fail": "09:36",
+      "failed_bars": 384,
+      "rejections": 15,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-04",
+      "bot": "IWM-VWAP",
+      "side": "PUT",
+      "bars": 389,
+      "first_fail": "09:31",
+      "failed_bars": 389,
+      "rejections": 15,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-04",
+      "bot": "QQQ-VWAP",
+      "side": "CALL",
+      "bars": 387,
+      "first_fail": "09:37",
+      "failed_bars": 381,
+      "rejections": 31,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-04",
+      "bot": "QQQ-VWAP",
+      "side": "PUT",
+      "bars": 387,
+      "first_fail": "09:31",
+      "failed_bars": 383,
+      "rejections": 21,
+      "clears": 1
+    },
+    {
+      "day": "2026-12-04",
+      "bot": "SPY-VWAP",
+      "side": "CALL",
+      "bars": 387,
+      "first_fail": "09:37",
+      "failed_bars": 381,
+      "rejections": 17,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-04",
+      "bot": "SPY-VWAP",
+      "side": "PUT",
+      "bars": 387,
+      "first_fail": "09:31",
+      "failed_bars": 283,
+      "rejections": 14,
+      "clears": 1
+    },
+    {
+      "day": "2026-12-08",
+      "bot": "IWM-VWAP",
+      "side": "CALL",
+      "bars": 389,
+      "first_fail": "09:31",
+      "failed_bars": 389,
+      "rejections": 6,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-08",
+      "bot": "IWM-VWAP",
+      "side": "PUT",
+      "bars": 389,
+      "first_fail": "10:20",
+      "failed_bars": 340,
+      "rejections": 4,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-08",
+      "bot": "QQQ-VWAP",
+      "side": "CALL",
+      "bars": 388,
+      "first_fail": "09:31",
+      "failed_bars": 387,
+      "rejections": 14,
+      "clears": 1
+    },
+    {
+      "day": "2026-12-08",
+      "bot": "QQQ-VWAP",
+      "side": "PUT",
+      "bars": 388,
+      "first_fail": "09:32",
+      "failed_bars": 387,
+      "rejections": 12,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-08",
+      "bot": "SPY-VWAP",
+      "side": "CALL",
+      "bars": 388,
+      "first_fail": "09:31",
+      "failed_bars": 387,
+      "rejections": 10,
+      "clears": 1
+    },
+    {
+      "day": "2026-12-08",
+      "bot": "SPY-VWAP",
+      "side": "PUT",
+      "bars": 388,
+      "first_fail": "09:32",
+      "failed_bars": 387,
+      "rejections": 13,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-09",
+      "bot": "IWM-VWAP",
+      "side": "CALL",
+      "bars": 389,
+      "first_fail": "11:07",
+      "failed_bars": 293,
+      "rejections": 6,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-09",
+      "bot": "IWM-VWAP",
+      "side": "PUT",
+      "bars": 389,
+      "first_fail": "09:31",
+      "failed_bars": 389,
+      "rejections": 8,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-09",
+      "bot": "QQQ-VWAP",
+      "side": "CALL",
+      "bars": 387,
+      "first_fail": "10:28",
+      "failed_bars": 330,
+      "rejections": 17,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-09",
+      "bot": "QQQ-VWAP",
+      "side": "PUT",
+      "bars": 387,
+      "first_fail": "09:31",
+      "failed_bars": 387,
+      "rejections": 16,
+      "clears": 1
+    },
+    {
+      "day": "2026-12-09",
+      "bot": "SPY-VWAP",
+      "side": "CALL",
+      "bars": 387,
+      "first_fail": "10:20",
+      "failed_bars": 338,
+      "rejections": 14,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-09",
+      "bot": "SPY-VWAP",
+      "side": "PUT",
+      "bars": 387,
+      "first_fail": "09:31",
+      "failed_bars": 387,
+      "rejections": 7,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-10",
+      "bot": "IWM-VWAP",
+      "side": "CALL",
+      "bars": 303,
+      "first_fail": "09:33",
+      "failed_bars": 301,
+      "rejections": 10,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-10",
+      "bot": "IWM-VWAP",
+      "side": "PUT",
+      "bars": 303,
+      "first_fail": "09:31",
+      "failed_bars": 22,
+      "rejections": 3,
+      "clears": 1
+    },
+    {
+      "day": "2026-12-10",
+      "bot": "QQQ-VWAP",
+      "side": "CALL",
+      "bars": 301,
+      "first_fail": "10:02",
+      "failed_bars": 270,
+      "rejections": 1,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-10",
+      "bot": "QQQ-VWAP",
+      "side": "PUT",
+      "bars": 301,
+      "first_fail": "09:31",
+      "failed_bars": 43,
+      "rejections": 4,
+      "clears": 1
+    },
+    {
+      "day": "2026-12-10",
+      "bot": "SPY-VWAP",
+      "side": "CALL",
+      "bars": 302,
+      "first_fail": "09:48",
+      "failed_bars": 285,
+      "rejections": 3,
+      "clears": 0
+    },
+    {
+      "day": "2026-12-10",
+      "bot": "SPY-VWAP",
+      "side": "PUT",
+      "bars": 302,
+      "first_fail": "09:31",
+      "failed_bars": 302,
+      "rejections": 6,
+      "clears": 0
+    }
+  ]
+}
