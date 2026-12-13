@@ -1,0 +1,531 @@
+[
+ {
+  "variant": "baseline",
+  "ema50": {
+   "trades": 35,
+   "net": -157,
+   "per_trade": -4.5,
+   "t": -0.08,
+   "half1_trades": 18,
+   "half1_per_trade": 14.8,
+   "half2_trades": 17,
+   "half2_per_trade": -24.9,
+   "win_pct": 37.1,
+   "median_stop_dist": 1.071,
+   "median_qty": 5,
+   "worst_trade": -840,
+   "best_trade": 885
+  },
+  "engine": {
+   "trades": 326,
+   "net": -10437,
+   "per_trade": -32.0,
+   "t": -0.83,
+   "half1_trades": 180,
+   "half1_per_trade": -38.7,
+   "half2_trades": 146,
+   "half2_per_trade": -23.7,
+   "win_pct": 34.7,
+   "median_stop_dist": 0.631,
+   "median_qty": 10.0,
+   "worst_trade": -1260,
+   "best_trade": 5240
+  },
+  "ema50_by_ticker": {
+   "QQQ": {
+    "trades": 16,
+    "net": -924,
+    "per_trade": -57.8,
+    "t": -0.54,
+    "half1_trades": 7,
+    "half1_per_trade": -11.9,
+    "half2_trades": 9,
+    "half2_per_trade": -93.4,
+    "win_pct": 43.8,
+    "median_stop_dist": 1.765,
+    "median_qty": 5.0,
+    "worst_trade": -840,
+    "best_trade": 885
+   },
+   "SPY": {
+    "trades": 5,
+    "net": 1124,
+    "per_trade": 224.8,
+    "t": 1.93,
+    "half1_trades": 3,
+    "half1_per_trade": 165.3,
+    "half2_trades": 2,
+    "half2_per_trade": 314.0,
+    "win_pct": 60.0,
+    "median_stop_dist": 1.067,
+    "median_qty": 4,
+    "worst_trade": -56,
+    "best_trade": 660
+   },
+   "IWM": {
+    "trades": 14,
+    "net": -357,
+    "per_trade": -25.5,
+    "t": -0.72,
+    "half1_trades": 8,
+    "half1_per_trade": -18.4,
+    "half2_trades": 6,
+    "half2_per_trade": -35.0,
+    "win_pct": 21.4,
+    "median_stop_dist": 0.526,
+    "median_qty": 4.5,
+    "worst_trade": -150,
+    "best_trade": 384
+   }
+  },
+  "ema50_by_exit": {
+   "STOP": {
+    "trades": 7,
+    "net": -2580
+   },
+   "TRAIL_STOP": {
+    "trades": 28,
+    "net": 2423
+   }
+  },
+  "trend_filter_skips": {
+   "SPY-VWAP": 58,
+   "IWM-VWAP": 40,
+   "QQQ-VWAP": 40,
+   "QQQ-RANGE": 19,
+   "SPY-RANGE": 18,
+   "IWM-RANGE": 18
+  },
+  "blocked": {
+   "NO_QUOTE": 3900,
+   "LOSS_ROOM": 554
+  },
+  "unpriced_open": 10,
+  "unpriced_contracts": 82
+ },
+ {
+  "variant": "ema50_1m",
+  "ema50": {
+   "trades": 107,
+   "net": -9630,
+   "per_trade": -90.0,
+   "t": -2.14,
+   "half1_trades": 52,
+   "half1_per_trade": -128.7,
+   "half2_trades": 55,
+   "half2_per_trade": -53.5,
+   "win_pct": 29.9,
+   "median_stop_dist": 0.653,
+   "median_qty": 10,
+   "worst_trade": -1100,
+   "best_trade": 1190
+  },
+  "engine": {
+   "trades": 399,
+   "net": -17430,
+   "per_trade": -43.7,
+   "t": -1.31,
+   "half1_trades": 215,
+   "half1_per_trade": -58.0,
+   "half2_trades": 184,
+   "half2_per_trade": -27.0,
+   "win_pct": 33.8,
+   "median_stop_dist": 0.614,
+   "median_qty": 10,
+   "worst_trade": -1260,
+   "best_trade": 5240
+  },
+  "ema50_by_ticker": {
+   "QQQ": {
+    "trades": 60,
+    "net": -11060,
+    "per_trade": -184.3,
+    "t": -3.03,
+    "half1_trades": 34,
+    "half1_per_trade": -211.8,
+    "half2_trades": 26,
+    "half2_per_trade": -148.5,
+    "win_pct": 25.0,
+    "median_stop_dist": 0.833,
+    "median_qty": 10.0,
+    "worst_trade": -1100,
+    "best_trade": 1060
+   },
+   "SPY": {
+    "trades": 18,
+    "net": -590,
+    "per_trade": -32.8,
+    "t": -0.35,
+    "half1_trades": 10,
+    "half1_per_trade": -24.0,
+    "half2_trades": 8,
+    "half2_per_trade": -43.8,
+    "win_pct": 33.3,
+    "median_stop_dist": 0.557,
+    "median_qty": 10.0,
+    "worst_trade": -420,
+    "best_trade": 960
+   },
+   "IWM": {
+    "trades": 29,
+    "net": 2020,
+    "per_trade": 69.7,
+    "t": 1.26,
+    "half1_trades": 8,
+    "half1_per_trade": 93.8,
+    "half2_trades": 21,
+    "half2_per_trade": 60.5,
+    "win_pct": 37.9,
+    "median_stop_dist": 0.233,
+    "median_qty": 10,
+    "worst_trade": -290,
+    "best_trade": 1190
+   }
+  },
+  "ema50_by_exit": {
+   "STOP": {
+    "trades": 45,
+    "net": -17720
+   },
+   "TRAIL_STOP": {
+    "trades": 62,
+    "net": 8090
+   }
+  },
+  "trend_filter_skips": {
+   "SPY-VWAP": 58,
+   "IWM-VWAP": 40,
+   "QQQ-VWAP": 40,
+   "QQQ-RANGE": 19,
+   "SPY-RANGE": 18,
+   "IWM-RANGE": 18
+  },
+  "blocked": {
+   "NO_QUOTE": 4687,
+   "LOSS_ROOM": 561,
+   "BAD_QUOTE": 2
+  },
+  "unpriced_open": 13,
+  "unpriced_contracts": 98
+ },
+ {
+  "variant": "ema50_1m_sizematched",
+  "ema50": {
+   "trades": 121,
+   "net": -6406,
+   "per_trade": -52.9,
+   "t": -2.67,
+   "half1_trades": 59,
+   "half1_per_trade": -72.7,
+   "half2_trades": 62,
+   "half2_per_trade": -34.1,
+   "win_pct": 28.1,
+   "median_stop_dist": 0.603,
+   "median_qty": 5,
+   "worst_trade": -553,
+   "best_trade": 714
+  },
+  "engine": {
+   "trades": 406,
+   "net": -15946,
+   "per_trade": -39.3,
+   "t": -1.26,
+   "half1_trades": 215,
+   "half1_per_trade": -56.1,
+   "half2_trades": 191,
+   "half2_per_trade": -20.4,
+   "win_pct": 32.3,
+   "median_stop_dist": 0.614,
+   "median_qty": 10.0,
+   "worst_trade": -1260,
+   "best_trade": 5240
+  },
+  "ema50_by_ticker": {
+   "QQQ": {
+    "trades": 62,
+    "net": -6153,
+    "per_trade": -99.2,
+    "t": -3.18,
+    "half1_trades": 35,
+    "half1_per_trade": -102.5,
+    "half2_trades": 27,
+    "half2_per_trade": -95.0,
+    "win_pct": 25.8,
+    "median_stop_dist": 0.84,
+    "median_qty": 5.0,
+    "worst_trade": -553,
+    "best_trade": 644
+   },
+   "SPY": {
+    "trades": 21,
+    "net": -1285,
+    "per_trade": -61.2,
+    "t": -1.87,
+    "half1_trades": 11,
+    "half1_per_trade": -69.2,
+    "half2_trades": 10,
+    "half2_per_trade": -52.4,
+    "win_pct": 23.8,
+    "median_stop_dist": 0.574,
+    "median_qty": 4,
+    "worst_trade": -360,
+    "best_trade": 350
+   },
+   "IWM": {
+    "trades": 38,
+    "net": 1032,
+    "per_trade": 27.2,
+    "t": 0.95,
+    "half1_trades": 13,
+    "half1_per_trade": 4.5,
+    "half2_trades": 25,
+    "half2_per_trade": 38.9,
+    "win_pct": 34.2,
+    "median_stop_dist": 0.266,
+    "median_qty": 5.0,
+    "worst_trade": -174,
+    "best_trade": 714
+   }
+  },
+  "ema50_by_exit": {
+   "STOP": {
+    "trades": 55,
+    "net": -10092
+   },
+   "TRAIL_STOP": {
+    "trades": 66,
+    "net": 3686
+   }
+  },
+  "trend_filter_skips": {
+   "SPY-VWAP": 59,
+   "IWM-VWAP": 40,
+   "QQQ-VWAP": 40,
+   "QQQ-RANGE": 19,
+   "SPY-RANGE": 15,
+   "IWM-RANGE": 18
+  },
+  "blocked": {
+   "NO_QUOTE": 4687,
+   "LOSS_ROOM": 565,
+   "BAD_QUOTE": 2
+  },
+  "unpriced_open": 13,
+  "unpriced_contracts": 97
+ },
+ {
+  "variant": "ema50_1m_trend",
+  "ema50": {
+   "trades": 85,
+   "net": -8780,
+   "per_trade": -103.3,
+   "t": -2.1,
+   "half1_trades": 42,
+   "half1_per_trade": -166.0,
+   "half2_trades": 43,
+   "half2_per_trade": -42.1,
+   "win_pct": 30.6,
+   "median_stop_dist": 0.689,
+   "median_qty": 10,
+   "worst_trade": -1100,
+   "best_trade": 1210
+  },
+  "engine": {
+   "trades": 374,
+   "net": -18170,
+   "per_trade": -48.6,
+   "t": -1.38,
+   "half1_trades": 204,
+   "half1_per_trade": -65.9,
+   "half2_trades": 170,
+   "half2_per_trade": -27.8,
+   "win_pct": 33.7,
+   "median_stop_dist": 0.635,
+   "median_qty": 10.0,
+   "worst_trade": -1260,
+   "best_trade": 5240
+  },
+  "ema50_by_ticker": {
+   "QQQ": {
+    "trades": 51,
+    "net": -9420,
+    "per_trade": -184.7,
+    "t": -2.68,
+    "half1_trades": 28,
+    "half1_per_trade": -231.4,
+    "half2_trades": 23,
+    "half2_per_trade": -127.8,
+    "win_pct": 27.5,
+    "median_stop_dist": 0.871,
+    "median_qty": 10,
+    "worst_trade": -1100,
+    "best_trade": 1060
+   },
+   "SPY": {
+    "trades": 15,
+    "net": -450,
+    "per_trade": -30.0,
+    "t": -0.25,
+    "half1_trades": 9,
+    "half1_per_trade": -160.0,
+    "half2_trades": 6,
+    "half2_per_trade": 165.0,
+    "win_pct": 26.7,
+    "median_stop_dist": 0.582,
+    "median_qty": 10,
+    "worst_trade": -420,
+    "best_trade": 1210
+   },
+   "IWM": {
+    "trades": 19,
+    "net": 1090,
+    "per_trade": 57.4,
+    "t": 1.07,
+    "half1_trades": 5,
+    "half1_per_trade": 190.0,
+    "half2_trades": 14,
+    "half2_per_trade": 10.0,
+    "win_pct": 42.1,
+    "median_stop_dist": 0.233,
+    "median_qty": 10,
+    "worst_trade": -250,
+    "best_trade": 550
+   }
+  },
+  "ema50_by_exit": {
+   "STOP": {
+    "trades": 37,
+    "net": -14740
+   },
+   "TRAIL_STOP": {
+    "trades": 48,
+    "net": 5960
+   }
+  },
+  "trend_filter_skips": {
+   "SPY-VWAP": 57,
+   "IWM-VWAP": 39,
+   "QQQ-VWAP": 40,
+   "QQQ-RANGE": 19,
+   "SPY-RANGE": 18,
+   "IWM-RANGE": 18,
+   "IWM-EMA50": 51,
+   "QQQ-EMA50": 25,
+   "SPY-EMA50": 38
+  },
+  "blocked": {
+   "NO_QUOTE": 4523,
+   "LOSS_ROOM": 566,
+   "BAD_QUOTE": 1
+  },
+  "unpriced_open": 12,
+  "unpriced_contracts": 90
+ },
+ {
+  "variant": "ema50_5m_trend",
+  "ema50": {
+   "trades": 35,
+   "net": -52,
+   "per_trade": -1.5,
+   "t": -0.03,
+   "half1_trades": 18,
+   "half1_per_trade": 20.8,
+   "half2_trades": 17,
+   "half2_per_trade": -25.1,
+   "win_pct": 40.0,
+   "median_stop_dist": 1.071,
+   "median_qty": 5,
+   "worst_trade": -840,
+   "best_trade": 885
+  },
+  "engine": {
+   "trades": 326,
+   "net": -10332,
+   "per_trade": -31.7,
+   "t": -0.82,
+   "half1_trades": 180,
+   "half1_per_trade": -38.1,
+   "half2_trades": 146,
+   "half2_per_trade": -23.7,
+   "win_pct": 35.0,
+   "median_stop_dist": 0.631,
+   "median_qty": 10.0,
+   "worst_trade": -1260,
+   "best_trade": 5240
+  },
+  "ema50_by_ticker": {
+   "QQQ": {
+    "trades": 16,
+    "net": -924,
+    "per_trade": -57.8,
+    "t": -0.54,
+    "half1_trades": 7,
+    "half1_per_trade": -11.9,
+    "half2_trades": 9,
+    "half2_per_trade": -93.4,
+    "win_pct": 43.8,
+    "median_stop_dist": 1.765,
+    "median_qty": 5.0,
+    "worst_trade": -840,
+    "best_trade": 885
+   },
+   "SPY": {
+    "trades": 5,
+    "net": 1124,
+    "per_trade": 224.8,
+    "t": 1.93,
+    "half1_trades": 3,
+    "half1_per_trade": 165.3,
+    "half2_trades": 2,
+    "half2_per_trade": 314.0,
+    "win_pct": 60.0,
+    "median_stop_dist": 1.067,
+    "median_qty": 4,
+    "worst_trade": -56,
+    "best_trade": 660
+   },
+   "IWM": {
+    "trades": 14,
+    "net": -252,
+    "per_trade": -18.0,
+    "t": -0.51,
+    "half1_trades": 8,
+    "half1_per_trade": -4.9,
+    "half2_trades": 6,
+    "half2_per_trade": -35.5,
+    "win_pct": 28.6,
+    "median_stop_dist": 0.526,
+    "median_qty": 4.5,
+    "worst_trade": -150,
+    "best_trade": 384
+   }
+  },
+  "ema50_by_exit": {
+   "STOP": {
+    "trades": 6,
+    "net": -2503
+   },
+   "TRAIL_STOP": {
+    "trades": 29,
+    "net": 2451
+   }
+  },
+  "trend_filter_skips": {
+   "SPY-VWAP": 58,
+   "IWM-VWAP": 40,
+   "QQQ-VWAP": 40,
+   "QQQ-RANGE": 19,
+   "SPY-RANGE": 18,
+   "IWM-RANGE": 18,
+   "IWM-EMA50": 6,
+   "SPY-EMA50": 2,
+   "QQQ-EMA50": 1
+  },
+  "blocked": {
+   "NO_QUOTE": 3896,
+   "LOSS_ROOM": 551
+  },
+  "unpriced_open": 10,
+  "unpriced_contracts": 81
+ }
+]
