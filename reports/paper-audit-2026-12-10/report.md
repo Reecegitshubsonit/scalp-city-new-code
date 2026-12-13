@@ -1,5 +1,13 @@
 # Scalp City paper-trade audit, 2026-12-10
 
+> **Retraction, 2026-12-13.** Recommendation 1 below (fix the stop overshoot) was tested in
+> `reports/intrabar-stop-2026-12-13/` and **failed**. An intrabar stop does cut the realised stop
+> distance from -1.468 ATR to -1.128 and the average stop loss from -450 to -324, but net per
+> trade goes from -32.0 to -58.3 (t = -2.42): stop exits rise from 114 to 158 and the average
+> trail exit falls from +193 to +142, because the trades the close-based rule held through a wick
+> were not losers. Every tighter stop is worse as well. Sections 3 and the "about 76 per trade"
+> figure in it should be read as the size of the overshoot, not as recoverable money.
+
 All numbers in this file come from the two live engines' own event logs. Nothing is estimated.
 
 Scripts (read-only, no broker calls, `scalpcity/` untouched):
