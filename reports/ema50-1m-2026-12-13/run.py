@@ -28,6 +28,7 @@ Usage: .venv/bin/python reports/ema50-1m-2026-12-13/run.py [--out DIR] [--only b
 import argparse
 import csv
 import dataclasses
+import hashlib
 import json
 import os
 import statistics
@@ -61,7 +62,18 @@ VARIANTS = {
     "ema50_1m_sizematched": {"trigger": "1m", "size_5m": True},
     "ema50_1m_trend": {"trigger": "1m", "ema50_side": "trend"},
     "ema50_5m_trend": {"ema50_side": "trend"},
+    # 2026-12-13 second pass, pre-registered: the 2x2 of signal timeframe x stop timeframe with sizing held at
+    # baseline's rule in every cell, so leverage is constant and only one thing moves per comparison.
+    # baseline is the 5m/5m cell; ema50_1m_sizematched is the 1m/1m cell.
+    "sig1m_stop5m": {"trigger": "1m", "size_5m": True, "stop_5m": True},
+    "sig5m_stop1m": {"trigger": "5m_sized", "size_5m": True, "stop_1m": True},
 }
+
+# Null variants, run only with --nulls. Each keeps the live 5-minute brain and drops a deterministic coin-flip half
+# of its signals: a filter that cannot carry information, because it is a hash of the bar's clock time. The share of
+# these that "beat baseline in both halves under both cap settings" is the false-positive rate of the promotion rule
+# at this sample size. It is what any filter search on these 41 days is measured against.
+NULL_VARIANTS = {f"null_filter_s{i:02d}": {"null_filter": i} for i in range(1, 21)}
 
 
 class Ema50Cross1mSized(Ema50Cross):
@@ -101,6 +113,52 @@ class Ema50Cross1mSized(Ema50Cross):
         return super().update(bar, ind)
 
 
+class Ema50Cross1mStop5m(Ema50Cross1mSized):
+    """1-minute cross, but the stop, target and sizing all priced off the 5-minute ATR, exactly as baseline does.
+
+    The only thing that differs from baseline is how fast the signal is: the cross is read on every 1-minute close
+    instead of every completed 5-minute bucket. Isolates confound 2 of the first pass.
+    """
+
+    def update(self, bar, ind):
+        view = super().update(bar, ind)
+        return dataclasses.replace(view, atr=self.size_atr) if self.size_atr else view
+
+
+class Ema50Cross5mStop1m(Ema50Cross5m):
+    """The live 5-minute cross, with the stop and target on the 1-minute ATR and sizing still on the 5-minute one.
+
+    The mirror of Ema50Cross1mStop5m: same signal as baseline, tighter stop. Completes the 2x2.
+    """
+
+    @property
+    def size_atr(self):
+        return self.atr.value
+
+    def update(self, bar, ind):
+        view = super().update(bar, ind)
+        return dataclasses.replace(view, atr=None)
+
+
+class RandomFilter5m(Ema50Cross5m):
+    """The live 5-minute cross with a coin-flip filter on its signals, keyed on the bar's own clock time.
+
+    The keep/drop decision is md5(seed | ticker | bar end), so it is identical in the cap and the --nocap world and
+    reproducible across runs, but it is uncorrelated with anything about the market. A filter like this is the null
+    against which a real filter has to be judged.
+    """
+    SEED = 0
+
+    def update(self, bar, ind):
+        view = super().update(bar, ind)
+        if not view.signal:
+            return view
+        key = f"{self.SEED}|{bar.ticker}|{bar.end.isoformat()}".encode()
+        if hashlib.md5(key).digest()[0] % 2:
+            return dataclasses.replace(view, signal=None)
+        return view
+
+
 class Patch:
     """Apply one variant's rules to the engine classes; undo on exit. Also collects per-entry stop distances."""
 
@@ -114,7 +172,14 @@ class Patch:
         orig_qty, orig_fire = Bot._qty, Bot._fire
 
         if cfg.get("trigger") == "1m":
-            engine_mod._TRIGGERS["ema50"] = Ema50Cross1mSized if cfg.get("size_5m") else Ema50Cross
+            engine_mod._TRIGGERS["ema50"] = (Ema50Cross1mStop5m if cfg.get("stop_5m") else
+                                             Ema50Cross1mSized if cfg.get("size_5m") else Ema50Cross)
+        elif cfg.get("trigger") == "5m_sized":
+            engine_mod._TRIGGERS["ema50"] = Ema50Cross5mStop1m
+
+        if cfg.get("null_filter") is not None:
+            RandomFilter5m.SEED = cfg["null_filter"]
+            engine_mod._TRIGGERS["ema50"] = RandomFilter5m
 
         if cfg.get("ema50_side"):
             engine_mod.BOT_SPECS = {k: (dataclasses.replace(v, side=cfg["ema50_side"]) if k == "ema50" else v)
@@ -250,6 +315,7 @@ def main():
     ap.add_argument("--out", default=os.path.join("reports", "ema50-1m-2026-12-13"))
     ap.add_argument("--only", default="")
     ap.add_argument("--nocap", action="store_true")
+    ap.add_argument("--nulls", action="store_true", help="run the 20 coin-flip null filters instead of the real variants")
     ap.add_argument("--last-day", default=None)
     args = ap.parse_args()
     global DAILY_LOSS
@@ -258,17 +324,20 @@ def main():
     all_days = sorted(d for d in os.listdir(ROOT) if os.path.isdir(os.path.join(ROOT, d)))
     last = args.last_day or (all_days[-2] if all_days[-1] == date.today().isoformat() else all_days[-1])
     days = [d for d in all_days if FIRST_SNAPSHOT_DAY <= d <= last and os.path.exists(os.path.join(ROOT, d, "snapshots.jsonl"))]
-    names = [n for n in VARIANTS if not args.only or n in args.only.split(",")]
+    table = {**VARIANTS, **NULL_VARIANTS} if args.nulls else VARIANTS
+    if args.nulls and not args.only:
+        table = {"baseline": VARIANTS["baseline"], **NULL_VARIANTS}
+    names = [n for n in table if not args.only or n in args.only.split(",")]
     os.makedirs(args.out, exist_ok=True)
     updown = {d: qqq_day_return(d) for d in days}
-    json.dump({"days": days, "variants": {n: {k: str(v) for k, v in VARIANTS[n].items()} for n in names},
+    json.dump({"days": days, "variants": {n: {k: str(v) for k, v in table[n].items()} for n in names},
                "daily_loss": DAILY_LOSS, "nocap": bool(args.nocap),
                "settings_base": {k: str(v) for k, v in dataclasses.asdict(Settings()).items()},
                "qqq_day_return": updown}, open(os.path.join(args.out, "params.json"), "w"), indent=1)
     all_rows, sums = [], []
     for name in names:
         t0 = _time.time()
-        rows, blocked, skips, missing = run_variant(name, VARIANTS[name], days, all_days, args.out)
+        rows, blocked, skips, missing = run_variant(name, table[name], days, all_days, args.out)
         all_rows += rows
         s = summarize(name, rows, blocked, skips, days)
         s["unpriced_contracts"] = len(missing)

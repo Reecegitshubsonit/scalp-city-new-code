@@ -57,6 +57,16 @@
   },
   "ema50_5m_trend": {
    "ema50_side": "trend"
+  },
+  "sig1m_stop5m": {
+   "trigger": "1m",
+   "size_5m": "True",
+   "stop_5m": "True"
+  },
+  "sig5m_stop1m": {
+   "trigger": "5m_sized",
+   "size_5m": "True",
+   "stop_1m": "True"
   }
  },
  "daily_loss": 1000000000.0,
