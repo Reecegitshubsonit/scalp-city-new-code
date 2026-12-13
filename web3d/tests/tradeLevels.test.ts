@@ -29,6 +29,25 @@ describe('tradeLevels', () => {
     const lv = tradeLevels([ev(50, 'SPY-EMA50', 'state_change', 'HOLDING', 'CALL recovered, stop 777.50, target 778.16')])
     expect(lv[0]).toMatchObject({ bot: 'SPY-EMA50', side: 'CALL', exit: null, stop: 777.5 })
   })
+  it('a trailing trade keeps its stop, drops the target the bot never takes, and records the trail', () => {
+    const trailTick = (m: number, stop: number, trailStop: number | null, price: number): BotEvent =>
+      ({ ...ev(m, 'IWM-RANGE', 'tick', 'HOLDING', `PUT held, stop ${stop.toFixed(2)}, trail arms on a close <= 269.53, no target`, 'managing', price),
+         side: 'PUT', entry_und: 269.65, stop_und: stop, target_und: 269.17, trail: true, best_close: price, trail_stop: trailStop } as BotEvent)
+    const lv = tradeLevels([
+      ev(59, 'IWM-RANGE', 'state_change', 'SIGNAL', 'PUT signal at 269.65 (PUT trigger, trend side)', 'fired', 269.65),
+      ev(59, 'IWM-RANGE', 'fill', 'ENTRY_FILL', 'bought 10 IWM261209P00270000 @ 2.18 (broker)', 'managing', 269.65),
+      trailTick(0, 269.9, null, 269.58),
+      trailTick(2, 269.9, 269.8598, 269.498),
+      trailTick(3, 269.9, 269.7695, 269.41),
+      ev(14, 'IWM-RANGE', 'trade_closed', 'COOLDOWN', 'trade P&L -70.00', 'cooldown'),
+    ])
+    expect(lv).toHaveLength(1)
+    expect(lv[0]).toMatchObject({ bot: 'IWM-RANGE', side: 'PUT', stop: 269.9, target: null })
+    expect(lv[0].trailPath).toEqual([
+      { time: T(2), stop: 269.8598 },
+      { time: T(3), stop: 269.7695 },
+    ])
+  })
   it('replay: hides later trades and reopens trades closed after the position', () => {
     const at = levelsAt(tradeLevels(day), Date.parse(T(32)))
     expect(at).toHaveLength(1)

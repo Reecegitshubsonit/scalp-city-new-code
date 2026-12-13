@@ -15,6 +15,7 @@ export const CHART_COLORS = {
   ema21: '#3d7bff',  // blue
   range: '#ffffff',  // white
   atr: '#fff23a',    // yellow
+  trail: '#ffb347',  // amber: the trailing stop as it ratchets (Scalp City V2)
 }
 
 /** Session rules the bots follow, drawn as dashed vertical lines. */
@@ -148,24 +149,41 @@ export function drawChart(ctx: CanvasRenderingContext2D, w: number, h: number, s
     if (o.labels) { ctx.fillStyle = rule.color; ctx.fillText(rule.text, xx + 3 * fs, g.padT + g.plotH - 4 * fs) }
   }
 
-  // every trade: red box entry->stop, green box entry->target, from its entry candle to its exit candle (open trades run to the right edge)
+  // every trade: red box entry->stop and, when the bot has a fixed target, a green box entry->target, from its entry
+  // candle to its exit candle (open trades run to the right edge). A trailing trade has no target: its ratcheting
+  // stop is drawn as a stepped TRAIL line instead.
   const at = (t: string) => { let k = 0; while (k < g.n - 1 && s.candles[k].time < t) k++; return k }
   for (const tr of s.trades ?? []) {
     const a = at(tr.entry), b = tr.exit ? at(tr.exit) : g.n - 1
     if (b < i0 || a >= i1) continue
     const xa = g.x(a) - slot / 2, xb = tr.exit ? g.x(b) + slot / 2 : w - g.padR
     const ent = tr.entryPrice ?? s.candles[a].close
-    const ys = g.y(tr.stop), yt = g.y(tr.target), ye = g.y(ent)
+    const ys = g.y(tr.stop), ye = g.y(ent)
+    const yt = tr.target === null ? null : g.y(tr.target)
     ctx.fillStyle = COLORS.PUT + (tr.exit ? '1c' : '30'); ctx.fillRect(xa, Math.min(ye, ys), xb - xa, Math.abs(ys - ye))
-    ctx.fillStyle = COLORS.CALL + (tr.exit ? '1c' : '30'); ctx.fillRect(xa, Math.min(ye, yt), xb - xa, Math.abs(yt - ye))
+    if (yt !== null) { ctx.fillStyle = COLORS.CALL + (tr.exit ? '1c' : '30'); ctx.fillRect(xa, Math.min(ye, yt), xb - xa, Math.abs(yt - ye)) }
     ctx.lineWidth = (tr.exit ? 1.2 : 1.8) * Math.max(1, fs * 0.8); ctx.setLineDash([5 * fs, 3 * fs])
     ctx.strokeStyle = COLORS.PUT; ctx.beginPath(); ctx.moveTo(xa, ys); ctx.lineTo(xb, ys); ctx.stroke()
-    ctx.strokeStyle = COLORS.CALL; ctx.beginPath(); ctx.moveTo(xa, yt); ctx.lineTo(xb, yt); ctx.stroke()
+    if (yt !== null) { ctx.strokeStyle = COLORS.CALL; ctx.beginPath(); ctx.moveTo(xa, yt); ctx.lineTo(xb, yt); ctx.stroke() }
     ctx.setLineDash([])
+    if (tr.trailPath.length) {
+      ctx.strokeStyle = CHART_COLORS.trail; ctx.lineWidth = (tr.exit ? 1.4 : 2) * Math.max(1, fs * 0.8)
+      ctx.beginPath()
+      let started = false
+      for (const pt of tr.trailPath) {
+        const k = at(pt.time), yy = g.y(pt.stop)
+        const x0 = g.x(k) - slot / 2, x1 = g.x(k) + slot / 2
+        if (!started) { ctx.moveTo(x0, yy); started = true } else ctx.lineTo(x0, yy)
+        ctx.lineTo(x1, yy)
+      }
+      ctx.stroke()
+    }
     if (o.labels && xb - xa > 26 * fs) {
       ctx.font = `bold ${Math.max(9, Math.round(9 * fs))}px system-ui, sans-serif`; ctx.textAlign = 'left'
       ctx.fillStyle = COLORS.PUT; ctx.fillText('STOP', xa + 2 * fs, ys + (ys > ye ? 10 * fs : -3 * fs))
-      ctx.fillStyle = COLORS.CALL; ctx.fillText('TGT', xa + 2 * fs, yt + (yt > ye ? 10 * fs : -3 * fs))
+      if (yt !== null) { ctx.fillStyle = COLORS.CALL; ctx.fillText('TGT', xa + 2 * fs, yt + (yt > ye ? 10 * fs : -3 * fs)) }
+      const lastTrail = tr.trailPath[tr.trailPath.length - 1]
+      if (lastTrail) { ctx.fillStyle = CHART_COLORS.trail; ctx.fillText('TRAIL', xa + 2 * fs, g.y(lastTrail.stop) - 3 * fs) }
     }
   }
 
@@ -173,15 +191,20 @@ export function drawChart(ctx: CanvasRenderingContext2D, w: number, h: number, s
 
   // open positions: the engine's stop and target on the underlying
   for (const p of s.positions ?? []) {
-    for (const [v, col] of [[p.stop, COLORS.PUT], [p.target, COLORS.CALL]] as const) {
+    const lines: [number, string][] = [[p.stop, COLORS.PUT]]
+    if (p.target !== null) lines.push([p.target, COLORS.CALL])
+    if (typeof p.trailStop === 'number') lines.push([p.trailStop, CHART_COLORS.trail])
+    for (const [v, col] of lines) {
       const yy = g.y(v)
       ctx.strokeStyle = col; ctx.lineWidth = 1.4 * Math.max(1, fs * 0.8); ctx.setLineDash([7 * fs, 4 * fs])
       ctx.beginPath(); ctx.moveTo(g.padL, yy); ctx.lineTo(w - g.padR, yy); ctx.stroke(); ctx.setLineDash([])
     }
     if (o.labels) {
+      const name = p.bot.split('-').slice(1).join('-')
       ctx.font = `bold ${Math.max(9, Math.round(9 * fs))}px system-ui, sans-serif`; ctx.textAlign = 'left'
-      ctx.fillStyle = COLORS.PUT; ctx.fillText(`STOP ${p.bot.split('-').slice(1).join('-')}`, g.padL + 4 * fs, g.y(p.stop) - 3 * fs)
-      ctx.fillStyle = COLORS.CALL; ctx.fillText(`TARGET ${p.bot.split('-').slice(1).join('-')}`, g.padL + 4 * fs, g.y(p.target) - 3 * fs)
+      ctx.fillStyle = COLORS.PUT; ctx.fillText(`STOP ${name}`, g.padL + 4 * fs, g.y(p.stop) - 3 * fs)
+      if (p.target !== null) { ctx.fillStyle = COLORS.CALL; ctx.fillText(`TARGET ${name}`, g.padL + 4 * fs, g.y(p.target) - 3 * fs) }
+      if (typeof p.trailStop === 'number') { ctx.fillStyle = CHART_COLORS.trail; ctx.fillText(`TRAIL ${name}`, g.padL + 4 * fs, g.y(p.trailStop) - 3 * fs) }
     }
   }
 
@@ -272,7 +295,10 @@ export function drawChart(ctx: CanvasRenderingContext2D, w: number, h: number, s
       ctx.fillText(v.toFixed(2), w - g.padR + 5, yy + font * 0.35)
     }
     if (orng) { tag(orng.hi, CHART_COLORS.range, true); tag(orng.lo, CHART_COLORS.range, true) }
-    for (const p of [...(s.positions ?? []), ...(s.trades ?? []).filter(t => t.exit === null)]) { tag(p.stop, COLORS.PUT, false); tag(p.target, COLORS.CALL, true) }
+    for (const p of [...(s.positions ?? []), ...(s.trades ?? []).filter(t => t.exit === null)]) {
+      tag(p.stop, COLORS.PUT, false)
+      if (p.target !== null) tag(p.target, COLORS.CALL, true)
+    }
   }
 
   if (o.cross != null && o.cross >= 0 && o.cross < g.n) {
@@ -303,7 +329,7 @@ function drawLegend(ctx: CanvasRenderingContext2D, s: Series, g: ChartGeometry, 
   const orng = openingRange(s.candles)
   if (orng) items.push({ text: `OR ${orng.lo.toFixed(2)}-${orng.hi.toFixed(2)}${orng.complete ? '' : ' forming'}`, color: CHART_COLORS.range, swatch: { dash: [2, 3], width: 1 } })
   for (const p of [...(s.positions ?? []), ...(s.trades ?? []).filter(t => t.exit === null)])
-    items.push({ text: `${p.bot.split('-').slice(1).join('-')} ${p.side ?? ''} stop ${p.stop.toFixed(2)} tgt ${p.target.toFixed(2)}`, color: p.side === 'PUT' ? COLORS.PUT : p.side === 'CALL' ? COLORS.CALL : CHART_COLORS.text })
+    items.push({ text: `${p.bot.split('-').slice(1).join('-')} ${p.side ?? ''} stop ${p.stop.toFixed(2)} ${p.target !== null ? `tgt ${p.target.toFixed(2)}` : 'trailing, no target'}`, color: p.side === 'PUT' ? COLORS.PUT : p.side === 'CALL' ? COLORS.CALL : CHART_COLORS.text })
   if (squeezed(last, s.atr)) items.push({ text: 'SQUEEZE: VWAP chop filter on', color: CHART_COLORS.text })
   const sw = 16 * fs, gap = 10 * fs
   let x = g.padL + 4 * fs, y = 4 * fs + f

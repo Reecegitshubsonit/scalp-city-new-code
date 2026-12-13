@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useReducedMotion, useStored } from './hooks'
 import { ALL_BOTS, TICKERS } from './model/layout'
-import { mergeSeries, parseStopTarget, truncateHistory, type OpenPos } from './model/history'
+import { mergeSeries, truncateHistory, type OpenPos } from './model/history'
 import { levelsAt } from './model/tradeLevels'
 import { useTradeLevels } from './net/useTradeLevels'
 import { useDayHistory } from './net/useDayHistory'
@@ -94,8 +94,8 @@ export default function App() {
       const positions: OpenPos[] = []
       for (const r of mine) {
         if (r.state !== 'managing' && r.state !== 'exiting') continue
-        const st = parseStopTarget(r.reason_text)
-        if (st) positions.push({ bot: r.bot, side: r.side, ...st })
+        const h = r.held   // the engine's own stop/target numbers; a trailing trade has target null
+        if (h) positions.push({ bot: r.bot, side: r.side, stop: h.stop, target: h.target, trailStop: h.trail_stop ?? null })
       }
       const atr = mine.map(r => r.inputs.atr).find(a => typeof a === 'number') ?? null
       const lv = allLevels.filter(x => x.ticker === t)

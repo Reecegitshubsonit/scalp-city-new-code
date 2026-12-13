@@ -17,12 +17,13 @@ const CLEARING = new Set(['idle', 'cooldown', 'locked', 'paused', 'stale'])
 const HOLDING = new Set(['managing', 'exiting'])
 const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null)
 
-/** Open position after an event or snapshot row: engine fields first, else stop/target from "PUT held, stop X, target Y". */
+/** Open position after an event or snapshot row: engine fields first, else stop/target from "PUT held, stop X, target Y".
+ *  A trailing trade keeps target null: the engine still reports target_und, but the bot never exits on it. */
 function heldFrom(prev: Held | null | undefined, src: Partial<BotEvent> | SnapshotBot, isTick: boolean): Held | null {
   if (!HOLDING.has(src.state ?? '')) return null
-  const stop = num(src.stop_und), target = num(src.target_und)
-  const st = stop !== null && target !== null ? { stop, target } : parseStopTarget(src.reason_text ?? '')
-  const base = st ? { entry_und: num(src.entry_und) ?? prev?.entry_und ?? null, ...st, open_pnl: prev?.open_pnl ?? null } : prev ?? null
+  const stop = num(src.stop_und)
+  const st = stop !== null ? { stop, target: src.trail === true ? null : num(src.target_und) } : parseStopTarget(src.reason_text ?? '')
+  const base = st ? { entry_und: num(src.entry_und) ?? prev?.entry_und ?? null, ...st, trail_stop: num(src.trail_stop), open_pnl: prev?.open_pnl ?? null } : prev ?? null
   if (!base) return null
   // open P&L comes only on ticks: a tick without it means no live quote this bar, so the old number is dropped
   return isTick ? { ...base, open_pnl: num(src.open_pnl) } : base

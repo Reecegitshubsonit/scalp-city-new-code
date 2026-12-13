@@ -10,6 +10,8 @@ export interface BotEvent {
   pnl?: number; pnl_day?: number; trades?: number; paused?: boolean
   // open position, on a holding bot's tick (engine Engine._held); option_mid and open_pnl only when a live quote was read
   entry_und?: number; stop_und?: number; target_und?: number; entry_price?: number; option_mid?: number; open_pnl?: number
+  // trailing stop (Settings.trail_enabled): trail marks the trade as trailing, so target_und is not a target the bot will take
+  trail?: boolean; best_close?: number | null; trail_stop?: number | null
   prev_state?: string   // added by the view: the bot's state before this event
 }
 export interface SnapshotBot {
@@ -17,9 +19,11 @@ export interface SnapshotBot {
   charge_pct: number | null; inputs: Inputs; time: string | null; pnl_day: number; trades: number; paused: boolean
   side?: Side | null
   entry_und?: number | null; stop_und?: number | null; target_und?: number | null; entry_price?: number | null; option_mid?: number | null; open_pnl?: number | null
+  trail?: boolean; best_close?: number | null; trail_stop?: number | null
 }
-/** A held position as the view knows it: stop and target on the underlying, entry when known, open dollar P&L when the engine read a quote. */
-export interface Held { entry_und: number | null; stop: number; target: number; open_pnl: number | null }
+/** A held position as the view knows it: stop on the underlying, target when the bot has one (null while trailing),
+ *  entry when known, open dollar P&L when the engine read a quote. */
+export interface Held { entry_und: number | null; stop: number; target: number | null; open_pnl: number | null; trail_stop?: number | null }
 export interface BotRow {
   bot: string; ticker: string; state: string; reason_code: string; reason_text: string
   charge_pct: number | null; inputs: Inputs; time: string | null; pnl_day: number; trades: number; paused: boolean

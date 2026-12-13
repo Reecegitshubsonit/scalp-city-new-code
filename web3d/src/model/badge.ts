@@ -35,8 +35,10 @@ function holdingText(row: BotRow): string {
   const h = row.held
   if (h && h.open_pnl !== null) return `${label} ${formatPnl(h.open_pnl)}`
   const price = row.inputs.price
-  if (!h || h.entry_und === null || typeof price !== 'number' || h.target === h.entry_und || h.stop === h.entry_und) return row.side ? `${label} HOLDING` : label
-  const toTarget = (price - h.entry_und) / (h.target - h.entry_und)
-  if (toTarget >= 0) return `${label} +${Math.round(toTarget * 100)}% TO TARGET`
+  if (!h || h.entry_und === null || typeof price !== 'number' || h.stop === h.entry_und) return row.side ? `${label} HOLDING` : label
+  if (h.target !== null && h.target !== h.entry_und) {
+    const toTarget = (price - h.entry_und) / (h.target - h.entry_und)
+    if (toTarget >= 0) return `${label} +${Math.round(toTarget * 100)}% TO TARGET`
+  }
   return `${label} ${Math.round(((price - h.entry_und) / (h.stop - h.entry_und)) * 100)}% TO STOP`
 }

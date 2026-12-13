@@ -17,8 +17,8 @@ export interface Series {
   /** latest ATR of this ticker (1-minute bars), as the bots use it */
   atr?: number | null
 }
-/** One bot's open trade, drawn as stop and target lines. */
-export interface OpenPos { bot: string; side: Side | null; stop: number; target: number }
+/** One bot's open trade, drawn as a stop line and, when the bot has one, a target line. */
+export interface OpenPos { bot: string; side: Side | null; stop: number; target: number | null; trailStop?: number | null }
 
 /** History from the engine plus whatever arrived live since: newer ticks become candles (close price only), marks are merged. */
 export function mergeSeries(ticker: string, history: History | null, ticks: TickPoint[], liveMarks: Mark[]): Series {
