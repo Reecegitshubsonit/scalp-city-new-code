@@ -121,19 +121,74 @@ avoid; the cost is in paying it twice on a 7-minute hold.
 
 The filters already block far more than they pass. Over the two engines: 732 `FAILED_BREAKOUT_HOLD`,
 865 `COOLDOWN`, 607 `CHOP_SQUEEZE`, 847 `OUTSIDE_WINDOW`, 132 `TREND_FILTER_SKIP`, against 1,023
-filled trades. 462 `ORDER_FAILED` (354 main, 108 second engine) are entries that never filled at
-all, which is 31% of attempted entries.
+filled trades. There are also 462 `ORDER_FAILED` (354 main, 108 second engine).
+
+`ORDER_FAILED` is not an execution problem. Grouping the reason text on the November and December
+main-engine logs: **254 are `LOSS_ROOM`** and only **43 are `NO_FILL`**. The engine-wide loss cap
+refuses the entry before it is placed, and that refusal is logged as a failed order. So the loss
+cap, not the option chain, removes most blocked entries, and `LOSS_ROOM` silently reshapes the
+sample: entries are dropped exactly when the day is already down, which is a day-selection filter
+nobody chose. The `dte-compare/2026-12-01` run shows the same thing from the other side,
+66-68 `LOSS_ROOM` blocks against 9 filled trades with the cap on, 19 with it off.
+
+## 7. The option chain itself has little left to fix
+
+`scalpcity/contracts.py` picks `atm_strike() = round(price)` and `next_trading_day()` for expiry:
+always the nearest-dollar strike, always 1 DTE (3 on a Friday). Three separate studies say both
+choices are already right.
+
+**Strike.** `moneyness-cost-2026-11-17` priced the hurdle `COST_R = quoted spread / realised
+premium response per 1 ATR` across roughly +/-10 strikes on every paper day. ATM is the cheapest
+or tied-cheapest cell on all three tickers: SPY 0.073 (one strike in the money doubles it to
+0.137, because the quote goes 0.010 to 0.020), QQQ 0.107 against 0.104 one or two strikes in
+(inside noise), IWM 0.356 and worse at every in-the-money bucket. Far out of the money is much
+worse (0.169 / 0.214 / 0.596): realised delta collapses to 0.13-0.24 while the spread stays put.
+Nick's "$2 ITM" rule is 0.3% of a $660 QQQ, so delta measures 0.496 there, not the 0.65 assumed.
+
+The live fills in this audit agree. Round-trip quoted spread as a share of the premium paid, and
+the same spread expressed in ATR of the underlying:
+
+| ticker | trades | spread per trade | premium paid | spread as % of premium | $ of P&L per 1 ATR | round-trip hurdle in ATR |
+|---|---:|---:|---:|---:|---:|---:|
+| SPY | 304 | 14.9 | 3,363 | 0.44% | 245 | **0.061** |
+| QQQ | 311 | 27.7 | 5,147 | 0.54% | 413 | **0.067** |
+| IWM | 408 | 18.7 | 1,573 | 1.19% | 115 | **0.162** |
+
+**IWM is 2.5 times the hurdle of SPY and QQQ, and it is 40% of all trades** (408 of 1,023,
+-8,246). At 10 contracts an IWM trade also moves only $115 per ATR against QQQ's $413, so the
+three tickers are not carrying comparable risk despite the same contract count. Equalising that
+would make things worse, not better, while IWM's signal edge is zero: it would scale an IWM
+trade's outcome by about 3.6x in both directions.
+
+**Expiry.** `dte-compare/2026-12-01` ran the same signals on 0 DTE and 1 DTE contracts on one day
+with real Webull option bars. Cap off: 1 DTE +4,526 over 19 trades, 0 DTE +4,266 over the same 19.
+Measured ATM half-spreads were 0.005 on 0 DTE against 0.01 on QQQ/SPY 1 DTE, so 0 DTE is slightly
+cheaper and slightly worse after the move. One day, and not evidence either way.
+
+**So the chain answer is: nothing to fix on strike or expiry.** The two option-side costs that are
+real are the ones in sections 3 and 4, and both are about *when* the order is sent, not *which*
+contract: the stop fills 0.55 ATR past its level, and the round trip crosses the quote twice on a
+7-minute hold.
 
 ## What the data supports doing next
 
-1. Fix the stop overshoot. Measure it first with a replay variant on the 35 recorded Webull days
+1. Fix the stop overshoot, which means *where the stop is checked, not how far away it sits*. The
+   overshoot beyond the 1 ATR level is flat across volatility regimes: 0.570 / 0.592 / 0.526 /
+   0.523 ATR across the four entry-ATR buckets, 0.639 on IWM, 0.510 QQQ, 0.484 SPY, median 0.345
+   overall. Because it does not shrink with the stop distance, moving the stop closer makes it a
+   larger share of the loss: a 0.5 ATR stop checked the same way would still fill about 1.05 ATR
+   out. Measure the fix with a replay variant on the 35 recorded Webull days
    (`backtest/nick_parity.py` already does this): intrabar stop on the 1-minute low/high instead of
    `bar.close`, with the realized option quote. That is the only change in the data whose size
    (about 76 per trade) exceeds the shortfall (26 per trade).
 2. Stop adding entry filters. Section 2 says the entries carry no information; a filter on a
    no-information signal can only cut sample size, and `nick-parity-2026-12-04` already tested ten
    rule variants and promoted none.
-3. Treat 148 era-D trades as too few to tune on. Every candidate rule should be judged on the 35-day
+3. Decide what `LOSS_ROOM` is for. It blocks 254 entries against 1,023 fills and it blocks them on
+   the days already down, so it changes which days the strategy is measured on. Either accept it as
+   a risk control and exclude its days from edge measurement, or lift it in replay to see the
+   unfiltered sample.
+4. Treat 148 era-D trades as too few to tune on. Every candidate rule should be judged on the 35-day
    replay with both halves of the sample, as the game plan requires, not on the live log.
 
 ## What is not in this report
