@@ -16,6 +16,15 @@ Variants (see VARIANTS below):
   nick_exits     pct_lock 1.5% + tp 1.25 + giveback 1.5.
   nick_all_11    nick_exits + calls_only + range_buf0.3, live 11:00 cutoff kept (Reece's choice).
   nick_all_14    nick_all_11 with entries until 13:59.
+  intrabar_stop  The stop and the armed trail are checked against bar.low (CALL) / bar.high (PUT) instead of bar.close,
+                 using the trail level as of the previous close. Same 1 ATR distance, same entries. The exit still
+                 fills from the snapshot quote at that bar's end, so this measures earlier detection only, NOT a
+                 resting stop order filling at the stop level.
+  intrabar_tight0.75 / intrabar_tight0.5
+                 intrabar_stop with the initial stop at 0.75 / 0.5 ATR, to check the claim that a closer stop does not
+                 shrink the overshoot.
+  stop_0.75 / stop_0.5
+                 Close-based as live, initial stop at 0.75 / 0.5 ATR. The control for the two above.
 
 Premium exits are checked once per 1-minute bar close against the newest recorded snapshot at or before the bar end
 (+10 s for the recorder's lag), never a later one. Exit and entry fills use the same SnapshotQuoteSource rule as
@@ -36,7 +45,7 @@ from datetime import date, time, timedelta
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
 from scalpcity import engine as engine_mod
-from scalpcity.bot import Bot
+from scalpcity.bot import Bot, effective_stop
 from scalpcity.broker import ModeledBroker
 from scalpcity.config import BOT_SPECS, TICKERS, Settings
 from scalpcity.engine import Engine
@@ -64,6 +73,11 @@ VARIANTS = {
     "nick_all_11": {"pct_lock": 0.015, "tp": 1.25, "giveback": 1.5, "calls_only": True, "range_buf": 0.3},
     "nick_all_14": {"pct_lock": 0.015, "tp": 1.25, "giveback": 1.5, "calls_only": True, "range_buf": 0.3,
                     "window_end": time(13, 59)},
+    "intrabar_stop": {"intrabar_stop": True},
+    "intrabar_tight0.75": {"intrabar_stop": True, "stop_atr": 0.75},
+    "intrabar_tight0.5": {"intrabar_stop": True, "stop_atr": 0.5},
+    "stop_0.75": {"stop_atr": 0.75},
+    "stop_0.5": {"stop_atr": 0.5},
 }
 DAILY_LOSS = 800.0   # live value; --nocap sets it out of reach to isolate each rule from the loss-room gate
 LOCK_KEEP = 0.6   # rules.md: exit level = entry + 0.6 x (best - entry), fitted on two of Nick's panels
@@ -149,6 +163,28 @@ class Patch:
             engine_mod.BOT_SPECS = {k: dataclasses.replace(v, last_entry=cfg["window_end"] if v.last_entry else None)
                                     for k, v in BOT_SPECS.items()}
 
+        if cfg.get("intrabar_stop"):
+            inner = orig_manage
+
+            def _manage(self, bar, now, ind):
+                p = self.position
+                # The stop level as of the PREVIOUS bar close: the live trail only moves on a close, and this bar's
+                # close does not exist while the bar is trading. Breach is bar.low for a CALL, bar.high for a PUT.
+                if p is not None and not self.exit_reason and now.astimezone(ET).time() < self.s.flat_by:
+                    sgn = 1 if p.right == "CALL" else -1
+                    stop = effective_stop(p)
+                    touch = bar.low if sgn > 0 else bar.high
+                    if sgn * (touch - stop) <= 0:
+                        why = "TRAIL_STOP" if stop != p.stop_und else "STOP"
+                        p.exit_win = why == "TRAIL_STOP" and sgn * (stop - p.entry_und) >= 0
+                        remember = getattr(self.trigger, "on_trade_exit", None)
+                        if remember is not None and not p.exit_win:
+                            remember(p.right, "STOP")
+                        self.exit_reason = why
+                return inner(self, bar, now, ind)
+            Bot._manage = _manage
+            orig_manage = _manage   # so a later exit patch wraps this one
+
         lock, tp, gb = cfg.get("pct_lock"), cfg.get("tp"), cfg.get("giveback")
         if lock or tp or gb:
             def _manage(self, bar, now, ind):
@@ -188,6 +224,8 @@ def settings_for(cfg: dict) -> Settings:
     if cfg.get("window_end"):
         e = cfg["window_end"]
         s = dataclasses.replace(s, last_entry=e, no_entry_from=time(e.hour, e.minute + 1) if e.minute < 59 else time(e.hour + 1, 0))
+    if cfg.get("stop_atr") is not None:
+        s = dataclasses.replace(s, stop_atr=cfg["stop_atr"])
     if cfg.get("giveback"):
         s = dataclasses.replace(s, trail_enabled=False, target_atr=1e6)   # Nick's trail replaces V2's; no fixed target
     return s

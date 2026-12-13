@@ -1,0 +1,242 @@
+[
+ {
+  "variant": "baseline",
+  "trades": 326,
+  "trade_change": 0,
+  "net": -10437,
+  "per_trade": -32.0,
+  "t": -0.83,
+  "half1_per_trade": -38.7,
+  "half2_per_trade": -23.7,
+  "up_days_per_trade": -61.7,
+  "up_trades": 178,
+  "down_days_per_trade": 3.7,
+  "down_trades": 148,
+  "worst_trade": -1260,
+  "worst_day": -3013,
+  "best_day": 4350,
+  "losing_days": 25,
+  "qqq_trades": 149,
+  "qqq_net": -4794,
+  "qqq_per_contract": -3.8,
+  "after_11_trades": 0,
+  "after_11_net": 0,
+  "win_pct": 34.7,
+  "by_reason": {
+   "STOP": {
+    "trades": 114,
+    "net": -51350
+   },
+   "TRAIL_STOP": {
+    "trades": 212,
+    "net": 40913
+   }
+  },
+  "blocked": {
+   "NO_QUOTE": 3900,
+   "LOSS_ROOM": 554
+  },
+  "unpriced_open": 10,
+  "unpriced_contracts": 82
+ },
+ {
+  "variant": "intrabar_stop",
+  "trades": 368,
+  "trade_change": 42,
+  "net": -21455,
+  "per_trade": -58.3,
+  "t": -2.42,
+  "half1_per_trade": -34.8,
+  "half2_per_trade": -86.0,
+  "up_days_per_trade": -54.0,
+  "up_trades": 194,
+  "down_days_per_trade": -63.1,
+  "down_trades": 174,
+  "worst_trade": -1260,
+  "worst_day": -3805,
+  "best_day": 3236,
+  "losing_days": 26,
+  "qqq_trades": 156,
+  "qqq_net": -13119,
+  "qqq_per_contract": -9.2,
+  "after_11_trades": 0,
+  "after_11_net": 0,
+  "win_pct": 35.9,
+  "by_reason": {
+   "STOP": {
+    "trades": 158,
+    "net": -51171
+   },
+   "TRAIL_STOP": {
+    "trades": 210,
+    "net": 29716
+   }
+  },
+  "blocked": {
+   "NO_QUOTE": 2622,
+   "LOSS_ROOM": 515
+  },
+  "unpriced_open": 6,
+  "unpriced_contracts": 70
+ },
+ {
+  "variant": "intrabar_tight0.75",
+  "trades": 416,
+  "trade_change": 90,
+  "net": -20166,
+  "per_trade": -48.5,
+  "t": -2.4,
+  "half1_per_trade": -31.4,
+  "half2_per_trade": -67.9,
+  "up_days_per_trade": -67.0,
+  "up_trades": 208,
+  "down_days_per_trade": -30.0,
+  "down_trades": 208,
+  "worst_trade": -1240,
+  "worst_day": -4011,
+  "best_day": 3567,
+  "losing_days": 26,
+  "qqq_trades": 169,
+  "qqq_net": -15085,
+  "qqq_per_contract": -9.3,
+  "after_11_trades": 0,
+  "after_11_net": 0,
+  "win_pct": 35.6,
+  "by_reason": {
+   "STOP": {
+    "trades": 234,
+    "net": -48421
+   },
+   "TRAIL_STOP": {
+    "trades": 182,
+    "net": 28255
+   }
+  },
+  "blocked": {
+   "NO_QUOTE": 2152,
+   "LOSS_ROOM": 310
+  },
+  "unpriced_open": 5,
+  "unpriced_contracts": 67
+ },
+ {
+  "variant": "intrabar_tight0.5",
+  "trades": 458,
+  "trade_change": 132,
+  "net": -22380,
+  "per_trade": -48.9,
+  "t": -2.98,
+  "half1_per_trade": -49.0,
+  "half2_per_trade": -48.8,
+  "up_days_per_trade": -71.3,
+  "up_trades": 224,
+  "down_days_per_trade": -27.4,
+  "down_trades": 234,
+  "worst_trade": -1240,
+  "worst_day": -3744,
+  "best_day": 3303,
+  "losing_days": 26,
+  "qqq_trades": 181,
+  "qqq_net": -14226,
+  "qqq_per_contract": -8.1,
+  "after_11_trades": 0,
+  "after_11_net": 0,
+  "win_pct": 34.1,
+  "by_reason": {
+   "STOP": {
+    "trades": 312,
+    "net": -47087
+   },
+   "TRAIL_STOP": {
+    "trades": 146,
+    "net": 24707
+   }
+  },
+  "blocked": {
+   "NO_QUOTE": 1748,
+   "LOSS_ROOM": 232
+  },
+  "unpriced_open": 4,
+  "unpriced_contracts": 60
+ },
+ {
+  "variant": "stop_0.75",
+  "trades": 361,
+  "trade_change": 35,
+  "net": -18732,
+  "per_trade": -51.9,
+  "t": -1.67,
+  "half1_per_trade": -50.9,
+  "half2_per_trade": -53.0,
+  "up_days_per_trade": -80.2,
+  "up_trades": 185,
+  "down_days_per_trade": -22.1,
+  "down_trades": 176,
+  "worst_trade": -1240,
+  "worst_day": -3020,
+  "best_day": 6070,
+  "losing_days": 25,
+  "qqq_trades": 159,
+  "qqq_net": -10816,
+  "qqq_per_contract": -7.9,
+  "after_11_trades": 0,
+  "after_11_net": 0,
+  "win_pct": 32.4,
+  "by_reason": {
+   "STOP": {
+    "trades": 158,
+    "net": -55820
+   },
+   "TRAIL_STOP": {
+    "trades": 203,
+    "net": 37088
+   }
+  },
+  "blocked": {
+   "NO_QUOTE": 4243,
+   "LOSS_ROOM": 290
+  },
+  "unpriced_open": 11,
+  "unpriced_contracts": 85
+ },
+ {
+  "variant": "stop_0.5",
+  "trades": 402,
+  "trade_change": 76,
+  "net": -26323,
+  "per_trade": -65.5,
+  "t": -2.79,
+  "half1_per_trade": -63.3,
+  "half2_per_trade": -67.7,
+  "up_days_per_trade": -67.3,
+  "up_trades": 203,
+  "down_days_per_trade": -63.6,
+  "down_trades": 199,
+  "worst_trade": -1240,
+  "worst_day": -3270,
+  "best_day": 3700,
+  "losing_days": 28,
+  "qqq_trades": 169,
+  "qqq_net": -19122,
+  "qqq_per_contract": -12.2,
+  "after_11_trades": 0,
+  "after_11_net": 0,
+  "win_pct": 29.4,
+  "by_reason": {
+   "STOP": {
+    "trades": 221,
+    "net": -62016
+   },
+   "TRAIL_STOP": {
+    "trades": 181,
+    "net": 35693
+   }
+  },
+  "blocked": {
+   "NO_QUOTE": 4138,
+   "LOSS_ROOM": 270
+  },
+  "unpriced_open": 11,
+  "unpriced_contracts": 75
+ }
+]
