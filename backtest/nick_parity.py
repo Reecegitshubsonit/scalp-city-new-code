@@ -25,6 +25,21 @@ Variants (see VARIANTS below):
                  shrink the overshoot.
   stop_0.75 / stop_0.5
                  Close-based as live, initial stop at 0.75 / 0.5 ATR. The control for the two above.
+  resting_stop   Detection stays exactly as live (close-based), but a STOP or TRAIL_STOP exit is priced AT the stop
+                 level instead of at the bar-end bid: the recorded bid is corrected back by |delta| x the distance
+                 from the exit bar's close to the stop level, using the quoted delta the recorder saved for that
+                 contract. Models a resting stop order instead of a market SELL_CLOSE sent after the close.
+                 Upper bound, not a fill: see the caveats in the report. `cap: "ask"` clips the corrected fill at
+                 the recorded ask of the exit snapshot; the _nocap variants do not clip, because the ask in that
+                 snapshot belongs to a later and worse underlying price and is not an upper bound on the bid that
+                 existed when the underlying was at the stop level.
+  delay_1bar / confirm_1bar / confirm_1bar_body
+                 Wait one 1-minute bar after the signal, then enter at that bar's close. delay_1bar enters with no
+                 condition (the control for the one-minute delay); confirm_1bar enters only if that close is beyond
+                 the signal bar's close in the trade's direction; confirm_1bar_body only if that bar itself closes
+                 green (CALL) / red (PUT). An unconfirmed signal is dropped, not retried.
+  resting_stop_gamma / resting_stop_nocap / resting_stop_nocap_gamma
+                 resting_stop with the convexity term 0.5 x gamma x distance^2 and/or without the ask clip.
 
 Premium exits are checked once per 1-minute bar close against the newest recorded snapshot at or before the bar end
 (+10 s for the recorder's lag), never a later one. Exit and entry fills use the same SnapshotQuoteSource rule as
@@ -45,7 +60,7 @@ from datetime import date, time, timedelta
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
 from scalpcity import engine as engine_mod
-from scalpcity.bot import Bot, effective_stop
+from scalpcity.bot import Bot, State, effective_stop
 from scalpcity.broker import ModeledBroker
 from scalpcity.config import BOT_SPECS, TICKERS, Settings
 from scalpcity.engine import Engine
@@ -53,7 +68,7 @@ from scalpcity.events import EventLog
 from scalpcity.quotes import SnapshotQuoteSource
 from scalpcity.replay import ReplayFeed, run_replay
 from scalpcity.triggers import RangeBreak
-from scalpcity.types import ET
+from scalpcity.types import ET, Fill
 from replay_webull import stock_bars, trades as pair_trades
 
 ROOT = "data/webull"
@@ -78,9 +93,107 @@ VARIANTS = {
     "intrabar_tight0.5": {"intrabar_stop": True, "stop_atr": 0.5},
     "stop_0.75": {"stop_atr": 0.75},
     "stop_0.5": {"stop_atr": 0.5},
+    "resting_stop": {"resting_stop": True, "cap": "ask"},
+    "resting_stop_gamma": {"resting_stop": True, "gamma": True, "cap": "ask"},
+    "resting_stop_nocap": {"resting_stop": True},
+    "resting_stop_nocap_gamma": {"resting_stop": True, "gamma": True},
+    # The physically consistent version: a resting order triggers the moment the level is touched, so detection is
+    # intrabar AND the fill is at the level. The resting_stop variants above keep close-based detection, which a
+    # resting order cannot do.
+    "resting_intrabar": {"resting_stop": True, "intrabar_stop": True},
+    "resting_intrabar_gamma": {"resting_stop": True, "intrabar_stop": True, "gamma": True},
+    "resting_intrabar_cap": {"resting_stop": True, "intrabar_stop": True, "cap": "ask"},
+    # Wait one 1-minute bar after the signal before entering. delay_1bar is the control: it enters on the next bar
+    # with no condition at all, so it isolates the cost of being one minute late from any edge in the condition.
+    "delay_1bar": {"confirm": "any"},
+    "confirm_1bar": {"confirm": "close"},
+    "confirm_1bar_body": {"confirm": "body"},
 }
 DAILY_LOSS = 800.0   # live value; --nocap sets it out of reach to isolate each rule from the loss-room gate
 LOCK_KEEP = 0.6   # rules.md: exit level = entry + 0.6 x (best - entry), fitted on two of Nick's panels
+
+
+class GreekSource:
+    """Quoted delta and gamma per contract from the recorder's own snapshots (data/webull/DAY/snapshots.jsonl).
+
+    Same picking rule as SnapshotQuoteSource.get: the first snapshot within 60 s after `ts`, else the newest
+    within 60 s before it. Returns (abs(delta), gamma) or None when the recorder saved neither.
+    """
+
+    def __init__(self, root: str):
+        self.root, self._days = root, {}
+
+    def _load(self, day: str) -> list:
+        if day not in self._days:
+            rows = []
+            path = os.path.join(self.root, day, "snapshots.jsonl")
+            if os.path.exists(path):
+                with open(path) as handle:
+                    for line in handle:
+                        snap = json.loads(line)
+                        g = {}
+                        for sn in snap.get("snapshots", []):
+                            try:
+                                g[sn["symbol"]] = (abs(float(sn["delta"])), float(sn.get("gamma") or 0.0))
+                            except (TypeError, ValueError, KeyError):
+                                pass
+                        rows.append((date_from_iso(snap["recorded_at"]), g))
+            self._days[day] = sorted(rows, key=lambda r: r[0])
+        return self._days[day]
+
+    def get(self, contract: str, ts):
+        day = ts.astimezone(ET).date().isoformat()
+        rows = [(t, g[contract]) for t, g in self._load(day) if contract in g]
+        later = [r for r in rows if ts <= r[0] <= ts + timedelta(seconds=60)]
+        earlier = [r for r in rows if ts - timedelta(seconds=60) <= r[0] < ts]
+        pick = later[0] if later else (earlier[-1] if earlier else None)
+        return pick[1] if pick else None
+
+
+def date_from_iso(s: str):
+    from datetime import datetime as _dt
+    return _dt.fromisoformat(s)
+
+
+class RestingStopBroker(ModeledBroker):
+    """ModeledBroker, except a stop exit is priced at the stop level rather than at the bar-end bid.
+
+    The engine sends SELL_CLOSE after the bar closes, so the recorded bid already reflects the overshoot past the
+    stop. A resting stop order would have triggered at the level. This adds the premium back:
+
+        fill = bid + |delta| x dist                      (+ 0.5 x gamma x dist^2 when `gamma`)
+        dist = max(0, sgn x (stop_level - close_of_exit_bar))      in underlying dollars
+
+    and never above the quoted ask (a seller cannot beat the offer). Only STOP and TRAIL_STOP are corrected;
+    TIME, TARGET and every premium-based exit keep the real bid. `levels` is filled in by the Patch below.
+    """
+    source = "modeled"
+
+    def __init__(self, greeks: GreekSource, levels: dict, use_gamma: bool, stats: dict, cap: str | None):
+        self.greeks, self.levels, self.use_gamma, self.stats, self.cap = greeks, levels, use_gamma, stats, cap
+
+    def execute(self, intent, contract, quote, ts):
+        if intent.kind != "SELL_CLOSE" or intent.reason not in ("STOP", "TRAIL_STOP"):
+            return super().execute(intent, contract, quote, ts)
+        got = self.levels.get(intent.bot_id)
+        g = self.greeks.get(contract, ts)
+        if got is None or g is None:
+            self.stats["skipped"] = self.stats.get("skipped", 0) + 1
+            return super().execute(intent, contract, quote, ts)
+        stop, sgn = got
+        dist = max(0.0, sgn * (stop - intent.und_price))
+        delta, gamma = g
+        add = delta * dist + (0.5 * gamma * dist * dist if self.use_gamma else 0.0)
+        price = quote.bid + add
+        if self.cap == "ask":
+            price = min(quote.ask, price)
+        if price <= 0:
+            return None
+        self.stats["corrected"] = self.stats.get("corrected", 0) + 1
+        self.stats["added_premium"] = self.stats.get("added_premium", 0.0) + (price - quote.bid)
+        self.stats["dist"] = self.stats.get("dist", 0.0) + dist
+        self.stats["over_ask"] = self.stats.get("over_ask", 0) + (1 if quote.bid + add > quote.ask else 0)
+        return Fill(intent.bot_id, intent.kind, contract, intent.qty, round(price, 2), self.source, ts)
 
 
 class RangeBreakBuffer(RangeBreak):
@@ -129,6 +242,16 @@ class Patch:
 
     def __init__(self, cfg: dict, quotes: SnapshotQuoteSource):
         self.cfg, self.quotes = cfg, quotes
+        self.levels: dict = {}          # bot_id -> (stop level in force at the exit, sgn)
+        self.greeks = GreekSource(ROOT)
+        self.stats: dict = {}           # RestingStopBroker counters, accumulated over every day
+
+    def broker(self):
+        """RestingStopBroker for the resting_stop variants, the live ModeledBroker otherwise."""
+        if not self.cfg.get("resting_stop"):
+            return ModeledBroker()
+        return RestingStopBroker(self.greeks, self.levels, bool(self.cfg.get("gamma")), self.stats,
+                                 self.cfg.get("cap"))
 
     def decision_bid(self, contract, ts):
         day = ts.astimezone(ET).date().isoformat()
@@ -146,7 +269,7 @@ class Patch:
 
     def __enter__(self):
         cfg, patch = self.cfg, self
-        self.saved = (Bot._manage, Bot._side, engine_mod._TRIGGERS["range"], engine_mod.BOT_SPECS)
+        self.saved = (Bot._manage, Bot._side, Bot._evaluate_flat, engine_mod._TRIGGERS["range"], engine_mod.BOT_SPECS)
         orig_manage, orig_side = Bot._manage, Bot._side
 
         if cfg.get("calls_only"):
@@ -185,6 +308,62 @@ class Patch:
             Bot._manage = _manage
             orig_manage = _manage   # so a later exit patch wraps this one
 
+        if cfg.get("resting_stop"):
+            inner_rs = orig_manage
+
+            def _manage(self, bar, now, ind):
+                out = inner_rs(self, bar, now, ind)
+                # After the live close-based decision: the trail has been updated with this bar's close, so
+                # effective_stop() is the level that was actually in force when the exit fired.
+                p = self.position
+                if p is not None and self.exit_reason in ("STOP", "TRAIL_STOP"):
+                    patch.levels[self.bot_id] = (effective_stop(p), 1 if p.right == "CALL" else -1)
+                return out
+            Bot._manage = _manage
+            orig_manage = _manage
+
+        if cfg.get("confirm"):
+            mode = cfg["confirm"]
+            orig_eval = Bot._evaluate_flat
+
+            def _evaluate_flat(self, bar, now, ind, view):
+                pend = getattr(self, "_confirm_pending", None)
+                if pend is not None:
+                    self._confirm_pending = None
+                    side, sig_close = pend
+                    t = now.time()
+                    # The live gates again on the confirmation bar: a signal on the last allowed bar never enters.
+                    open_for_entry = (not self.locked and not self.paused and not self.stale
+                                      and t < self.s.no_entry_from
+                                      and t <= (self.spec.last_entry or self.s.last_entry)
+                                      and (self.cooldown_until is None or now >= self.cooldown_until))
+                    if open_for_entry:
+                        sgn = 1 if side == "CALL" else -1
+                        if mode == "any":
+                            ok = True
+                        elif mode == "body":
+                            ok = sgn * (bar.close - bar.open) > 0
+                        else:
+                            ok = sgn * (bar.close - sig_close) > 0
+                        if ok:
+                            # Entry price, stop, target and size all come from THIS bar, as a live entry here would.
+                            return self._fire(bar, ind, side, view)
+                        self._set(State.IDLE, "CONFIRM_FAIL",
+                                  f"{side} signal at {sig_close:.2f} not confirmed by the next bar close {bar.close:.2f}")
+                    else:
+                        self._set(State.IDLE, "CONFIRM_WINDOW", f"{side} signal at {sig_close:.2f} could not be confirmed in the window")
+                    return []
+                out = orig_eval(self, bar, now, ind, view)
+                if out and self.position is not None and self.pending == "entry":
+                    # The live code just fired. Undo it, remember the side and the signal close, decide next bar.
+                    side = self.position.right
+                    self.position, self.pending = None, None
+                    self._confirm_pending = (side, bar.close)
+                    self._set(State.IDLE, "AWAIT_CONFIRM", f"{side} signal at {bar.close:.2f}, waiting one bar for confirmation")
+                    return []
+                return out
+            Bot._evaluate_flat = _evaluate_flat
+
         lock, tp, gb = cfg.get("pct_lock"), cfg.get("tp"), cfg.get("giveback")
         if lock or tp or gb:
             def _manage(self, bar, now, ind):
@@ -216,7 +395,7 @@ class Patch:
         return self
 
     def __exit__(self, *exc):
-        Bot._manage, Bot._side, engine_mod._TRIGGERS["range"], engine_mod.BOT_SPECS = self.saved
+        Bot._manage, Bot._side, Bot._evaluate_flat, engine_mod._TRIGGERS["range"], engine_mod.BOT_SPECS = self.saved
 
 
 def settings_for(cfg: dict) -> Settings:
@@ -236,13 +415,15 @@ def run_variant(name, cfg, days, all_days, out):
     rows, blocked = [], {}
     logdir = os.path.join(out, "logs", name)
     os.makedirs(logdir, exist_ok=True)
-    with Patch(cfg, quotes):
+    patch = Patch(cfg, quotes)
+    with patch:
         for day in days:
             i = all_days.index(day)
             use = all_days[max(0, i - 2): i + 1]
             bars = {t: [b for d in use for b in stock_bars(ROOT, t, d)] for t in TICKERS}
             log = EventLog(logdir, "replay")
-            eng = Engine(settings_for(cfg), log, ModeledBroker(), quotes)
+            broker = patch.broker()
+            eng = Engine(settings_for(cfg), log, broker, quotes)
             run_replay(eng, ReplayFeed(bars), date.fromisoformat(day))
             evs = log.read(date.fromisoformat(day))
             for e in evs:
@@ -268,6 +449,12 @@ def run_variant(name, cfg, days, all_days, out):
                              "side": "CALL" if len(c) > len(tk) + 6 and c[len(tk) + 6] == "C" else "PUT",
                              "qty": q, "in_px": t.get("in_px"), "out_px": t.get("out_px"),
                              "exit_reason": reason, "pnl": t["pnl"]})
+    if patch.stats:
+        print(f"  resting-stop fills: {patch.stats.get('corrected', 0)} corrected, "
+              f"{patch.stats.get('skipped', 0)} left at the bid (no level or no greeks), "
+              f"{patch.stats.get('over_ask', 0)} above the recorded ask, "
+              f"mean added premium {patch.stats.get('added_premium', 0.0) / max(1, patch.stats.get('corrected', 0)):.3f}, "
+              f"mean distance {patch.stats.get('dist', 0.0) / max(1, patch.stats.get('corrected', 0)):.3f} underlying $")
     return rows, blocked, quotes.missing
 
 
