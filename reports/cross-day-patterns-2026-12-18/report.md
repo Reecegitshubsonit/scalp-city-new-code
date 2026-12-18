@@ -26,7 +26,8 @@ not a uniform improvement - 11 days were red on both and 11 green on both.
 ## 1. Two claims from the day notes that the count does not support
 
 These were written into the per-day calendar notes and are wrong. Both came from reading the
-loud instances rather than all of them.
+loud instances rather than all of them. The affected notes have since been amended to say what
+the count says and to cite this report; the days themselves are unchanged.
 
 - **"Re-entering after a stop is a leak."** It is not, in either book. A bot re-entering the same
   side within 15 minutes of its own stop-out: regular 51 trades, +$968, +$19/trade; new code

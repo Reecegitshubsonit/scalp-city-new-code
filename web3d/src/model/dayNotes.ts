@@ -86,7 +86,7 @@ export const DAY_NOTES: Record<string, DayNote> = {
   },
   "2026-11-02": {
     short: "Good RANGE day, IWM ground it down",
-    issue: "A clean +$2,060, but IWM-EMA50 gave back -$250 over 6 afternoon trades in a 0.14-0.22 ATR range, and IWM-RANGE turned a +$250 peak into a -$260 close. Nothing stopped either bot re-entering the idea that had just failed.",
+    issue: "A clean +$2,060, but IWM-EMA50 gave back -$250 over 6 afternoon trades in a 0.14-0.22 ATR range, and IWM-RANGE turned a +$250 peak into a -$260 close. Both were small and both were re-entries into an idea that had just failed - though counted over all 35 days re-entry after a stop is not a leak on this engine (51 trades, +$968), so these two are instances, not a pattern (reports/cross-day-patterns-2026-12-18).",
     improve: "The failure mode is repetition, not direction. IWM-EMA50's 11:52, 13:05 and 15:28 CALLs were the same signal three times in a market with no range. The engine has no memory of a signal that just got stopped.",
     positives: "The 09:46-10:22 breakout was read correctly by all three RANGE bots (+$1,250 on 3) and the 10:49-10:58 EMA50 PUT pair (+$990 on 2) was a real reversal call, not luck: both QQQ and SPY were above VWAP and rolling under EMA50 when the entries fired. Five of eleven trades exited within $50 of their peak.",
     better: "QQQ-RANGE's +$1,000 came out of a 9-minute hold that still had momentum behind it; the fixed target cut it. A 9-minute QQQ data gap (14:24-14:33) also went completely unflagged, which on a day with an open position would have meant managing a trade blind.",
@@ -111,7 +111,7 @@ export const DAY_NOTES: Record<string, DayNote> = {
   "2026-11-05": {
     short: "SPY-EMA50 re-bought a failing CALL",
     issue: "SPY-EMA50 bought the same failing CALL twice between 11:13 and 11:44 for -$1,840 combined. The second attempt was held 26 minutes from a +$490 peak to a -$1,140 close. That one bot gave back nearly two thirds of the morning's gain.",
-    improve: "The per-bot cooldown after a loss is far too short to matter, and nothing prevents re-entering an identical signal inside the same half hour. Note the first SPY-EMA50 CALL was already a -$700 stop at 11:16, so the engine knew the signal had failed and allowed it again two minutes later.",
+    improve: "The first SPY-EMA50 CALL was already a -$700 stop at 11:16 and the engine allowed the same signal again two minutes later. Tempting to blame the short cooldown, but the count says otherwise: across all 35 days this engine's re-entries after a stop made +$968 over 51 trades (reports/cross-day-patterns-2026-12-18). What is wrong here is the second entry's quality, not the fact that it was a second entry.",
     positives: "The 09:46-09:57 PUT sweep by the three RANGE bots (+$3,070 on 3) was the strategy working exactly as designed: short the down-break, hold 6-14 minutes, exit at target. IWM-EMA50's 11:33 CALL (+$530) exited within a dollar of its peak. Five of ten trades were textbook.",
     better: "QQQ-RANGE's +$1,750 PUT hit target with QQQ still 10 points below VWAP, so the biggest winner was the most under-harvested trade. The five IWM-EMA50 NO_FILL refusals at 11:30-11:38 happened to save money during the SPY-EMA50 mess, but that was luck, not a rule, and it should not be counted as the system working.",
     source: "logs/2026-11-05-live.jsonl",
@@ -127,7 +127,7 @@ export const DAY_NOTES: Record<string, DayNote> = {
   "2026-11-09": {
     short: "Perfect 6/6, but one correlated bet",
     issue: "Six trades, six winners, +$4,870 and nothing to criticise in the execution. The risk is structural: all six were CALLs on the same one-way gap-up, entered within 18 minutes. The engine held what was effectively a single position at six times size and had no way of knowing it. Reverse the morning and every bot loses together, which is precisely what happened on 2026-10-21 and again on 2026-12-14.",
-    improve: "Correlated exposure is unmeasured. The engine tracks per-bot risk and an engine-wide loss cap, but nothing counts how many bots are on the same side at the same time. This is the single biggest unaddressed risk in the book and this day is the flattering version of it.",
+    improve: "Correlated exposure is unmeasured. The engine tracks per-bot risk and an engine-wide loss cap, but nothing counts how many bots are on the same side at the same time. This is the single biggest unaddressed risk in the book and this day is the flattering version of it. Counted over all 35 days it is also the costly one: same-minute same-side clusters on this engine are -$7,350 over 69 trades (-$107 each) against -$1.33 a trade for solo entries, which is very nearly the whole of this engine's loss (reports/cross-day-patterns-2026-12-18).",
     positives: "The timing was strategic, not lucky. VWAP bots entered 09:32-09:34 as price crossed above VWAP with EMA50 four points below, and the RANGE bots waited for the 09:47-09:50 break confirmation rather than front-running it. Holds of 3-22 minutes, every exit at target, and maximum adverse excursion of exactly zero on all six trades.",
     better: "This is the clearest case in the data for the trailing exit that shipped three days later: QQQ-RANGE peaked at +$1,170 and took +$900 at its fixed target on a day that trended all morning. A 17-minute data gap (13:39-13:56) also went unnoticed; harmless with no position open, but nothing in the engine flagged it.",
     source: "logs/2026-11-09-live.jsonl",
@@ -137,7 +137,7 @@ export const DAY_NOTES: Record<string, DayNote> = {
     issue: "The 09:32-09:57 PUT sequence lost -$2,090 across 8 trades, each one a fresh short into a market that was already below VWAP and bouncing. Four of those trades never showed a dollar of open profit. SPY-VWAP shorted three times inside 10 minutes (-$400, -$160, -$550).",
     improve: "There is no record of a signal having just failed. Each entry is evaluated from scratch, so a bot that was stopped out 60 seconds ago fires again on the same conditions. Fixing this changes which entries are taken rather than how many on most days, so it can be measured honestly at matched trade count.",
     positives: "After 10:00 the engine made +$870 on 9 trades. QQQ-VWAP's 10:38 PUT (+$1,280) was the trade of the day: entered 0.2 below VWAP with EMA50 two points above, held 9 minutes, exited within $255 of the peak. SPY-EMA50 and SPY-RANGE both read the same move correctly.",
-    better: "The morning losers were individually small; what made them add up was that they were the same trade over and over. Capping repeat attempts per bot per direction per hour would have saved roughly $1,000 here without touching a single winner, which makes it one of the few changes that does not cut trade count across the board.",
+    better: "The morning losers were individually small and they were the same trade over and over, so capping repeat attempts would have saved roughly $1,000 on this day. It does not generalise: counted over all 35 days, re-entry after a stop is +$968 over 51 trades on this engine (reports/cross-day-patterns-2026-12-18). This day is a bad run of a behaviour that pays on average.",
     source: "logs/2026-11-10-live.jsonl",
   },
   "2026-11-11": {
@@ -199,7 +199,7 @@ export const DAY_NOTES: Record<string, DayNote> = {
   "2026-11-20": {
     short: "Two VWAP shorts cost more than any winner made",
     issue: "QQQ-VWAP's 09:34 and 09:40 PUTs (-$1,060 and -$790) shorted at VWAP into a bounce, 6 minutes apart, neither showing a dollar of open profit. They cost more than every winner on the day except one.",
-    improve: "Same VWAP-touch problem for the fourth session running, plus the repeat-entry problem: two attempts at the same idea inside 7 minutes. Neither has been addressed and both show up again in December.",
+    improve: "Same VWAP-touch problem for the fourth session running, and it shows up again in December. The two attempts inside 7 minutes look like the second problem but are not: re-entry after a stop is profitable across the book (reports/cross-day-patterns-2026-12-18), so the VWAP entry condition is the one to chase.",
     positives: "The 10:14-10:30 PUT cluster was the system at its best: QQQ-VWAP +$3,050, IWM-VWAP +$590, QQQ-RANGE +$650, one coordinated move, all trailing exits, all held 7-16 minutes. That is the engine doing what it was built to do.",
     better: "SPY-RANGE peaked +$1,540 and kept +$130; IWM-RANGE peaked +$280 and closed -$10. The late joiners in a move give back everything, because they arm the trail only once the move is already mature and then trail off an ATR that has already expanded. An entry-ATR-based trail protects exactly these trades at no cost in trade count.",
     source: "logs/2026-11-20-live.jsonl",
@@ -209,7 +209,7 @@ export const DAY_NOTES: Record<string, DayNote> = {
     issue: "QQQ-RANGE bought the same CALL break three times (10:26, 10:32, 10:37) and lost -$1,900. The level had already rejected twice, QQQ was 7-8 points above VWAP on a 2.5 ATR day, and the third attempt was taken 11 minutes after the first failure. This is the clearest re-entry failure in the entire paper period.",
     improve: "There is no level memory and no penalty for an immediately failed break. The same trigger that found a +$2,910 trade at 09:58 fired three times into rejection an hour later and the engine treated all four identically.",
     positives: "QQQ-VWAP's 09:58 CALL held 37 minutes for +$2,910 - the longest useful hold to that point and clearly strategic: entered 1 point above VWAP with EMA50 15 points below and the trend intact, held through a -$465 drawdown, exited on the trail.",
-    better: "It peaked at +$3,860, and IWM-VWAP peaked +$805 to keep +$400. The day made its money on one bot and gave roughly half of it back to giveback and re-entries. Fix the re-entry rule and the trail and this is a +$4,000 day on identical signals.",
+    better: "It peaked at +$3,860, and IWM-VWAP peaked +$805 to keep +$400. The day made its money on one bot and gave roughly half of it back. The three QQQ-RANGE attempts at one rejected level are the visible cost, but re-entry as a behaviour is +$968 over 51 trades on this engine (reports/cross-day-patterns-2026-12-18) - so the fix worth testing here is the trail, not a re-entry rule.",
     source: "logs/2026-11-23-live.jsonl",
   },
   "2026-11-24": {
@@ -239,7 +239,7 @@ export const DAY_NOTES: Record<string, DayNote> = {
   "2026-12-01": {
     short: "QQQ-VWAP round-tripped the same signal",
     issue: "QQQ-VWAP ran the day in a circle: +$1,150 at 09:45, then -$1,210 at 10:06 on an entry 0.35 above VWAP in the same direction it had just exited, then +$1,360 at 10:33. Same bot, same signal, three outcomes inside an hour. The 10:06 trade peaked at +$265 and troughed at -$235 on the bars, so the -$1,210 close means the stop was hit through a gap after the trail had armed.",
-    improve: "Two things to chase. The engine has no notion that a signal just resolved, so it re-entered immediately. And the gap-through on the 10:06 exit means the trail stop is being filled far from where it sits, which inflates every loss in the V2 book and is not visible in the exit statistics.",
+    improve: "The thing to chase is the exit, not the re-entry: the 10:06 trade was a poor entry rather than a poor decision to re-enter, and re-entry after a stop is profitable across this book (reports/cross-day-patterns-2026-12-18). The gap-through on the 10:06 exit means the trail stop is being filled far from where it sits, which inflates every loss in the V2 book and is not visible in the exit statistics.",
     positives: "Six winners including two long holds (QQQ-VWAP +$1,360 over 28 minutes, IWM-EMA50 +$415 over 29 minutes) that V1 would have cut in half. The reduced sizing on the IWM and EMA50 bots (4-5 contracts) is holding up well.",
     better: "The two big QQQ-VWAP winners peaked at +$2,575 and +$2,475 and returned +$1,150 and +$1,360 - $2,540 of giveback on a day that netted +$950. Eight SPY-RANGE entries were also refused for LOSS_ROOM between 09:51 and 09:57, so one bot was effectively shut out of the whole session because of losses taken elsewhere.",
     source: "logs/2026-12-01-live.jsonl",
@@ -311,7 +311,7 @@ export const DAY_NOTES: Record<string, DayNote> = {
   "2026-12-14": {
     short: "Three tickers, one break, one loss",
     issue: "The 09:46-09:54 CALL break cluster (QQQ-RANGE -$730, SPY-RANGE -$520, IWM-RANGE -$230) bought the same break on three tickers simultaneously and all three were stopped within 8 minutes on the same reversal. -$1,480 from one correlated decision, which is the entire day's loss.",
-    improve: "Correlated same-side entries across tickers are still counted as three separate risks. This is the pattern that won on 2026-11-09 and lost on 2026-10-21, 2026-12-14 and 2026-12-18, and it has never been addressed. Nothing in the engine knows that three bots are holding one idea.",
+    improve: "Correlated same-side entries across tickers are still counted as three separate risks, and on this engine that is where the money goes: 30 such groups over the 35 days, 69 trades, -$7,350, against -$1.33 a trade for solo entries (reports/cross-day-patterns-2026-12-18). Note the same measure on the new code comes out positive, so this is a fault of this book specifically. Nothing in the engine knows that three bots are holding one idea.",
     positives: "SPY-VWAP's 09:33 CALL held 21 minutes for +$1,010, and the late PUT cluster (QQQ-VWAP +$400, IWM-EMA50 +$52, IWM-RANGE +$60, SPY-EMA50 -$36) was patient and correctly sized at 4-10 contracts with holds of 8-30 minutes. Five winners on a losing day.",
     better: "SPY-VWAP peaked +$1,685 and kept +$1,010. QQQ-VWAP peaked +$1,110 and kept +$400. The day's winners were correct and under-harvested while its losers were all one trade wearing three names. Both halves of that sentence are fixable without touching trade count.",
     source: "logs/2026-12-14-live.jsonl",
@@ -413,7 +413,7 @@ export const DAY_NOTES_NEWCODE: Record<string, DayNote> = {
     issue: "Nothing lost, yet three entries were refused NO_FILL (QQQ-VWAP 09:33, IWM-VWAP 09:35, SPY-RANGE 09:51) during the cleanest up-move of the week. The day's size was decided by fills, not by the strategy.",
     improve: "Three refusals inside 18 minutes on the same signal direction says the quote or spread gate is rejecting entries exactly when the market moves fastest - the moment the strategy is most right is the moment it cannot get on.",
     positives: "All three fills were correct and patiently held: SPY-VWAP 6 minutes +$580, QQQ-RANGE 27 minutes +$1,240, IWM-RANGE 15 minutes +$350. Every one at target, with zero or near-zero adverse excursion, entered above VWAP with EMA50 4-8 points below.",
-    better: "All three were CALLs in the same window, so this is a single correlated bet that happened to be right - the same shape that lost -$2,190 on 2026-12-18. A 17-minute data gap (13:39-13:56) also passed with nothing logged.",
+    better: "All three were CALLs in the same window, so this is a single correlated bet. It is worth being careful with that word: counted over all 35 days, same-minute same-side clusters are this engine's BETTER trades (70 trades, +$4,849, +$69 each, against +$20 for solo entries), so the concentration is real risk but it is not where this book loses money (reports/cross-day-patterns-2026-12-18). A 17-minute data gap (13:39-13:56) also passed with nothing logged.",
     source: "logs-ema5/2026-11-09-live.jsonl",
   },
   "2026-11-10": {
@@ -521,9 +521,9 @@ export const DAY_NOTES_NEWCODE: Record<string, DayNote> = {
     source: "logs-ema5/2026-11-30-live.jsonl",
   },
   "2026-12-01": {
-    short: "Best day; one correlated minute cost -$1,980",
-    issue: "The 10:15 PUT cluster was the single bad decision: QQQ-VWAP -$830, SPY-RANGE -$680 and SPY-EMA50 -$470, all entered in the same minute, all stopped, none ever green. -$1,980 out of one correlated moment on a +$4,230 day.",
-    improve: "Three bots, one signal, one minute, and no awareness between them. It is the same shape as 2026-11-13 and 2026-12-18, and it is now the most repeated structural failure in this book.",
+    short: "Best day; one bad minute cost -$1,980",
+    issue: "The 10:15 PUT cluster was the single bad decision: QQQ-VWAP -$830, SPY-RANGE -$680 and SPY-EMA50 -$470, all entered in the same minute, all stopped, none ever green. -$1,980 in one minute on a +$4,230 day.",
+    improve: "Three bots, one signal, one minute, and no awareness between them. The same shape appears on 2026-11-13 and 2026-12-18 - but counted over all 35 days it is not a structural failure at all: same-minute same-side clusters are +$4,849 over 70 trades here (+$69 each, better than the +$20 of solo entries) and 17 of 32 groups were profitable (reports/cross-day-patterns-2026-12-18). These three were a bad draw, not a leak.",
     positives: "The highest trade and win count in the period - 11 winners from 19 - and +$7,800 of target profit. QQQ-VWAP's 10:33 CALL (+$1,820 over 23 minutes) and SPY-VWAP's 10:10 PUT (+$1,060 in 5 minutes) were both held to target through drawdowns, and the reduced-size EMA50 bots went 3 for 3.",
     better: "SPY-RANGE's 09:50 CALL peaked +$735 and stopped for -$270. Worth noting the day also shows 19 trades running without any degradation in quality, which matters because any fix worth adopting here has to improve per-trade results rather than simply cut the number of trades.",
     source: "logs-ema5/2026-12-01-live.jsonl",
@@ -541,7 +541,7 @@ export const DAY_NOTES_NEWCODE: Record<string, DayNote> = {
     issue: "SPY-RANGE lost -$1,270 across three attempts at the same CALL level (10:07, 10:20, 10:29), the third coming 22 minutes after the first had failed. The three 09:33 PUTs (QQQ-VWAP -$770, SPY-VWAP -$420, IWM-VWAP +$130) were also one signal taken on three tickers in the same minute.",
     improve: "The failed-break memory is not covering repeats at a range that has re-formed, which is the same gap seen on 2026-11-23. Two documented instances, three weeks apart, and the behaviour is unchanged.",
     positives: "QQQ-EMA50's 10:10 CALL (+$1,120 over 22 minutes at 7 contracts) was the standout trade and IWM-RANGE's 10:11 CALL (+$260) read the same move. The reduced-size EMA50 bot was the only family in profit on the day.",
-    better: "SPY-RANGE's third attempt peaked +$475 before stopping for -$450. The engine paid -$1,270 to re-learn a level it had already tested, while the one trade allowed to run made +$1,120. That is a re-entry rule, not a trade-count cut - the distinct ideas stay the same.",
+    better: "SPY-RANGE's third attempt peaked +$475 before stopping for -$450. The engine paid -$1,270 to re-learn a level it had already tested, while the one trade allowed to run made +$1,120. Worth testing as a level rule rather than a re-entry rule: re-entry after a stop is +$4,220 over 47 trades on this engine (reports/cross-day-patterns-2026-12-18), so what failed here was three attempts at one unresolved level, not the act of going again.",
     source: "logs-ema5/2026-12-03-live.jsonl",
   },
   "2026-12-04": {
@@ -557,7 +557,7 @@ export const DAY_NOTES_NEWCODE: Record<string, DayNote> = {
     issue: "QQQ-VWAP and SPY-VWAP both shorted at 09:38 for -$2,330 combined, neither ever showing a dollar of profit, both with price sitting on VWAP and 7 points below EMA50. SPY-VWAP then shorted three more times (09:49, 10:01, 10:15) for another -$1,000.",
     improve: "Four SPY-VWAP shorts in 37 minutes, all stopped. The failed-signal memory is applied to breaks but not to the VWAP trigger, so a VWAP entry that has just failed is re-evaluated from scratch on the next bar.",
     positives: "Eleven of twelve trades were PUTs and the direction was eventually right: QQQ-VWAP's 10:45 PUT made +$1,130 at target over 17 minutes and IWM-RANGE's 10:30 PUT +$260. IWM finished net positive.",
-    better: "The 09:38 pair is the expensive part and it was a duplicate - one position per signal halves it. With the cap off since 2026-11-16, nothing stopped the session after -$2,290 in the first ten minutes either.",
+    better: "The 09:38 pair is the expensive part and it was a duplicate, so one position per signal halves this day - but note that duplicates are not a general leak on this engine (clusters +$69 per trade against +$20 solo, reports/cross-day-patterns-2026-12-18); this pair was simply a bad signal taken twice. With the cap off since 2026-11-16, nothing stopped the session after -$2,290 in the first ten minutes either.",
     source: "logs-ema5/2026-12-07-live.jsonl",
   },
   "2026-12-08": {
@@ -579,7 +579,7 @@ export const DAY_NOTES_NEWCODE: Record<string, DayNote> = {
   "2026-12-10": {
     short: "Best day: +$8,103, 8 of 9 at target",
     issue: "The only loser, IWM-RANGE's 09:48 PUT (-$550), shorted the break two minutes after IWM-VWAP had already taken the same move, and was stopped at the exact low before the real decline began. Entry timing inside an idea that was entirely correct.",
-    improve: "Even on the best day the duplicate-entry pattern shows up: two bots, one move, the second one in late and stopped. The cost here was small only because the day was right.",
+    improve: "Two bots, one move, the second one in late and stopped. Across the book that shape pays (clusters +$69 per trade against +$20 solo, reports/cross-day-patterns-2026-12-18), so the lesson is narrower than it looks: being second into a move is fine, being second into it four minutes late is not.",
     positives: "The best session in the book and earned rather than lucky. Nine trades, all PUTs, eight at target, +$8,653 of target profit against a single -$550 stop. QQQ-EMA50's +$1,535 exited within $2 of its peak and SPY-EMA50 held 27 minutes for +$1,108 at 4 contracts. Every entry was below VWAP with EMA50 above.",
     better: "QQQ-VWAP peaked +$1,700 and took +$1,030 at its 2 ATR target while QQQ fell another 6 points afterwards, and QQQ-RANGE did the same. On a day that trends this hard the fixed target is the binding constraint - this is the one genuine argument in this book for a trailing exit, and it should be tested on trend days specifically rather than adopted across the board.",
     source: "logs-ema5/2026-12-10-live.jsonl",
@@ -619,7 +619,7 @@ export const DAY_NOTES_NEWCODE: Record<string, DayNote> = {
   "2026-12-17": {
     short: "Four for four, fills fought both ends",
     issue: "Nothing was lost, but two entries were refused NO_FILL (QQQ-RANGE 09:46, SPY-RANGE 09:47) and three exit retries were needed at 10:03-10:04, so both ends of the day's best trades were fighting fills. The size of the result was set by the broker, not the strategy.",
-    improve: "All four trades were the same side inside the same 15 minutes, so this is a single correlated bet - the same shape that lost -$2,190 the very next session. Winning days hide this risk exactly as losing days expose it.",
+    improve: "All four trades were the same side inside the same 15 minutes, so the day is one bet rather than four. That is a position-sizing fact worth knowing, not a fault: counted over all 35 days this engine's same-minute same-side clusters make +$69 a trade against +$20 for solo entries (reports/cross-day-patterns-2026-12-18). The exposure is concentrated; the edge is not worse for it.",
     positives: "Four for four, every exit at target, holds of 3-17 minutes, worst adverse excursion -$225. All four were CALLs above VWAP with EMA50 2-6 points below: trend-following in a confirmed trend, which is this engine's single best setup.",
     better: "A 47-minute data gap (11:41-12:28) passed unflagged after the bots had finished - harmless here, but nothing in the engine noticed the feed had stopped. And the refused entries mean the cleanest day of the month was also an undersized one.",
     source: "logs-ema5/2026-12-17-live.jsonl",
@@ -627,7 +627,7 @@ export const DAY_NOTES_NEWCODE: Record<string, DayNote> = {
   "2026-12-18": {
     short: "Paid three times to find one move",
     issue: "Three CALL breaks at 09:47-09:51 across IWM, SPY and QQQ all failed together for -$2,190 - the same correlated break-cluster that cost -$1,980 on 2026-12-01 and -$1,820 on 2026-11-13. QQQ-RANGE's -$1,080 had no favourable excursion at all.",
-    improve: "Three sessions, the same failure, unchanged. The engine still treats three bots entering one idea in the same minute as three independent risks, and it is now the most expensive repeated pattern in this book.",
+    improve: "The engine treats three bots entering one idea in the same minute as three independent risks, which concentrates exposure. It is not the expensive pattern it looks like from this day: over all 35 days clusters are +$4,849 on this engine against +$20 a trade for solo entries (reports/cross-day-patterns-2026-12-18). What repeats and does cost money is the first-four-minutes failure - 92 trades, -$20,898, 25% wins - and these three are part of it.",
     positives: "The 10:09-10:23 recovery was genuinely well executed: SPY-RANGE +$920, QQQ-VWAP +$1,370 in 5 minutes, QQQ-RANGE +$1,030 over 21 minutes, all at target, all taken after price had reclaimed VWAP. The engine came back from -$2,190 to +$140 without forcing anything.",
     better: "Those winners were the fourth, fifth and sixth attempts at the same up-move; the first three cost -$2,190. The trigger does find the move, but it pays three times to get there. Figures are from today's log at 15:35 ET with entries closed since 11:00, and are not yet reconciled against a saved report.",
     source: "logs-ema5/2026-12-18-live.jsonl",
