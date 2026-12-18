@@ -22,8 +22,16 @@ In all three the entry price, the 1 ATR stop, the trail and the position size co
 as a live entry there would. A signal that is not confirmed is dropped, not retried. A signal on the last
 allowed bar of the entry window never enters, because the confirmation bar is outside the window.
 
-The engine is otherwise live V2: 1 ATR stop, 1.5 ATR trail armed at 0.5 ATR, no target, entries until 10:59 ET,
-$800 engine-wide daily loss cap. The `nocap/` subdirectory repeats the run with the daily loss cap out of
+The engine is `~/scalp-city` (Scalp City V2, port 8010, view 5174): 1 ATR stop, 1.5 ATR trail armed at 0.5 ATR,
+no fixed target, entries until 10:59 ET, $800 engine-wide daily loss cap.
+
+**This is NOT the new engine.** `~/scalp-city-ema5` (port 8011, view 5175) is the copy that has been doing well:
+1 ATR stop plus a 2 ATR fixed target, no trail, daily loss cap effectively off, and its own engine code
+(`bot.py`, `engine.py`, `config.py` all differ). Over the 29 shared paper days in
+`reports/engine-compare-2026-12-13/` the new engine made +2,948 against V2's -6,034. The run below therefore
+answers the confirmation question for the OLD trail exit on V2's own recorded quotes, not for the new code.
+The new engine records its own paper account to `data/webull-ema5/` (35 days, 2026-10-29 to 2026-12-18); the
+same test has to be re-run there before any of this applies to it. The `nocap/` subdirectory repeats the run with the daily loss cap out of
 reach, so the loss-room gate cannot mask the rule.
 
 ## Result
