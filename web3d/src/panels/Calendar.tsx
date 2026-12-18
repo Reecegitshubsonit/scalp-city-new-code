@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { fetchDays } from '../net/api'
 import type { Day } from '../model/replay'
-import { DAY_NOTES } from '../model/dayNotes'
+import { DAY_NOTES_ACTIVE as DAY_NOTES } from '../model/dayNotes'
 import { formatPnl } from '../model/format'
 
 interface Props { loading: boolean; onPick: (d: Day) => void; onClose: () => void }
@@ -77,7 +77,7 @@ export function Calendar({ loading, onPick, onClose }: Props) {
                 const n = DAY_NOTES[date]
                 if (!d) return <div key={date} className="calday empty"><span className="caldate">{+date.slice(8)}</span></div>
                 return (
-                  <button key={date} className={`calday${picked === date ? ' on' : ''}`} onClick={() => setPicked(date)} title={n?.detail}>
+                  <button key={date} className={`calday${picked === date ? ' on' : ''}`} onClick={() => setPicked(date)} title={n?.issue ?? n?.detail}>
                     <span className="caldate">{+date.slice(8)}{d.mode !== 'live' && <span className="chip">{d.mode}</span>}</span>
                     <b className={cls(d.pnl ?? 0)}>{formatPnl(d.pnl ?? 0)}</b>
                     <small className="muted">{d.trades ?? 0} trades · {d.wins ?? 0} wins</small>
@@ -94,7 +94,11 @@ export function Calendar({ loading, onPick, onClose }: Props) {
                   <span className="muted">{sel.trades ?? 0} trades · {sel.wins ?? 0} wins</span>
                   <button disabled={loading} onClick={() => onPick(sel)}>{loading ? '...' : 'Replay'}</button>
                 </header>
-                <p><b>Biggest downfall:</b> {note ? note.detail : 'No note written for this day yet.'}</p>
+                {!note && <p>No note written for this day yet.</p>}
+                {note && <p><b>Biggest issue:</b> {note.issue ?? note.detail}</p>}
+                {note?.improve && <p><b>What needs to improve:</b> {note.improve}</p>}
+                {note?.positives && <p><b>Done well:</b> {note.positives}</p>}
+                {note?.better && <p><b>Even better:</b> {note.better}</p>}
                 {note && <small className="muted">Source: {note.source}</small>}
               </div>
             )}
