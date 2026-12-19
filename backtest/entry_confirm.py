@@ -13,6 +13,10 @@ Variants:
                     isolates the cost of being one minute late from any edge in the condition itself.
   confirm_1bar      enter only if the next bar's close is beyond the signal bar's close in the trade's direction.
   confirm_1bar_body enter only if the next bar itself closes green (CALL) / red (PUT).
+  against_1bar      the complement of confirm_1bar: enter ONLY if the next close is AGAINST the trade's direction
+                    (a pullback). confirm_1bar and against_1bar together decompose delay_1bar.
+  delay_2bar / delay_3bar
+                    wait 2 or 3 bars, no condition, to see whether the delay effect scales with the wait.
 
 In every delayed variant the entry price, the 1 ATR stop, the 2 ATR target and the size all come from the
 confirmation bar, as a live entry there would. An unconfirmed signal is dropped, not retried. A signal on the
@@ -49,29 +53,55 @@ VARIANTS = {
     "delay_1bar": {"confirm": "any"},
     "confirm_1bar": {"confirm": "close"},
     "confirm_1bar_body": {"confirm": "body"},
+    "against_1bar": {"confirm": "against"},
+    "delay_2bar": {"confirm": "any", "bars": 2},
+    "delay_3bar": {"confirm": "any", "bars": 3},
 }
 
 
 class Patch:
-    """Apply one variant's entry rule to Bot; undo on exit."""
+    """Apply one variant's entry rule to Bot and record every entry's signal bar; undo on exit."""
 
     def __init__(self, cfg: dict):
         self.cfg = cfg
         self.counts = {"signals": 0, "confirmed": 0, "failed": 0, "out_of_window": 0}
+        self.fires: dict = {}   # (day, bot_id, entry HH:MM) -> signal time, signal close, entry underlying
 
     def __enter__(self):
-        self.saved = Bot._evaluate_flat
-        mode = self.cfg.get("confirm")
+        self.saved = (Bot._evaluate_flat, Bot._fire)
+        mode, wait = self.cfg.get("confirm"), int(self.cfg.get("bars", 1))
+        fires, counts = self.fires, self.counts
+        orig_fire = Bot._fire
+
+        def _fire(self, bar, ind, side, view=None):
+            out = orig_fire(self, bar, ind, side, view)
+            pend = getattr(self, "_confirm_pending", None)
+            sig_t, sig_c = (pend[2], pend[1]) if pend else (bar.end, bar.close)   # pend = (side, close, time, left)
+            et = bar.end.astimezone(ET)
+            fires[(et.date().isoformat(), self.bot_id, et.strftime("%H:%M"))] = {
+                "signal_time": sig_t.astimezone(ET).strftime("%H:%M"),
+                "signal_close": round(sig_c, 4),
+                "entry_und": round(bar.close, 4),
+                "entry_atr": round(ind.atr.value, 4) if ind.atr.value else None,
+            }
+            return out
+        Bot._fire = _fire
+
         if mode:
-            orig_eval, counts = Bot._evaluate_flat, self.counts
+            orig_eval = Bot._evaluate_flat
 
             def _evaluate_flat(self, bar, now, ind, view):
                 pend = getattr(self, "_confirm_pending", None)
                 if pend is not None:
+                    side, sig_close, sig_time, left = pend
+                    if left > 1:
+                        # still waiting; this bar is not the decision bar
+                        self._confirm_pending = (side, sig_close, sig_time, left - 1)
+                        self._set(State.IDLE, "AWAIT_CONFIRM", f"{side} signal at {sig_close:.2f}, {left - 1} bar(s) to go")
+                        return []
                     self._confirm_pending = None
-                    side, sig_close = pend
                     t = now.time()
-                    # The live gates again on the confirmation bar.
+                    # The live gates again on the decision bar.
                     open_for_entry = (not self.locked and not self.paused and not self.stale
                                       and t < self.s.no_entry_from
                                       and t <= (self.spec.last_entry or self.s.last_entry)
@@ -82,14 +112,20 @@ class Patch:
                             ok = True
                         elif mode == "body":
                             ok = sgn * (bar.close - bar.open) > 0
+                        elif mode == "against":
+                            ok = sgn * (bar.close - sig_close) < 0
                         else:
                             ok = sgn * (bar.close - sig_close) > 0
                         if ok:
                             counts["confirmed"] += 1
-                            return self._fire(bar, ind, side, view)
+                            self._confirm_pending = (side, sig_close, sig_time, 0)   # read by _fire, then cleared
+                            try:
+                                return self._fire(bar, ind, side, view)
+                            finally:
+                                self._confirm_pending = None
                         counts["failed"] += 1
                         self._set(State.IDLE, "CONFIRM_FAIL",
-                                  f"{side} signal at {sig_close:.2f} not confirmed by the next close {bar.close:.2f}")
+                                  f"{side} signal at {sig_close:.2f} not confirmed by the close {bar.close:.2f}")
                     else:
                         counts["out_of_window"] += 1
                         self._set(State.IDLE, "CONFIRM_WINDOW",
@@ -97,19 +133,19 @@ class Patch:
                     return []
                 out = orig_eval(self, bar, now, ind, view)
                 if out and self.position is not None and self.pending == "entry":
-                    # The live code just fired: undo it, remember the side and the signal close, decide next bar.
+                    # The live code just fired: undo it, remember the side and the signal close, decide later.
                     side = self.position.right
                     self.position, self.pending = None, None
-                    self._confirm_pending = (side, bar.close)
+                    self._confirm_pending = (side, bar.close, bar.end, wait)
                     counts["signals"] += 1
-                    self._set(State.IDLE, "AWAIT_CONFIRM", f"{side} signal at {bar.close:.2f}, waiting one bar")
+                    self._set(State.IDLE, "AWAIT_CONFIRM", f"{side} signal at {bar.close:.2f}, waiting {wait} bar(s)")
                     return []
                 return out
             Bot._evaluate_flat = _evaluate_flat
         return self
 
     def __exit__(self, *exc):
-        Bot._evaluate_flat = self.saved
+        Bot._evaluate_flat, Bot._fire = self.saved
 
 
 def settings_for(cfg: dict) -> Settings:
@@ -148,11 +184,14 @@ def run_variant(name, cfg, days, all_days, out):
                 reason, q = meta[k] if t["pnl"] is not None and k < len(meta) else ("", None)
                 tk = t["bot"].split("-")[0]
                 c = t.get("contract") or ""
+                f = patch.fires.get((day, t["bot"], t["entry"]), {})
                 rows.append({"variant": name, "day": day, "bot": t["bot"], "ticker": tk,
                              "entry": t["entry"], "exit": t.get("exit"), "contract": c,
                              "side": "CALL" if len(c) > len(tk) + 6 and c[len(tk) + 6] == "C" else "PUT",
                              "qty": q, "in_px": t.get("in_px"), "out_px": t.get("out_px"),
-                             "exit_reason": reason, "pnl": t["pnl"]})
+                             "exit_reason": reason, "pnl": t["pnl"],
+                             "signal_time": f.get("signal_time"), "signal_close": f.get("signal_close"),
+                             "entry_und": f.get("entry_und"), "entry_atr": f.get("entry_atr")})
     return rows, blocked, quotes.missing, dict(patch.counts)
 
 
