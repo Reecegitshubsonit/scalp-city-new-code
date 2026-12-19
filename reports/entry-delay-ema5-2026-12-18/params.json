@@ -57,6 +57,16 @@
   "delay_3bar": {
    "confirm": "any",
    "bars": 3
+  },
+  "confirm_high": {
+   "confirm": "high"
+  },
+  "confirm_atr0.25": {
+   "confirm": "atr",
+   "atr_mult": 0.25
+  },
+  "confirm_5m": {
+   "confirm": "close5"
   }
  },
  "daily_loss": 1000000.0,

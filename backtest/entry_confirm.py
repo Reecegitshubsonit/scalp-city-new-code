@@ -17,6 +17,13 @@ Variants:
                     (a pullback). confirm_1bar and against_1bar together decompose delay_1bar.
   delay_2bar / delay_3bar
                     wait 2 or 3 bars, no condition, to see whether the delay effect scales with the wait.
+  confirm_high      stronger than confirm_1bar: the next close must clear the SIGNAL BAR'S HIGH (CALL) or LOW
+                    (PUT), not merely its close. A real breakout confirmation.
+  confirm_atr0.25   the next close must be beyond the signal close by 0.25 x the 1-minute ATR at the signal, so a
+                    one-tick move does not count as confirmation.
+  confirm_5m        wait for the next 5-minute candle boundary (a bar ending at :00, :05, :10 ...) and enter only
+                    if that close is beyond the signal close in the trade's direction. The 5-minute version of
+                    "wait one more candle", for the bots whose trigger is a 5-minute chart.
 
 In every delayed variant the entry price, the 1 ATR stop, the 2 ATR target and the size all come from the
 confirmation bar, as a live entry there would. An unconfirmed signal is dropped, not retried. A signal on the
@@ -56,6 +63,9 @@ VARIANTS = {
     "against_1bar": {"confirm": "against"},
     "delay_2bar": {"confirm": "any", "bars": 2},
     "delay_3bar": {"confirm": "any", "bars": 3},
+    "confirm_high": {"confirm": "high"},
+    "confirm_atr0.25": {"confirm": "atr", "atr_mult": 0.25},
+    "confirm_5m": {"confirm": "close5"},
 }
 
 
@@ -70,6 +80,7 @@ class Patch:
     def __enter__(self):
         self.saved = (Bot._evaluate_flat, Bot._fire)
         mode, wait = self.cfg.get("confirm"), int(self.cfg.get("bars", 1))
+        self_cfg_atr_mult = float(self.cfg.get("atr_mult", 0.0))
         fires, counts = self.fires, self.counts
         orig_fire = Bot._fire
 
@@ -93,10 +104,15 @@ class Patch:
             def _evaluate_flat(self, bar, now, ind, view):
                 pend = getattr(self, "_confirm_pending", None)
                 if pend is not None:
-                    side, sig_close, sig_time, left = pend
+                    side, sig_close, sig_time, left, sig_hi, sig_lo, sig_atr = pend
+                    if mode == "close5" and now.minute % 5 != 0:
+                        # not a 5-minute candle boundary yet: keep waiting
+                        self._confirm_pending = pend
+                        self._set(State.IDLE, "AWAIT_CONFIRM", f"{side} signal at {sig_close:.2f}, waiting for the 5-minute close")
+                        return []
                     if left > 1:
                         # still waiting; this bar is not the decision bar
-                        self._confirm_pending = (side, sig_close, sig_time, left - 1)
+                        self._confirm_pending = (side, sig_close, sig_time, left - 1, sig_hi, sig_lo, sig_atr)
                         self._set(State.IDLE, "AWAIT_CONFIRM", f"{side} signal at {sig_close:.2f}, {left - 1} bar(s) to go")
                         return []
                     self._confirm_pending = None
@@ -114,11 +130,15 @@ class Patch:
                             ok = sgn * (bar.close - bar.open) > 0
                         elif mode == "against":
                             ok = sgn * (bar.close - sig_close) < 0
+                        elif mode == "high":
+                            ok = bar.close > sig_hi if sgn > 0 else bar.close < sig_lo
+                        elif mode == "atr":
+                            ok = sgn * (bar.close - sig_close) >= float(self_cfg_atr_mult) * (sig_atr or 0.0) > 0
                         else:
                             ok = sgn * (bar.close - sig_close) > 0
                         if ok:
                             counts["confirmed"] += 1
-                            self._confirm_pending = (side, sig_close, sig_time, 0)   # read by _fire, then cleared
+                            self._confirm_pending = (side, sig_close, sig_time, 0, sig_hi, sig_lo, sig_atr)   # read by _fire
                             try:
                                 return self._fire(bar, ind, side, view)
                             finally:
@@ -136,7 +156,7 @@ class Patch:
                     # The live code just fired: undo it, remember the side and the signal close, decide later.
                     side = self.position.right
                     self.position, self.pending = None, None
-                    self._confirm_pending = (side, bar.close, bar.end, wait)
+                    self._confirm_pending = (side, bar.close, bar.end, wait, bar.high, bar.low, ind.atr.value)
                     counts["signals"] += 1
                     self._set(State.IDLE, "AWAIT_CONFIRM", f"{side} signal at {bar.close:.2f}, waiting {wait} bar(s)")
                     return []

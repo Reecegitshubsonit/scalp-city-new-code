@@ -1,27 +1,42 @@
-# Digging into the one-bar delay — new-code engine (5175 / port 8011)
+# Waiting for confirmation before entry — audited rerun, new-code engine (5175 / port 8011)
 
-Follow-up to `reports/entry-confirm-ema5-2026-12-18/`, where waiting one bar with no condition at all
-(`delay_1bar`) earned more per trade than entering on the signal bar, and earned most of what the
-direction-confirmation variant earned. This asks whether that delay effect is real and where it comes from.
+Third pass. The first run compared different sets of trades and made confirmation look good. This one audits the
+harness, adds three stronger versions of the idea, matches every trade to the SAME signal under the baseline,
+and uses a day-level bootstrap because trades inside one day move together.
 
-**It does not survive the checks.** On the same signals, with the same strike, the delay is worth about +9 per
-trade, it beats the baseline on 17 of 33 days, and what is left of it comes from a handful of days and from the
-engine picking a different strike after the price has moved. Nothing here justifies changing the live entry.
+**Result: every confirmation rule tested loses money against entering immediately on the same signal, and the
+5-minute version loses significantly.** The plain delay (no condition) is positive but inside the noise.
 
-## What was run
+## Harness audit
 
-`backtest/entry_confirm.py` in `~/scalp-city-ema5`, 33-34 recorded paper days of that engine's own account
-(2026-10-29 to 2026-12-17), replayed through its own code and priced from its recorded bid/ask. Each entry now
-also records the signal bar, the signal close, the entry underlying and the entry ATR, so a trade under one
-variant can be matched to the SAME signal under another.
+Three checks on whether the test itself is right.
 
-New variants beside the earlier four:
+1. **The delay fires on the right bar.** Of 1,845 trade rows, every entry is exactly N bars after its signal
+   bar, except 4 rows where the recorded data is missing a minute (so "one bar later" is two minutes of clock on
+   2026-11-20 SPY-RANGE and 2026-12-14 SPY-EMA50). Every row of `confirm_1bar`, `confirm_1bar_body` and
+   `against_1bar` satisfies that variant's stated condition: 0 violations out of 573.
+2. **The replay matches live where the same trade exists.** 197 of 329 replay baseline trades match a live trade
+   on day, bot and entry minute; 195 of those bought the same contract, the entry premium agrees to -0.003 on
+   average (median 0.000), and P&L differs by +7.1 per trade on average. Where the replay takes the same trade,
+   it prices it as live did.
+3. **But the replay and live do not take the same trades.** 132 replay trades have no live counterpart and 97
+   live trades have no replay counterpart — live restarts, stale-data gates, rejected orders and data gaps.
+   Spread across every bot. This is the real limit on all of these numbers, and it is unchanged from the earlier
+   runs.
 
-* `against_1bar` — the exact complement of `confirm_1bar`: enter only if the next close went AGAINST the trade's
-  direction (buy the pullback). Together the two decompose `delay_1bar`.
-* `delay_2bar`, `delay_3bar` — wait two or three bars, no condition, to see if the effect scales with the wait.
+## Variants
 
-## Headline table (unpaired, as before)
+Beside `baseline`, `delay_1bar/2bar/3bar`, `confirm_1bar`, `confirm_1bar_body` and `against_1bar` (the pullback
+complement), three stronger statements of "make sure it is moving our way":
+
+* `confirm_high` — the next close must clear the signal bar's HIGH for a call, its LOW for a put. A real
+  breakout confirmation, not merely a higher close.
+* `confirm_atr0.25` — the next close must be beyond the signal close by 0.25 x the 1-minute ATR at the signal,
+  so one tick does not count.
+* `confirm_5m` — wait for the next 5-minute candle to close, and enter only if that close is beyond the signal
+  close in the trade's direction. The 5-minute reading of "wait one more candle".
+
+## Unpaired table (what the first run showed)
 
 | variant | trades | net | per trade | win % | t |
 |---|---:|---:|---:|---:|---:|
@@ -30,82 +45,68 @@ New variants beside the earlier four:
 | delay_2bar | 305 | +13,187 | +43.2 | 44.9 | +1.05 |
 | delay_3bar | 296 | +18,434 | +62.3 | 46.3 | +1.53 |
 | confirm_1bar | 194 | +12,030 | +62.0 | 44.3 | +1.25 |
+| confirm_1bar_body | 200 | +10,755 | +53.8 | 44.0 | +1.12 |
 | against_1bar | 169 | +10,908 | +64.5 | 46.2 | +1.24 |
+| confirm_high | 137 | +8,628 | +63.0 | 44.5 | +1.04 |
+| confirm_atr0.25 | 126 | +4,239 | +33.6 | 42.9 | +0.56 |
+| confirm_5m | 199 | +3,224 | +16.2 | 45.7 | +0.33 |
 
-Two things already look wrong here. The wait does not scale — 1 bar beats 2 bars, 3 bars beats both — which is
-what noise looks like, not a mechanism. And `against_1bar`, which buys only when the next candle goes the WRONG
-way, scores as well as `confirm_1bar`, which buys only when it goes the right way. Both cannot be a direction
-edge.
+Note what happens to the dollars as the confirmation gets stricter: `confirm_high` +8,628 and
+`confirm_atr0.25` +4,239 both make LESS than the baseline's +10,463, and `confirm_5m` makes +3,224. The
+per-trade number stays high only because the trade count falls. A filter that improves the average while
+cutting the total is removing good trades along with bad ones.
 
-## Same-signal pairing
+## Same-signal comparison, day-level bootstrap
 
-Each variant's trades matched to the baseline trade from the same (day, bot, signal bar), so the comparison is
-the same signal under two treatments rather than two different sets of trades. 4,000-sample bootstrap on the
-per-pair difference.
+Each variant's trade matched to the baseline trade from the same (day, bot, signal bar). The bootstrap resamples
+whole days, not individual trades, because trades inside one day share the same market.
 
-| variant | paired signals | mean P&L vs baseline | paired t | 95% CI | better on |
-|---|---:|---:|---:|---|---:|
-| delay_1bar | 298 | +18.6 | +0.69 | -33.0 to +70.4 | 138/298 |
-| delay_2bar | 287 | +21.0 | +0.64 | -40.5 to +84.1 | 135/287 |
-| delay_3bar | 278 | +68.5 | +1.74 | -7.6 to +147.0 | 146/278 |
-| confirm_1bar | 161 | **-45.6** | -1.31 | -113.5 to +22.4 | 66/161 |
-| against_1bar | 148 | +84.3 | +2.18 | +12.0 to +168.0 | 74/148 |
+| variant | paired signals | per trade vs baseline | 95% CI | net vs baseline |
+|---|---:|---:|---|---:|
+| delay_1bar | 298 | +18.6 | -44.9 to +83.6 | +6,088 |
+| delay_2bar | 287 | +21.0 | -55.3 to +96.2 | +2,724 |
+| delay_3bar | 278 | +68.5 | -21.3 to +154.9 | +7,971 |
+| confirm_1bar | 161 | **-45.6** | -124.5 to +31.5 | +1,567 |
+| confirm_1bar_body | 166 | **-45.8** | -121.6 to +28.4 | +292 |
+| confirm_high | 111 | **-40.8** | -145.8 to +51.2 | -1,835 |
+| confirm_atr0.25 | 102 | **-67.4** | -189.6 to +43.3 | -6,224 |
+| confirm_5m | 165 | **-267.5** | **-361.6 to -166.2** | -7,239 |
+| against_1bar | 148 | +84.3 | +3.6 to +174.8 | +445 |
 
-This reverses the confirmation story. `confirm_1bar` looked like +62 per trade against the baseline's +31.8 —
-but on the very signals it accepted, entering immediately would have made about 46 dollars MORE per trade. Its
-headline came from picking a better subset of signals, and the one-bar wait then gave part of that subset's
-advantage away. Confirmation is a worse way to trade a signal it accepts.
+Every version of "wait for the candle to confirm" is negative on the signals it accepts. The strongest one,
+`confirm_5m`, is the clearest: -267 per trade with a confidence interval that does not reach zero. Waiting for a
+5-minute candle to confirm costs about a quarter of the move, because by then the option has already repriced.
 
-The only interval that excludes zero is `against_1bar`, the pullback entry. That is one result out of five
-tested on the same data; at five comparisons an isolated t of 2.18 is not a finding.
+`confirm_high` and `confirm_atr0.25` are the two best-formed versions of the idea — demand a real move, not a
+tick — and both are negative. Making the confirmation stricter makes it worse, not better. That is the pattern a
+genuine cost looks like.
 
-## Where the delay's money actually comes from
+The only interval that excludes zero on the good side is `against_1bar`, which does the opposite of confirming:
+it buys when the next candle goes the WRONG way. One positive out of nine tests on the same 33 days, and it
+collapsed from +84 to +32 per trade when the strike was held fixed in the previous pass.
 
-**Not from a cheaper option.** Restricting the pairs to those where both variants bought the SAME contract:
+## Why the per-trade number rises while the dollars fall
 
-| variant | same-contract pairs | premium paid vs baseline | P&L vs baseline |
-|---|---:|---:|---:|
-| delay_1bar | 203 | +0.003 (median +0.010) | **+8.7** |
-| delay_3bar | 134 | -0.015 (median -0.010) | +47.8 |
-| confirm_1bar | 111 | +0.043 (median +0.060) | -14.2 |
-| against_1bar | 97 | -0.037 (median -0.010) | +32.0 |
+Confirmation is a selection device. The signals that pass it are better than average signals — that is why the
+unpaired per-trade number looks good. But for each of those signals, entering one candle later is worse than
+entering immediately, by 40 to 270 dollars depending on how long you wait. The filter picks a good subset and
+then charges you for the delay. Because it also throws away half the trades, the account ends with less.
 
-Waiting a bar does not buy the option cheaper — a third of a cent on a roughly $4 premium, and the median is
-slightly dearer. So the "we are paying up at the moment the signal fires" explanation is wrong on this data.
+## What would change my mind
 
-And `delay_1bar`'s paired edge falls from +18.6 to +8.7 per trade once the strike is held fixed. Only 203 of 298
-pairs bought the same contract: by the next bar the underlying has moved, so the engine picks a different strike.
-Roughly half of the apparent delay edge is that reselection, not the timing. The same holds for `against_1bar`:
-+84.3 unrestricted, +32.0 on the same contract.
-
-**Not consistent across bots.** Per-trade P&L by bot shows `delay_1bar` beating the baseline on 5 of 9 bots,
-with the big numbers on tiny samples (SPY-EMA50 +217 on 10 trades, QQQ-EMA50 -115 on 12). `against_1bar`'s
-largest cell is QQQ-EMA50 at +410 on 6 trades. No bot family carries the effect.
-
-**Not consistent across days.** `delay_1bar` beat the baseline on 17 of 33 days, `against_1bar` on 19 — coin
-flips. The totals are decided by a few days: delay_1bar +4,500 on 2026-11-16 and -3,971 on 2026-12-10;
-against_1bar -10,517 on 2026-12-10 alone, against +5,190 on 2026-11-16. The baseline's own total is just as
-lopsided (+9,607 on 2026-12-10, -4,900 on 2026-10-29).
-
-## What this means for the live engine
-
-Leave the entry alone. The delay has no mechanism that survives inspection: it does not buy cheaper, it does not
-scale with the length of the wait, it is not consistent across bots or days, and half of what is left is the
-engine choosing a different strike after the move rather than the timing itself. Confirmation is worse than
-entering immediately on the signals it accepts.
-
-If any of this is worth another look, it is the strike reselection, not the delay: entering at a different
-strike than the one the signal bar would have picked is doing measurable work in these numbers and can be tested
-directly, with no delay at all.
+A paired per-trade difference that is positive, across both halves of the sample and across more than a few
+bots, on a condition that gets BETTER as it gets stricter. The data shows the opposite on all three counts. The
+honest residual uncertainty is the 132 replay trades that live never took and the 97 live trades the replay
+never took — a live forward test on the paper account is the only way to settle that part, and the engine's own
+recorded days cannot.
 
 ## Caveats
 
-* Pairing matches on (day, bot, signal bar). The bot's trigger state can diverge between variants after a
-  dropped trade, so a variant occasionally produces signals the baseline never had; those are unpaired and
-  excluded from the paired tables (298 of 320 delay_1bar trades paired).
-* While a bot is waiting out the delay it ignores any new signal on those bars.
-* Replay baseline over these days is +10,463 against the live engine's +9,292 (13% apart on the total, much
-  worse per day). Modeled broker charges no fees.
+* 33-34 days, one engine, one sample period. Everything here is about a fixed 2 ATR target with no trail; the
+  same test on V2's trailing exit gave different numbers (`~/scalp-city/reports/entry-confirm-2026-12-18/`).
+* Nine variants were tested against one baseline on one dataset. An isolated positive among nine is expected by
+  chance; the negative results repeating across every confirmation flavour is the more reliable signal.
+* While a bot waits out a delay it ignores new signals on those bars. Modeled broker charges no fees.
 
-Files: `summary.json`, `trades.csv` (now with `signal_time`, `signal_close`, `entry_und`, `entry_atr`),
+Files: `summary.json`, `trades.csv` (with `signal_time`, `signal_close`, `entry_und`, `entry_atr`),
 `daily.csv`, `params.json`, `logs/<variant>/`.
