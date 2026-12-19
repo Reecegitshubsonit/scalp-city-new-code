@@ -67,6 +67,10 @@
   },
   "confirm_5m": {
    "confirm": "close5"
+  },
+  "confirm_within3": {
+   "confirm": "within",
+   "bars": 3
   }
  },
  "daily_loss": 1000000.0,

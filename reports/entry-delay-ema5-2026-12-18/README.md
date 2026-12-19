@@ -110,3 +110,110 @@ recorded days cannot.
 
 Files: `summary.json`, `trades.csv` (with `signal_time`, `signal_close`, `entry_und`, `entry_atr`),
 `daily.csv`, `params.json`, `logs/<variant>/`.
+
+## Fourth pass: code proof, the reversal question, and a fairer verdict
+
+### The code, traced against the raw bars
+
+2026-10-29, QQQ-VWAP, PUT signal on the bar ending 09:55 (close 713.04, high 713.64, low 713.01):
+
+| bar end | open | high | low | close |
+|---|---:|---:|---:|---:|
+| 09:55 (signal) | 713.19 | 713.64 | 713.01 | 713.04 |
+| 09:56 | 713.01 | 713.49 | 712.65 | 712.77 |
+| 09:57 | 712.75 | 713.62 | 712.69 | 713.19 |
+| 09:58 | 713.11 | 713.73 | 712.58 | 713.71 |
+
+| variant | entry bar | entry underlying | premium | exit | P&L |
+|---|---|---:|---:|---|---:|
+| baseline | 09:55 | 713.04 | 4.57 | 09:59 STOP | -910 |
+| delay_1bar | 09:56 | 712.77 | 4.52 | 09:59 STOP | -860 |
+| delay_2bar | 09:57 | 713.194 | 4.79 | 09:59 STOP | -1,130 |
+| delay_3bar | 09:58 | 713.71 | 4.39 | 09:59 STOP | -310 |
+| confirm_1bar | 09:56 | 712.77 | 4.52 | 09:59 STOP | -860 |
+| confirm_high | 09:56 | 712.77 | 4.52 | 09:59 STOP | -860 |
+| against_1bar | no trade (the next close went in favour, so there was no pullback to buy) | | | | |
+| confirm_5m | no trade (the 10:00 close was not below the signal close) | | | | |
+
+Each entry lands on the stated bar at that bar's close. `confirm_high` fired because 712.77 is below the signal
+bar's low of 713.01. `against_1bar` correctly refused. The mechanics are right.
+
+### `confirm_within3`: the best-formed version of the idea
+
+Enter at the FIRST of the next three bars that closes beyond the signal close in the trade's direction; drop the
+signal only if none of the three does. This does not throw a signal away because one flat bar, and does not make
+every trade wait three bars.
+
+| variant | trades | net | per trade | win % |
+|---|---:|---:|---:|---:|
+| baseline | 329 | +10,463 | +31.8 | 42.2 |
+| confirm_within3 | 249 | **+16,318** | **+65.5** | 45.0 |
+| delay_1bar | 320 | +16,551 | +51.7 | 43.8 |
+| delay_3bar | 296 | +18,434 | +62.3 | 46.3 |
+
+This is the best headline in the study: it keeps three quarters of the trades and has the highest per-trade
+figure. Note though that it earns no more than `delay_1bar`, which applies no filter at all.
+
+### The reversal question, measured
+
+Splitting the paired signals by what the baseline trade actually did (this conditions on the outcome, so it
+explains a mechanism; it is not a tradable rule):
+
+| baseline outcome | n | baseline | delay_1bar | diff | delay_3bar | diff |
+|---|---:|---:|---:|---:|---:|---:|
+| stopped within 5 bars | 90 / 86 | -450 | -303 | **+147** | **-56** | **+391** |
+| stopped later | 82 / 83 | -543 | -388 | +155 | -384 | +146 |
+| target within 5 bars | 28 / 24 | +753 | +539 | -214 | +351 | -368 |
+| target later | 98 / 85 | +750 | +603 | -147 | +539 | -210 |
+
+**The fast-reversal intuition is correct.** On trades that reverse and stop within five bars, waiting three bars
+cuts the average loss from -446 to -56 — it nearly removes them. That is a real effect, not noise, and it is
+exactly the mechanism described.
+
+**It costs almost the same on the fast winners.** The trades that reach target within five bars drop from +719
+to +351, and the slower winners from +749 to +539. Waiting does not know which kind of trade it is in front of:
+it takes a bite out of the start of every move, which rescues the ones that go wrong and clips the ones that go
+right.
+
+The net leans positive only because stops outnumber targets here (172 stops against 126 targets in the
+delay_1bar pairing). That is a thin reason to lean on.
+
+### Whole-rule test: is any of this better for the account?
+
+The paired tables answer "is waiting better on a given signal?" They do NOT answer "is the whole rule better?",
+because the rule also drops signals, and a dropped signal is usually one that lost money. The right test for the
+account is the rule's daily net against the baseline's daily net, bootstrapped over days.
+
+| rule | total vs baseline | mean per day | 95% CI per day | days better |
+|---|---:|---:|---|---:|
+| delay_3bar | +7,971 | +242 | -556 to +974 | 19/33 |
+| delay_1bar | +6,088 | +184 | -480 to +818 | 17/33 |
+| confirm_within3 | +5,855 | +177 | -470 to +800 | 19/33 |
+| delay_2bar | +2,724 | +83 | -475 to +628 | 18/33 |
+| confirm_1bar | +1,567 | +47 | -662 to +691 | 19/33 |
+| against_1bar | +445 | +13 | -1,008 to +955 | 19/33 |
+| confirm_1bar_body | +292 | +9 | -703 to +696 | 20/33 |
+| confirm_high | -1,835 | -56 | -906 to +722 | 17/33 |
+| confirm_atr0.25 | -6,224 | -189 | -1,004 to +615 | 16/33 |
+| confirm_5m | -7,239 | -219 | -1,014 to +507 | 19/33 |
+
+### Corrected verdict
+
+Three claims from the earlier passes need adjusting.
+
+1. **A delay or a within-3 confirmation does raise the backtest total**, by 5,900 to 8,000 dollars over 33 days.
+   Saying the idea "loses money" was too strong: that was the paired treatment effect, which is a counterfactual
+   ("enter immediately on exactly the signals that would later confirm") and not a rule anyone can trade.
+2. **The reversal mechanism the idea rests on is real and measurable** — a 3-bar wait nearly erases the loss on
+   trades that reverse fast.
+3. **But nothing here is separable from the baseline.** Every CI spans zero by hundreds of dollars a day, every
+   rule wins on 16 to 20 days out of 33, and the per-trade cost on quick winners is nearly equal to the saving
+   on quick losers. 33 days is too short to tell a 180-dollar-a-day edge from nothing.
+
+What is NOT supported is the stricter confirmations: `confirm_high`, `confirm_atr0.25` and especially
+`confirm_5m` (-7,239 total, -267 per paired trade) all lose, and that is the clearest signal in the study. The
+longer or stricter the confirmation, the worse it gets.
+
+If this is to go further, the version worth a live forward test on a third paper account is `confirm_within3`
+or `delay_3bar`, which is a decision about risk appetite rather than a conclusion the data can make. 33 days of
+replay cannot settle it, and the 132 replay trades that live never took sit underneath all of these numbers.

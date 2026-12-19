@@ -21,6 +21,10 @@ Variants:
                     (PUT), not merely its close. A real breakout confirmation.
   confirm_atr0.25   the next close must be beyond the signal close by 0.25 x the 1-minute ATR at the signal, so a
                     one-tick move does not count as confirmation.
+  confirm_within3   enter at the FIRST of the next 3 bars whose close is beyond the signal close in the trade's
+                    direction; drop the signal only if none of the three confirms. Unlike confirm_1bar this does
+                    not throw a signal away because the very next bar was flat, and unlike delay_3bar it does not
+                    make every trade wait three bars.
   confirm_5m        wait for the next 5-minute candle boundary (a bar ending at :00, :05, :10 ...) and enter only
                     if that close is beyond the signal close in the trade's direction. The 5-minute version of
                     "wait one more candle", for the bots whose trigger is a 5-minute chart.
@@ -66,6 +70,7 @@ VARIANTS = {
     "confirm_high": {"confirm": "high"},
     "confirm_atr0.25": {"confirm": "atr", "atr_mult": 0.25},
     "confirm_5m": {"confirm": "close5"},
+    "confirm_within3": {"confirm": "within", "bars": 3},
 }
 
 
@@ -110,6 +115,21 @@ class Patch:
                         self._confirm_pending = pend
                         self._set(State.IDLE, "AWAIT_CONFIRM", f"{side} signal at {sig_close:.2f}, waiting for the 5-minute close")
                         return []
+                    if mode == "within" and left > 1:
+                        sgn = 1 if side == "CALL" else -1
+                        t_ok = (not self.locked and not self.paused and not self.stale
+                                and now.time() < self.s.no_entry_from
+                                and now.time() <= (self.spec.last_entry or self.s.last_entry))
+                        if t_ok and sgn * (bar.close - sig_close) > 0:
+                            counts["confirmed"] += 1
+                            self._confirm_pending = (side, sig_close, sig_time, 0, sig_hi, sig_lo, sig_atr)
+                            try:
+                                return self._fire(bar, ind, side, view)
+                            finally:
+                                self._confirm_pending = None
+                        self._confirm_pending = (side, sig_close, sig_time, left - 1, sig_hi, sig_lo, sig_atr)
+                        self._set(State.IDLE, "AWAIT_CONFIRM", f"{side} signal at {sig_close:.2f}, {left - 1} bar(s) left to confirm")
+                        return []
                     if left > 1:
                         # still waiting; this bar is not the decision bar
                         self._confirm_pending = (side, sig_close, sig_time, left - 1, sig_hi, sig_lo, sig_atr)
@@ -132,6 +152,8 @@ class Patch:
                             ok = sgn * (bar.close - sig_close) < 0
                         elif mode == "high":
                             ok = bar.close > sig_hi if sgn > 0 else bar.close < sig_lo
+                        elif mode == "within":
+                            ok = sgn * (bar.close - sig_close) > 0
                         elif mode == "atr":
                             ok = sgn * (bar.close - sig_close) >= float(self_cfg_atr_mult) * (sig_atr or 0.0) > 0
                         else:
