@@ -1,0 +1,50 @@
+cell                      n   expect   ci_low  ci_high  verdict
+5174/EMA50/IWM          165    -27.9    -55.0      0.7  interval spans zero
+5174/EMA50/QQQ           94    -45.2   -149.7     56.6  interval spans zero
+5174/EMA50/SPY          101    -67.4   -132.6      0.4  interval spans zero
+5174/RANGE/IWM           92    -37.6    -94.8     22.0  interval spans zero
+5174/RANGE/QQQ           80     54.1   -142.8    272.1  interval spans zero
+5174/RANGE/SPY           73     -6.4   -126.8    114.8  interval spans zero
+5174/VWAP/IWM            78      4.0    -54.5     65.6  interval spans zero
+5174/VWAP/QQQ            75    -31.9   -227.2    183.9  interval spans zero
+5174/VWAP/SPY            63    -92.5   -195.2     10.5  interval spans zero
+5175/EMA50/IWM           11    -50.0   -263.7    185.4  interval spans zero
+5175/EMA50/QQQ           13    -51.8   -650.8    512.5  interval spans zero
+5175/EMA50/SPY            9    -33.9   -541.9    521.8  interval spans zero
+5175/RANGE/IWM           52     26.9    -55.0    109.8  interval spans zero
+5175/RANGE/QQQ           41    124.6   -182.7    450.5  interval spans zero
+5175/RANGE/SPY           44    -67.3   -271.8    141.8  interval spans zero
+5175/VWAP/IWM            44     83.0    -11.4    180.0  interval spans zero
+5175/VWAP/QQQ            45      0.2   -324.2    344.2  interval spans zero
+5175/VWAP/SPY            43     87.2   -134.9    314.7  interval spans zero
+
+Sign agreement between instances, same strategy and ticker
+  EMA50 IWM   5174     -27.9 (n=165)   5175     -50.0 (n= 11)   same sign
+  EMA50 QQQ   5174     -45.2 (n= 94)   5175     -51.8 (n= 13)   same sign
+  EMA50 SPY   5174     -67.4 (n=101)   5175     -33.9 (n=  9)   same sign
+  RANGE IWM   5174     -37.6 (n= 92)   5175      26.9 (n= 52)   OPPOSITE SIGN
+  RANGE QQQ   5174      54.1 (n= 80)   5175     124.6 (n= 41)   same sign
+  RANGE SPY   5174      -6.4 (n= 73)   5175     -67.3 (n= 44)   same sign
+  VWAP  IWM   5174       4.0 (n= 78)   5175      83.0 (n= 44)   same sign
+  VWAP  QQQ   5174     -31.9 (n= 75)   5175       0.2 (n= 45)   OPPOSITE SIGN
+  VWAP  SPY   5174     -92.5 (n= 63)   5175      87.2 (n= 43)   OPPOSITE SIGN
+  agreement: 6 of 9
+
+First half against second half, inside each instance
+  5174/EMA50/IWM         early     -24.7 (n=106)   late     -33.7 (n= 59)   same sign
+  5174/EMA50/QQQ         early     -27.7 (n= 74)   late    -110.0 (n= 20)   same sign
+  5174/EMA50/SPY         early     -53.6 (n= 81)   late    -123.3 (n= 20)   same sign
+  5174/RANGE/IWM         early     -26.6 (n= 56)   late     -54.7 (n= 36)   same sign
+  5174/RANGE/QQQ         early      23.8 (n= 42)   late      87.6 (n= 38)   same sign
+  5174/RANGE/SPY         early      15.4 (n= 46)   late     -43.7 (n= 27)   OPPOSITE SIGN
+  5174/VWAP/IWM          early     -34.8 (n= 48)   late      66.0 (n= 30)   OPPOSITE SIGN
+  5174/VWAP/QQQ          early      -1.6 (n= 37)   late     -61.3 (n= 38)   same sign
+  5174/VWAP/SPY          early     -50.5 (n= 40)   late    -165.7 (n= 23)   same sign
+  5175/EMA50/IWM         early    -182.0 (n=  5)   late      60.0 (n=  6)   OPPOSITE SIGN
+  5175/EMA50/QQQ         early    -527.3 (n=  6)   late     355.9 (n=  7)   OPPOSITE SIGN
+  5175/RANGE/IWM         early      35.2 (n= 29)   late      16.5 (n= 23)   same sign
+  5175/RANGE/QQQ         early     156.2 (n= 21)   late      91.5 (n= 20)   same sign
+  5175/RANGE/SPY         early     -96.7 (n= 21)   late     -40.4 (n= 23)   same sign
+  5175/VWAP/IWM          early     -17.9 (n= 24)   late     204.0 (n= 20)   OPPOSITE SIGN
+  5175/VWAP/QQQ          early    -285.0 (n= 24)   late     326.2 (n= 21)   OPPOSITE SIGN
+  5175/VWAP/SPY          early     -26.3 (n= 19)   late     177.1 (n= 24)   OPPOSITE SIGN
