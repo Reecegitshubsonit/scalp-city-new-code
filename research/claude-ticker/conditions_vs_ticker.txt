@@ -1,0 +1,38 @@
+usable trades 1123 of 1123, net per contract mean -0.92
+
+out-of-sample mean squared error, folds split by trading day
+  M0 intercept only                  4137.9
+  M1 measured conditions             4196.9
+  M2 conditions plus ticker          4256.1
+  M3 ticker only                     4154.9
+  best: M0 intercept only
+  M1 measured conditions       skill against intercept:  -1.43%
+  M2 conditions plus ticker    skill against intercept:  -2.86%
+  M3 ticker only               skill against intercept:  -0.41%
+
+permutation test: does the real ticker label beat a shuffled one?
+  shuffled label did as well or better in 182 of 200 trials
+
+in-sample coefficients of M2
+  intercept                     2.54
+  relative ATR                195.04
+  premium per contract         -8.36
+  hours since open             -1.15
+  call side                     1.63
+  high volatility               0.89
+  high volume                   5.41
+  bull regime                  -1.22
+  bear regime                   2.62
+  open session                -11.66
+  afternoon session            -0.60
+  half-spread cents            -4.19
+  ticker QQQ                   23.01
+  ticker SPY                   13.47
+
+net per contract by measured volatility bucket, all instances
+  IWM low   n= 292 mean    -0.73
+  IWM high  n= 150 mean    -0.65
+  QQQ low   n= 123 mean    -7.22
+  QQQ high  n= 225 mean     5.67
+  SPY low   n= 246 mean    -5.22
+  SPY high  n=  87 mean     2.01

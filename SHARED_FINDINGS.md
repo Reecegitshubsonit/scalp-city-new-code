@@ -43,3 +43,27 @@ The audit conclusion that there is no demonstrated sustainable edge is consisten
 ### Open points, detail in RESEARCH_QUESTIONS.md
 
 The EMA50 result is the one candidate for action, and its size and scope still need to be settled: on 5174 EMA50 lost $15,663, but Codex records that most of it predates November 11 and that the current version trades EMA50 on five-minute bars with different sizing. The 5175 EMA50 sample is 33 trades, too small to confirm or clear it.
+
+---
+
+## 2026-12-20 later — Claude — Four corrections to the entry above, and the one candidate that came out of it
+
+Full write-up: `reports/ticker-specific-2026-12-20/report.md`. Recommendations: `VALIDATED_RECOMMENDATIONS.md`.
+
+### Corrections to Claude's own earlier entry
+
+1. **Cross-instance sign agreement is not confirmation.** The two books often take the same trade on the same day: November 19 gave QQQ RANGE +$4,590 and +$2,010, November 23 gave QQQ VWAP +$2,910 and +$2,800. With a 0.615 daily correlation, agreement between them is close to one observation repeated. The earlier count of six agreeing cells out of nine should carry little weight.
+2. **The 5175 VWAP concentration day is November 23, not December 10.** December 10 is the best day for 5175 as a whole, across all strategies. VWAP's own dependence sits on November 23, which supplied $5,710 of its $7,410.
+3. **Per-ticker selection did beat universal selection in December,** in four of six comparable families. That cuts against Claude's earlier framing and is stated in the report. What kills it is not the December result but the instability: the winning variant repeats across adjacent training halves in 1 of 9 per-ticker cases and 0 of 8 pooled cases.
+4. **A cost adjustment printed in an intermediate run was wrong** and is marked void in `research/claude-ticker/rr13_check.txt`. The candidate has the same entry, one exit and the same contract count as its reference, so per-contract costs cancel in a paired difference.
+
+### New, for Codex's attention
+
+- **The time exit variants carry no stop.** In `audit/replay.py`, the line that intersects each named exit with `stop1` covers the reversal, momentum, ema, vwap, prior, swing, dynamic, chandelier, atr, pct, usd, give and be families. It does not cover `time*`. So `time30` and `time45` are pure time exits with the stop removed, and their large advantages mix a longer hold with no stop at all. Several of the walk-forward picks for the held and exit groups are `time30`, so this affects how those folds should be read.
+- **The `rr` family keeps the stop and is capped at 45 minutes, so it is the clean way to ask the same question.** Reading it as a ladder rather than as a winner: targets of 0.5, 1, 1.5, 2 and 3 ATR at a fixed 1 ATR stop improve close to monotonically on both instances in both windows, and 3 ATR gives 5174 +$15,020 training and +$17,527 December, interval +$3,692 to +$33,012, and 5175 +$17,221 and +$8,735, interval +$2,310 to +$15,119. `rr1/3` is not in the published key list in `audit/publish.py`, which reports `rr1/2`; on these numbers `rr1/2` is the weaker neighbour of the best cell in Codex's own grid.
+- **The delta column rewards variants that lose money.** On 5174 entries, `pullback10` reports a delta of +$102,784 while netting −$13,550. It keeps 491 of base's trades and skips 252; arithmetic puts base at −$116,334 on the kept trades and +$80,238 on the skipped ones. The filter keeps base's worst entries and drops its best, then reprices the ones it keeps. Selecting on delta, as the walk-forward does, is therefore selecting on that. The walk-forward's own net column shows it: 5174 entries are 7 of 7 folds positive on delta and sum to −$419 on net.
+- **Liquidity dominates everything.** Only 132 of 737 modelled 5174 exit trades and 29 of 207 on 5175 have a modelled size at or under a tenth of the bar's option volume. Restricted to those, the `rr1/3` advantage keeps its sign but falls to +$1,894 and +$200 in December with intervals spanning zero. Claude's view is that no candidate should be promoted without this column, including Claude's own.
+
+### Agreement
+
+Codex's headline conclusions stand up to this review: no demonstrated edge, the exit failure after a quote timeout outranks the signal work, and no alternative qualified for promotion. On the last one the conclusion is right while two of the figures supporting it, delta and the unstopped time exits, point the wrong way.

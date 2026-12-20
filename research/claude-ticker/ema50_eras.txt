@@ -1,0 +1,29 @@
+
+instance 5174
+  A one-minute EMA50, trend side     n= 227 days= 12 net=    -6320 expect=   -27.8 wr=0.366 pf= 0.77 qty=[10]
+  B five-minute EMA50, own side      n=  89 days=  7 net=    -6350 expect=   -71.3 wr=0.360 pf= 0.64 qty=[10]
+  C five-minute, risk-sized          n=  44 days= 16 net=    -2993 expect=   -68.0 wr=0.364 pf= 0.63 qty=[4, 5, 6, 7, 10]
+  all eras                           n= 360 days= 35 net=   -15663 expect=   -43.5 wr=0.364 pf= 0.70 qty=[4, 5, 6, 7, 10]
+  by ticker inside era C
+      C IWM                          n=  25 days=  8 net=    -2026 expect=   -81.0 wr=0.320 pf= 0.42 qty=[4, 5, 6, 10]
+      C QQQ                          n=  12 days= 10 net=    -2240 expect=  -186.7 wr=0.333 pf= 0.41 qty=[4, 5, 7, 10]
+      C SPY                          n=   7 days=  6 net=     1273 expect=   181.9 wr=0.571 pf= 2.72 qty=[4, 5, 10]
+
+instance 5175
+  A one-minute EMA50, trend side     no trades
+  B five-minute EMA50, own side      n=   3 days=  1 net=     -180 expect=   -60.0 wr=0.333 pf= 0.78 qty=[10]
+  C five-minute, risk-sized          n=  30 days= 14 net=    -1348 expect=   -44.9 wr=0.367 pf= 0.88 qty=[4, 5, 6, 7, 10]
+  all eras                           n=  33 days= 15 net=    -1528 expect=   -46.3 wr=0.364 pf= 0.87 qty=[4, 5, 6, 7, 10]
+  by ticker inside era C
+      C IWM                          n=   9 days=  6 net=     -950 expect=  -105.6 wr=0.333 pf= 0.52 qty=[4, 5, 6, 10]
+      C QQQ                          n=  12 days= 10 net=      -93 expect=    -7.8 wr=0.417 pf= 0.98 qty=[4, 5, 6, 7, 10]
+      C SPY                          n=   9 days=  7 net=     -305 expect=   -33.9 wr=0.333 pf= 0.91 qty=[4, 5, 6, 10]
+
+era C combined across both instances, by ticker
+    IWM                              n=  34 days=  9 net=    -2976 expect=   -87.5 wr=0.324 pf= 0.46 qty=[4, 5, 6, 10]
+    QQQ                              n=  24 days= 10 net=    -2333 expect=   -97.2 wr=0.375 pf= 0.76 qty=[4, 5, 6, 7, 10]
+    SPY                              n=  16 days= 10 net=      968 expect=    60.5 wr=0.438 pf= 1.23 qty=[4, 5, 6, 10]
+    all tickers                      n=  74 days= 16 net=    -4341 expect=   -58.7 wr=0.365 pf= 0.78 qty=[4, 5, 6, 7, 10]
+
+holding minutes and contract size, era C
+  mean hold 20.0 min, median qty 5

@@ -1,0 +1,262 @@
+{
+ "5174/ALL/ALL": {
+  "days": 47,
+  "n": 821,
+  "expect": -28.2,
+  "verdict": "spans zero",
+  "trade_lo": -66.2,
+  "trade_hi": 17.0,
+  "day_lo": -1226.5,
+  "day_hi": 263.5
+ },
+ "5174/EMA50/ALL": {
+  "days": 35,
+  "n": 360,
+  "expect": -43.5,
+  "verdict": "negative, excludes zero",
+  "trade_lo": -71.9,
+  "trade_hi": -14.6,
+  "day_lo": -771.5,
+  "day_hi": -137.3
+ },
+ "5174/EMA50/IWM": {
+  "days": 27,
+  "n": 165,
+  "expect": -27.9,
+  "verdict": "spans zero",
+  "trade_lo": -52.1,
+  "trade_hi": 1.9,
+  "day_lo": -339.1,
+  "day_hi": 10.7
+ },
+ "5174/EMA50/QQQ": {
+  "days": 27,
+  "n": 94,
+  "expect": -45.2,
+  "verdict": "spans zero",
+  "trade_lo": -159.6,
+  "trade_hi": 53.1,
+  "day_lo": -479.3,
+  "day_hi": 176.9
+ },
+ "5174/EMA50/SPY": {
+  "days": 24,
+  "n": 101,
+  "expect": -67.4,
+  "verdict": "spans zero",
+  "trade_lo": -143.7,
+  "trade_hi": 0.8,
+  "day_lo": -557.0,
+  "day_hi": 3.3
+ },
+ "5174/RANGE/ALL": {
+  "days": 47,
+  "n": 245,
+  "expect": 1.6,
+  "verdict": "spans zero",
+  "trade_lo": -87.5,
+  "trade_hi": 100.7,
+  "day_lo": -472.8,
+  "day_hi": 492.8
+ },
+ "5174/RANGE/IWM": {
+  "days": 39,
+  "n": 92,
+  "expect": -37.6,
+  "verdict": "spans zero",
+  "trade_lo": -85.3,
+  "trade_hi": 25.9,
+  "day_lo": -227.4,
+  "day_hi": 51.3
+ },
+ "5174/RANGE/QQQ": {
+  "days": 46,
+  "n": 80,
+  "expect": 54.1,
+  "verdict": "spans zero",
+  "trade_lo": -143.2,
+  "trade_hi": 280.5,
+  "day_lo": -250.2,
+  "day_hi": 474.8
+ },
+ "5174/RANGE/SPY": {
+  "days": 36,
+  "n": 73,
+  "expect": -6.4,
+  "verdict": "spans zero",
+  "trade_lo": -114.4,
+  "trade_hi": 118.8,
+  "day_lo": -237.8,
+  "day_hi": 222.5
+ },
+ "5174/VWAP/ALL": {
+  "days": 46,
+  "n": 216,
+  "expect": -36.6,
+  "verdict": "spans zero",
+  "trade_lo": -114.1,
+  "trade_hi": 45.8,
+  "day_lo": -540.9,
+  "day_hi": 205.0
+ },
+ "5174/VWAP/IWM": {
+  "days": 37,
+  "n": 78,
+  "expect": 4.0,
+  "verdict": "spans zero",
+  "trade_lo": -52.4,
+  "trade_hi": 74.4,
+  "day_lo": -120.5,
+  "day_hi": 138.9
+ },
+ "5174/VWAP/QQQ": {
+  "days": 39,
+  "n": 75,
+  "expect": -31.9,
+  "verdict": "spans zero",
+  "trade_lo": -203.4,
+  "trade_hi": 162.9,
+  "day_lo": -406.2,
+  "day_hi": 296.7
+ },
+ "5174/VWAP/SPY": {
+  "days": 34,
+  "n": 63,
+  "expect": -92.5,
+  "verdict": "spans zero",
+  "trade_lo": -204.9,
+  "trade_hi": 17.2,
+  "day_lo": -369.7,
+  "day_hi": 31.5
+ },
+ "5175/ALL/ALL": {
+  "days": 34,
+  "n": 302,
+  "expect": 31.2,
+  "verdict": "spans zero",
+  "trade_lo": -79.7,
+  "trade_hi": 144.5,
+  "day_lo": -730.2,
+  "day_hi": 1263.4
+ },
+ "5175/EMA50/ALL": {
+  "days": 15,
+  "n": 33,
+  "expect": -46.3,
+  "verdict": "spans zero",
+  "trade_lo": -393.9,
+  "trade_hi": 326.8,
+  "day_lo": -911.4,
+  "day_hi": 669.3
+ },
+ "5175/EMA50/IWM": {
+  "days": 7,
+  "n": 11,
+  "expect": -50.0,
+  "verdict": "spans zero",
+  "trade_lo": -317.5,
+  "trade_hi": 198.0,
+  "day_lo": -517.1,
+  "day_hi": 324.3
+ },
+ "5175/EMA50/QQQ": {
+  "days": 11,
+  "n": 13,
+  "expect": -51.8,
+  "verdict": "spans zero",
+  "trade_lo": -615.1,
+  "trade_hi": 531.6,
+  "day_lo": -732.6,
+  "day_hi": 597.8
+ },
+ "5175/EMA50/SPY": {
+  "days": 7,
+  "n": 9,
+  "expect": -33.9,
+  "verdict": "spans zero",
+  "trade_lo": -467.6,
+  "trade_hi": 443.3,
+  "day_lo": -567.1,
+  "day_hi": 516.7
+ },
+ "5175/RANGE/ALL": {
+  "days": 33,
+  "n": 137,
+  "expect": 25.9,
+  "verdict": "spans zero",
+  "trade_lo": -112.3,
+  "trade_hi": 165.1,
+  "day_lo": -476.4,
+  "day_hi": 665.8
+ },
+ "5175/RANGE/IWM": {
+  "days": 28,
+  "n": 52,
+  "expect": 26.9,
+  "verdict": "spans zero",
+  "trade_lo": -49.2,
+  "trade_hi": 110.9,
+  "day_lo": -97.5,
+  "day_hi": 194.3
+ },
+ "5175/RANGE/QQQ": {
+  "days": 30,
+  "n": 41,
+  "expect": 124.6,
+  "verdict": "spans zero",
+  "trade_lo": -185.7,
+  "trade_hi": 457.8,
+  "day_lo": -263.3,
+  "day_hi": 583.7
+ },
+ "5175/RANGE/SPY": {
+  "days": 26,
+  "n": 44,
+  "expect": -67.3,
+  "verdict": "spans zero",
+  "trade_lo": -258.7,
+  "trade_hi": 142.2,
+  "day_lo": -461.5,
+  "day_hi": 220.0
+ },
+ "5175/VWAP/ALL": {
+  "days": 34,
+  "n": 132,
+  "expect": 56.1,
+  "verdict": "spans zero",
+  "trade_lo": -86.2,
+  "trade_hi": 212.0,
+  "day_lo": -343.2,
+  "day_hi": 813.5
+ },
+ "5175/VWAP/IWM": {
+  "days": 28,
+  "n": 44,
+  "expect": 83.0,
+  "verdict": "spans zero",
+  "trade_lo": -21.8,
+  "trade_hi": 185.7,
+  "day_lo": -32.5,
+  "day_hi": 280.0
+ },
+ "5175/VWAP/QQQ": {
+  "days": 28,
+  "n": 45,
+  "expect": 0.2,
+  "verdict": "spans zero",
+  "trade_lo": -265.3,
+  "trade_hi": 265.7,
+  "day_lo": -410.0,
+  "day_hi": 422.5
+ },
+ "5175/VWAP/SPY": {
+  "days": 29,
+  "n": 43,
+  "expect": 87.2,
+  "verdict": "spans zero",
+  "trade_lo": -149.3,
+  "trade_hi": 347.7,
+  "day_lo": -233.4,
+  "day_hi": 473.8
+ }
+}

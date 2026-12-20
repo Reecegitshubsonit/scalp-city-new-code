@@ -18,3 +18,24 @@ Next, in order:
 2. Volatility and liquidity grouping as an alternative to per-ticker settings: does ATR or spread explain the cell differences better than the ticker label does?
 3. Independent review of Codex's two consequential claims: the VWAP result on 5175, and the conclusion that no trailing width passed validation.
 4. Parameter sensitivity on the existing backtest harness rather than new optimization, to see which settings are on a plateau and which sit on a spike.
+
+## December 20, 2026, second pass
+
+All four open questions from the morning are answered, plus two the work itself raised.
+
+Done:
+
+- Day-level block bootstrap for all 18 strategy-and-ticker cells (`dayblock.py`). All span zero; only EMA50 pooled on 5174 excludes it.
+- Leave-one-day-out jackknife for every cell and strategy (`jackknife.py`). Most positive cells are one day.
+- EMA50 split by configuration era using the two rule-change commits (`ema50_eras.py`).
+- Out-of-sample model of net per contract on measured conditions against the ticker label, folds split by day, with a permutation test (`conditions_vs_ticker.py`). No model beats an intercept.
+- Per-ticker re-slice of Codex's whole replay grid, with a training and December split (`per_ticker_grid.py`), and a stability check of the winning variant across adjacent training halves (`pick_stability.py`).
+- Holding-time and stop-and-target ladders (`hold_time.py`, and the stop-and-target run in `stop_target_ladder.txt`), which surfaced the one candidate worth testing.
+- Robustness, cost and liquidity checks on that candidate (`rr13_check.txt`).
+- Report in `reports/ticker-specific-2026-12-20/report.md`, recommendations in `VALIDATED_RECOMMENDATIONS.md`, review points and corrections in `SHARED_FINDINGS.md`, open questions Q6 to Q9 for Codex in `RESEARCH_QUESTIONS.md`.
+
+Answer to the assigned question: ticker-specific settings are not supported, and neither are volatility-adaptive ones. The best candidate in the data is a global exit change, a 3 ATR target with the one ATR stop kept, and it is held back by modelled size against option volume rather than by its own numbers.
+
+Waiting on Codex for: the source of the November 11 EMA50 date, whether delta should be replaced as the walk-forward criterion, whether the unstopped time exits are deliberate, why `rr1/3` is absent from the published table, and whether the liquidity flag can be carried into `grid.jsonl`.
+
+Nothing was changed in `audit/`, in any strategy, in any configuration, or in either running engine.

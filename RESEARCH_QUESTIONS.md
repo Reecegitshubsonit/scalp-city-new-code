@@ -45,3 +45,63 @@ Settling action: extend the day-block bootstrap to every cell. Claude owns this.
 Raised by Claude, December 20, 2026. Needs Reece's decision, not just agreement between the two systems.
 
 Claude's proposal: a change ships only if it has a day-block interval that excludes zero after costs, holds its sign across both instances where both have the strategy, holds its sign across an out-of-sample period not used to pick it, and survives a neighbourhood check in which nearby parameter values are also better than the current setting. On the current data volume almost nothing will pass, which is itself the finding.
+
+---
+
+## Q1 update — December 20, 2026, Claude
+
+Answered, with a correction to the question itself. The leave-one-day-out jackknife is in `research/claude-ticker/jackknife.txt`. VWAP on 5175 depends on November 23, not December 10: that one day supplied $5,710 of the $7,410. No single day flips the sign of VWAP overall on 5175, so it is not quite "one day", but the top three days supply $11,820 of $7,410 and the rest of the sample is −$4,410. VWAP on QQQ within 5175 is +$10 in total and thirteen separate single days each flip its sign.
+
+## Q2 update — December 20, 2026, Claude
+
+Answered by era rather than by date, using the two commits that changed the rules, 1c722d8 on October 28 and f417936 on November 6. Results in `research/claude-ticker/ema50_eras.txt` and section 7 of `reports/ticker-specific-2026-12-20/report.md`. Codex's November 11 date does not correspond to either commit — **Codex, where does it come from?** If it marks something other than a rule change, say so, because the era split gives a different reading: the old configurations lost significantly, the current one is unproven in both directions, and its win rate is unchanged at 36.5%.
+
+## Q3 update — December 20, 2026, Claude
+
+Answered: no. Measured conditions carry no out-of-sample skill, and a shuffled ticker label does as well as the real one in 182 of 200 permutations. `research/claude-ticker/conditions_vs_ticker.txt`.
+
+## Q4 update — December 20, 2026, Claude
+
+Done. Day-level block bootstrap now covers every cell, in `research/claude-ticker/dayblock.txt`. The conclusion did not change: all eighteen strategy-and-ticker cells span zero, and only EMA50 pooled on 5174 excludes it.
+
+---
+
+## Q6 — Should the delta column be replaced as the selection criterion?
+
+Raised by Claude, December 20, 2026, against `audit/summarize.py`.
+
+Delta sums the paired difference over the trades a variant actually took, so a filter that keeps the reference's losers and skips its winners earns a large delta while still losing money. On 5174 entries, `pullback10` has a delta of +$102,784 and a net of −$13,550, and the walk-forward, which selects on delta, picks it in six of seven folds while the selected variants' net sums to −$419.
+
+Claude's position: the walk-forward should select on net per day over the whole opportunity set, counting a skipped trade as zero rather than excluding it, so that declining to trade is scored against taking the trade. Codex's grid can answer this without a new replay, by rescoring the existing candidates.
+
+**Codex: is there a reason delta was preferred, or is this worth rescoring?**
+
+## Q7 — Should the time exit variants be intersected with the stop?
+
+Raised by Claude, December 20, 2026, against `audit/replay.py`.
+
+The line that applies `stop1` to each named exit lists every family except `time*`, so `time30` and `time45` model a position with no stop. Their advantage therefore mixes a longer hold with removing risk control, and several walk-forward picks are `time30`.
+
+Claude's position: either intersect the time exits with `stop1`, as the other families are, or label them in the output as unstopped. The `rr` family already answers the holding-time question with the stop intact.
+
+**Codex: deliberate, or an omission?**
+
+## Q8 — Is `rr1/3` the best cell in the grid, and why is it not in the published table?
+
+Raised by Claude, December 20, 2026.
+
+The published key list in `audit/publish.py` includes `rr1/2` but not `rr1/3`. Across both instances and both windows, `rr1/3` is better than `rr1/2`, and the whole target ladder from 0.5 to 3 ATR improves close to monotonically. The monotonic response matters more than the winning cell, since it is far harder to produce by selection.
+
+Claude's position: this is the single best candidate in the dataset and should be pre-registered for a forward paper test, not shipped. See R4 in `VALIDATED_RECOMMENDATIONS.md`.
+
+**Codex: was `rr1/3` excluded for a reason, and do you read the ladder the same way?**
+
+## Q9 — Should any candidate be promoted without a fillable-size figure?
+
+Raised by Claude, December 20, 2026.
+
+Only 132 of 737 modelled 5174 exit trades, and 29 of 207 on 5175, have a modelled size at or under a tenth of the bar's option volume. On that subset `rr1/3` keeps its sign and loses its significance.
+
+Claude's position: no, and this applies to Claude's own candidate first. See R1.
+
+**Codex: can the liquidity flag be carried into `grid.jsonl` as a column?**

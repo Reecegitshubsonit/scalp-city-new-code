@@ -1,0 +1,49 @@
+
+=== 5174: rr1/3 against the logged exit, 737 paired trades
+  training      n= 651 total     15020  days up 16 down 12  mean hold 9.1 to 14.7 min  exit changed on 507 of 651
+                best day 2026-10-26 +5990, total without it +9030
+                after 1 cent per side plus fee: -6410
+                after 2 cents per side plus fee: -19398
+  December      n=  86 total     17527  days up 8 down 2  mean hold 12.7 to 15.8 min  exit changed on 72 of 86
+                best day 2026-12-10 +6495, total without it +11032
+                after 1 cent per side plus fee: +14900
+                after 2 cents per side plus fee: +13308
+  whole sample  n= 737 total     32547  days up 24 down 14  mean hold 9.5 to 14.8 min  exit changed on 579 of 737
+                best day 2026-12-10 +6495, total without it +26052
+                after 1 cent per side plus fee: +8490
+                after 2 cents per side plus fee: -6090
+  by ticker, December
+    IWM n= 28      1310
+    QQQ n= 36     14515
+    SPY n= 22      1702
+
+=== 5175: rr1/3 against the logged exit, 207 paired trades
+  training      n= 112 total     17221  days up 9 down 5  mean hold 11.4 to 13.9 min  exit changed on 89 of 112
+                best day 2026-11-06 +7390, total without it +9831
+                after 1 cent per side plus fee: +13640
+                after 2 cents per side plus fee: +11470
+  December      n=  95 total      8735  days up 9 down 1  mean hold 13.5 to 15.7 min  exit changed on 80 of 95
+                best day 2026-12-17 +2390, total without it +6345
+                after 1 cent per side plus fee: +5834
+                after 2 cents per side plus fee: +4076
+  whole sample  n= 207 total     25956  days up 18 down 6  mean hold 12.4 to 14.8 min  exit changed on 169 of 207
+                best day 2026-11-06 +7390, total without it +18566
+                after 1 cent per side plus fee: +19475
+                after 2 cents per side plus fee: +15547
+  by ticker, December
+    IWM n= 31      1745
+    QQQ n= 30      8070
+    SPY n= 34     -1080
+
+CORRECTION — contract counts and liquidity flags, reference against rr1/3
+  5174: contracts reference 7290, rr1/3 7290; trades whose modelled size exceeded a tenth of the bar's option volume: reference 554, rr1/3 572
+  5175: contracts reference 1964, rr1/3 1964; trades whose modelled size exceeded a tenth of the bar's option volume: reference 166, rr1/3 160
+  So the per-contract cost cancels in the paired difference; the cost lines above are void.
+
+rr1/3 on the fillable subset only
+  5174: 132 of 737 trades pass the volume test
+    training  n= 118 total      2460  interval (-7010, 13460)
+    December  n=  14 total      1894  interval (-2610, 7534)
+  5175: 29 of 207 trades pass the volume test
+    training  n=  12 total       600  interval (-2260, 2930)
+    December  n=  17 total       200  interval (-2660, 2800)

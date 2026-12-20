@@ -1,0 +1,40 @@
+Variant chosen on training days, and what it did in December, per ticker
+inst  family    ticker  chosen                 paired     train  December  December interval
+5174  entry     IWM     pullback10                188     19170         5  (-2370, 2345)
+5174  entry     QQQ     pullback10                142     41198     11599  (1054, 22192)
+5174  entry     SPY     pullback15                162     34260      5196  (-554, 11580)
+5174  exit      IWM     usd0.5                    292     14380      -185  (-3490, 3265)
+5174  exit      QQQ     time30                    215     29091     14668  (2741, 27385)
+5174  exit      SPY     swing                     228     26545     -2672  (-8170, 1836)
+5174  held      IWM     usd0.5                    297      8070       464  (-2651, 3893)
+5174  held      QQQ     time30                    214     27281     14568  (854, 29978)
+5174  held      SPY     atr1.25@2                 228     25735      1092  (-1586, 4812)
+5175  entry     IWM     pullback5                  40      5936      2376  (-102, 4406)
+5175  entry     QQQ     pullback15                 38     12467      1097  (-8803, 10757)
+5175  entry     SPY     pullback15                 40      9646      3537  (-4223, 11000)
+5175  exit      IWM     usd0.5                     72      4544      -445  (-4910, 4790)
+5175  exit      QQQ     atr3@2                     67     27953     -9487  (-16582, -2645)
+5175  exit      SPY     atr1.25@1.5                66      9989     -2590  (-6732, 1076)
+5175  held      IWM     usd0.5                     71      4854      -276  (-4186, 4554)
+5175  held      QQQ     time30                     67     29096      2153  (-11447, 14583)
+5175  held      SPY     atr1.25@1.5                66     13531     -1394  (-4008, 1306)
+
+Do the tickers agree on the winner?
+  5174 entry      {'IWM': 'pullback10', 'QQQ': 'pullback10', 'SPY': 'pullback15'}  DIFFERENT PICKS
+  5174 exit       {'IWM': 'usd0.5', 'QQQ': 'time30', 'SPY': 'swing'}  DIFFERENT PICKS
+  5174 held       {'IWM': 'usd0.5', 'QQQ': 'time30', 'SPY': 'atr1.25@2'}  DIFFERENT PICKS
+  5175 entry      {'IWM': 'pullback5', 'QQQ': 'pullback15', 'SPY': 'pullback15'}  DIFFERENT PICKS
+  5175 exit       {'IWM': 'usd0.5', 'QQQ': 'atr3@2', 'SPY': 'atr1.25@1.5'}  DIFFERENT PICKS
+  5175 held       {'IWM': 'usd0.5', 'QQQ': 'time30', 'SPY': 'atr1.25@1.5'}  DIFFERENT PICKS
+
+Per-ticker choice against one universal choice, December only
+  5174 BUY_OPEN   universal pullback10             December     27310   per-ticker December         0   universal better or equal
+  5174 LOSS_ROOM  universal break10                December    -18880   per-ticker December         0   per-ticker better
+  5174 entry      universal pullback15             December      8293   per-ticker December     16800   per-ticker better
+  5174 exit       universal pct0.2@0               December     -3793   per-ticker December     11811   per-ticker better
+  5174 held       universal atr1.25@2              December       -22   per-ticker December     16124   per-ticker better
+  5175 BUY_OPEN   universal pullback15             December      7480   per-ticker December         0   universal better or equal
+  5175 LOSS_ROOM  universal pullback5              December         0   per-ticker December         0   universal better or equal
+  5175 entry      universal pullback15             December      2399   per-ticker December      7010   per-ticker better
+  5175 exit       universal pct0.25@0              December    -13757   per-ticker December    -12522   per-ticker better
+  5175 held       universal time30                 December      6178   per-ticker December       483   universal better or equal
