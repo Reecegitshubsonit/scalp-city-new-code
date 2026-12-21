@@ -42,13 +42,14 @@ import os
 import statistics
 import sys
 import time as _time
-from datetime import date, time
+from datetime import date, time, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
 from scalpcity.bot import Bot, State
 from scalpcity.broker import ModeledBroker
 from scalpcity.config import TICKERS, Settings
+from scalpcity import engine as engine_mod
 from scalpcity.engine import Engine
 from scalpcity.events import EventLog
 from scalpcity.quotes import SnapshotQuoteSource
@@ -190,6 +191,42 @@ class Patch:
         Bot._evaluate_flat, Bot._fire = self.saved
 
 
+_STRIKES: dict = {}
+
+
+def recorded_strikes(day: str, underlying: str, right: str) -> list:
+    """Strikes this day's recording actually holds for one underlying and right, from the option-*.json names."""
+    hit = _STRIKES.get((day, underlying, right))
+    if hit is None:
+        letter = "C" if right == "CALL" else "P"
+        hit = sorted({int(f[-13:-5]) / 1000.0 for f in os.listdir(os.path.join(ROOT, day))
+                      if f.startswith(f"option-{underlying}") and f.endswith(".json") and f[-14] == letter})
+        _STRIKES[(day, underlying, right)] = hit
+    return hit
+
+
+_ORIG_OCC = engine_mod.occ_symbol
+SNAP = {"on": False}
+WINDOW = {"s": 60}
+_DAY = {"value": None}
+
+
+def snap_occ_symbol(underlying, expiry, right, strike):
+    """occ_symbol, moved to the nearest strike the recording holds, so no entry is unpriceable.
+
+    The replay drops a trade it cannot price, and a later entry drifts off the recorded chain more often
+    than an immediate one, so dropping is not neutral between the variants: it deletes the signals that ran
+    furthest, which are also the ones immediate entry wins on. Snapping buys a real recorded contract a
+    strike or so from the money instead of deleting the signal.
+    """
+    day = _DAY["value"]
+    if day:
+        have = recorded_strikes(day, underlying, right)
+        if have:
+            strike = min(have, key=lambda k: (abs(k - strike), k))
+    return _ORIG_OCC(underlying, expiry, right, strike)
+
+
 def settings_for(cfg: dict) -> Settings:
     # ENTRY_CONFIRM_BARS exercises the real Settings.entry_confirm_bars path in scalpcity/bot.py, so the
     # shipped flag can be checked against this harness's monkey-patched delay_Nbar variants.
@@ -197,7 +234,8 @@ def settings_for(cfg: dict) -> Settings:
 
 
 def run_variant(name, cfg, days, all_days, out):
-    quotes = SnapshotQuoteSource(ROOT)
+    quotes = SnapshotQuoteSource(ROOT, timedelta(seconds=WINDOW["s"]), timedelta(seconds=WINDOW["s"]))
+    engine_mod.occ_symbol = snap_occ_symbol if SNAP["on"] else _ORIG_OCC
     rows, blocked = [], {}
     logdir = os.path.join(out, "logs", name)
     os.makedirs(logdir, exist_ok=True)
@@ -206,6 +244,7 @@ def run_variant(name, cfg, days, all_days, out):
         for day in days:
             i = all_days.index(day)
             use = all_days[max(0, i - 2): i + 1]
+            _DAY["value"] = day
             bars = {t: [b for d in use for b in stock_bars(ROOT, t, d)] for t in TICKERS}
             log = EventLog(logdir, "replay")
             eng = Engine(settings_for(cfg), log, ModeledBroker(), quotes)
@@ -296,9 +335,15 @@ def main():
     ap.add_argument("--only", default="")
     ap.add_argument("--last-day", default=None)
     ap.add_argument("--root", default=None, help="data root to replay (default: %s)" % ROOT)
+    ap.add_argument("--quote-window", type=int, default=60,
+                    help="seconds either side of a decision in which a recorded snapshot counts (default 60)")
+    ap.add_argument("--snap-strikes", action="store_true",
+                    help="choose the nearest strike the recording holds, instead of dropping an unpriceable entry")
     args = ap.parse_args()
     if args.root:
         ROOT = args.root
+    SNAP["on"] = bool(args.snap_strikes)
+    WINDOW["s"] = int(args.quote_window)
     all_days = sorted(d for d in os.listdir(ROOT) if os.path.isdir(os.path.join(ROOT, d)))
     last = args.last_day or (all_days[-2] if all_days[-1] == date.today().isoformat() else all_days[-1])
     days = [d for d in all_days if d <= last and os.path.exists(os.path.join(ROOT, d, "snapshots.jsonl"))]
