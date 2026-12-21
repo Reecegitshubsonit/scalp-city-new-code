@@ -61,6 +61,44 @@ Caveat on this test's own size: 12 overlap days and 114 trades, and the +37/trad
 the magnitude of the level advantage is not pinned down. The round-trip cost result rests on 14,108
 contract-minutes and is solid; the per-trade direction is suggestive, and it points away from the objection.
 
+## Follow-up: so why is one window positive and the other negative?
+
+Asked after the two tests above: if it is not the spread, is it delta, theta or gamma? No. Both sources price
+from real traded option premiums, so every Greek is already inside the prices; neither run models them. The two
+runs also hold trades for the same length of time — median 8 minutes on the paper days, 7 minutes over the 12
+months — so theta exposure per trade is the same. The difference is the calendar.
+
+Month by month, the 12-month baseline (live 1.0/2.0 settings, Alpaca prices):
+
+| Month | Trades | Net $ | $/trade |
+|---|---:|---:|---:|
+| 2025-11 | 108 | −3,584 | −33 |
+| 2025-12 | 275 | −11,672 | −42 |
+| 2026-01 | 251 | −16,517 | −66 |
+| 2026-02 | 213 | −9,806 | −46 |
+| 2026-03 | 266 | −4,228 | −16 |
+| 2026-04 | 250 | −15,623 | −63 |
+| 2026-05 | 233 | −10,666 | −46 |
+| 2026-06 | 280 | −6,036 | −22 |
+| 2026-07 | 266 | −7,117 | −27 |
+| 2026-08 | 244 | −10,620 | −44 |
+| 2026-09 | 224 | −7,388 | −33 |
+| 2026-10 | 293 | −11,770 | −40 |
+| 2026-11 (to the 13th) | 97 | **+5,720** | **+59** |
+
+Twelve negative months and one positive one, and the positive one is the month the paper days start in. The
+paper window (2026-10-29 .. 2026-12-18) and the replay window (2025-11-17 .. 2026-11-13) overlap by only 12
+trading days. Restricted to those 12 days the Alpaca-priced run is **+1,130 (122 trades, +9/trade)** — positive,
+the same sign as the Webull-priced paper days over the same stretch. The two data sources agree wherever they
+can be compared. They disagree about nothing; the windows disagree.
+
+One asymmetry worth recording, which is not about pricing either: on the paper days the engine refused 146
+entries for `NO_QUOTE` against 337 taken, because the Webull recorder had no quote for that contract near that
+minute. Over the 12 months only 23 entries were refused. So the paper-day result is computed on roughly 70% of
+the signals, selected by what the recorder happened to capture, and there is no reason to assume the missing 30%
+would have paid the same. That cuts in an unknown direction and is a reason to trust the paper window less, not
+a reason to trust the replay more.
+
 ## Files
 
 - `fillgap.py`, `reprice.py` — the two scripts as run (research scripts, nothing in `scalpcity/` touched).
