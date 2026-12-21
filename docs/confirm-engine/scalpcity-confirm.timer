@@ -1,0 +1,10 @@
+[Unit]
+Description=Start the Scalp City CONFIRM paper engine before the open, Mon-Fri (starts after the other two)
+
+[Timer]
+OnCalendar=Mon..Fri 07:14 America/Denver
+Persistent=true
+Unit=scalpcity-confirm.service
+
+[Install]
+WantedBy=timers.target
