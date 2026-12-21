@@ -117,3 +117,32 @@ part of what is being measured may be "the delay loses less in chop" rather than
 it is not a fewer-trades workaround.
 
 Conclusion: enough to justify a forward paper test of `delay_1bar`. Not enough to change the live engine.
+
+## Where each variant's edge actually comes from
+
+Decomposing the total edge over baseline into three parts: the same signals traded later (timing), the
+signals baseline traded that the variant never entered (dropout), and signals only the variant took.
+
+| | delay_1bar | delay_3bar |
+|---|---|---|
+| total edge | +7,607 | +8,953 |
+| same signals, timing only | +8,804 (425 signals) | +19,008 (394 signals) |
+| baseline-only, not taken | -1,207 (47 signals) | **-12,520 (78 signals)** |
+| variant-only extra | +10 (32 signals) | +2,465 (31 signals) |
+
+`delay_3bar` never enters 78 signals that baseline traded, and baseline made **+12,520** on those — they
+were winners. Its headline edge is only positive because a large timing effect covers the loss of them.
+
+Why those signals are missing matters: `delay_3bar` logs 2,124 `NO_QUOTE` blocks against 888 for
+`delay_1bar` and 292 for baseline. Three bars later the underlying has moved further, the wanted strike
+is more often outside the recorded snapshot window, and the replay refuses to price the trade. Live, the
+engine polls quotes continuously and would take most of those trades. So the replay is not measuring
+`delay_3bar`'s live behavior — it is measuring `delay_3bar` with 78 of its trades deleted, and the
+deleted ones were worth +12,520 to baseline.
+
+`delay_1bar`'s dropout is 47 signals worth +1,207, about a tenth the size. Its +8,804 is almost entirely
+timing on signals both rules traded.
+
+Conclusion on which to run: `delay_1bar`. Not because its number is the biggest — `delay_3bar`'s is —
+but because its number is the one this data can actually support. `delay_3bar` may well be better; this
+replay cannot tell, and will not until the missing-quote hole is closed.
