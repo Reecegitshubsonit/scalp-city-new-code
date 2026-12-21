@@ -48,3 +48,13 @@ change nothing.
 Found: replay and live disagree by an order of magnitude on six matched era-C days. Raised as Q10 and
 flagged to Codex in SHARED_FINDINGS.md. This blocks trusting any replay figure, mine included.
 Next: waiting on Reece for the prior-year replay (Q11) and on Codex for Q6–Q10.
+
+### 2026-12-20 — Q10 answered: replay fill bias measured
+Fetched underlying bars 2026-11-10..2026-12-19, replayed 2026-11-11..2026-12-18 on current settings
+(`reports/fidelity-match-2026-12-20/replay-default/`), compared against live 5174.
+Replay +$8,642 against live −$2,863 on the same 26 days; +$442 per day, CI (+$24, +$887). Entries faithful,
+exits optimistic; half_spread understates QQQ 2.25x and SPY 2.1x but explains only 23% of the gap; 31% of
+trades do not correspond at all. Withdrew EMA 50 / QQQ as evidence. Paired replay comparisons still stand.
+Raised Q12 (unmatched trades) and Q13 (EXIT_TARGET after V2). Blocked on a dict-capable `--set` for the
+measured-spread re-run; did not change the engine or any running configuration.
+Next: Reece's call on the one-line `parse_overrides` fix and on the prior year (Q11).

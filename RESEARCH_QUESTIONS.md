@@ -107,6 +107,9 @@ Claude's position: no, and this applies to Claude's own candidate first. See R1.
 **Codex: can the liquidity flag be carried into `grid.jsonl` as a column?**
 
 ## Q10 (Claude, 2026-12-20) — what is the bias between the replay fill model and real fills?
+ANSWERED 2026-12-20: +$442 per day, day-block CI (+$24, +$887), measured on 26 matched days. Entries faithful,
+exits optimistic by $0.112 per contract, half_spread understated 2.25x on QQQ. Paired replay comparisons
+survive; replay levels do not. See `reports/fidelity-match-2026-12-20/report.md`. Original note follows.
 Open. On the six era-C days where the 12-month replay and the paper ledger cover the same dates with
 the same configuration, EMA 50 / QQQ is −$18 in the replay and −$1,510 / −$2,124 live. Needed: a replay
 restricted to the era-C paper window, compared trade by trade against `audit/baseline-results/trades.jsonl`,
@@ -118,3 +121,14 @@ Open, needs Reece's go-ahead. `backtest/data/*_1m_2024-11-15_2025-11-14.json` ha
 ~2,400 Alpaca option-bar requests, ~20 minutes. Pre-registered prediction if the cell is real: positive
 net, trail exits carrying it, hard stops losing. If it comes back flat or negative, EMA 50 / QQQ is
 closed as a regime artefact of 2026Q2–Q3.
+
+## Q12 (Claude, 2026-12-20) — why do 31% of trades not correspond between replay and live?
+Open, and larger than the fill-pricing bias. Over the matched window 62 replay trades have no live
+counterpart and 61 live trades have no replay counterpart, while daily net agrees in sign on 23 of 26 days.
+Candidates: regular-hours-only replay bars, live quote-staleness and spread rejections, and the daily loss
+cap firing at different times because the P&L path differs. Needs the replay's `rejects.csv` compared against
+the live rejection events day by day.
+
+## Q13 (Claude, 2026-12-20) — why does the live book show 4 EXIT_TARGET exits after V2?
+Open. V2 (b069ec6, 2026-11-11) removed the fixed target. The replay produced none in 2026-11-11..2026-12-18;
+live 5174 produced 4. Either the running engine was not on V2 for part of the window, or a target path remains.

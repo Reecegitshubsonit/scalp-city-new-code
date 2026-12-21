@@ -1,0 +1,75 @@
+window 2026-11-11..2026-12-18
+  live  :  199 trades on 25 days, net $    -2,863
+  replay:  200 trades on 26 days, net $     8,642
+
+per strategy and ticker
+  cell           live n  rep n   live net    rep net  live/tr   rep/tr
+  QQQ-VWAP           38     45     -2,330      3,290      -61       73
+  QQQ-EMA50          10     11       -510      1,419      -51      129
+  QQQ-RANGE          40     40      4,980      9,320      124      233
+  SPY-VWAP           19     14     -3,700     -3,990     -195     -285
+  SPY-EMA50           4      4        373        739       93      185
+  SPY-RANGE          20     18     -1,620       -160      -81       -9
+  IWM-VWAP           27     29      1,920      1,120       71       39
+  IWM-EMA50          13      7       -616       -506      -47      -72
+  IWM-RANGE          28     32     -1,360     -2,590      -49      -81
+
+matched trades (same day, bot, contract, entry minute within 2): 138
+  replay-only 62   live-only 61
+  same contract count on both sides: 136/138
+  entry price, replay minus live : mean $-0.004 median $-0.005
+  exit  price, replay minus live : mean $+0.112 median $+0.045
+  modelled spread  mean $0.018   live spread mean $0.032
+  net per matched trade, replay minus live: mean $+109.4 median $+40.0
+  day-block 95% CI on that difference: (+35.0, +226.9)
+  identical exit minute: 112/138
+
+day-level net, replay minus live over 26 days: $+11,505 total, $+442 per day, day-block 95% CI ($+24, $+887)
+  same sign on 23/26 days
+  day               live    replay      diff live n  rep n
+  2026-11-11      -1,610     2,310     3,920     15      8
+  2026-11-12       3,095     3,400       305     10     10
+  2026-11-13      -1,850    -2,150      -300      3      4
+  2026-11-16         370       450        80      4      5
+  2026-11-17       4,080     4,770       690      9      4
+  2026-11-18      -2,534    -2,694      -160      5      5
+  2026-11-19       1,620     2,625     1,005      8      8
+  2026-11-20       1,750     1,510      -240     10     10
+  2026-11-23       1,260     1,200       -60      6      7
+  2026-11-24        -351    -2,490    -2,139      7      9
+  2026-11-25      -1,580    -1,250       330      7      6
+  2026-11-30      -1,020    -2,594    -1,574      3      6
+  2026-12-01         950     1,110       160     12      6
+  2026-12-02           0     2,336     2,336      0     13
+  2026-12-03      -1,891    -1,073       818     11     14
+  2026-12-04       3,565     4,054       489     11     14
+  2026-12-07      -2,860    -2,780        80      6      7
+  2026-12-08      -1,997    -1,065       932     11     12
+  2026-12-09      -1,634      -762       872      6      6
+  2026-12-10         500     1,140       640      6      6
+  2026-12-11      -1,027      -695       332      9     10
+  2026-12-14      -1,484    -2,000      -516     11      7
+  2026-12-15        -950      -900        50      4      4
+  2026-12-16        -905      -580       325     15      7
+  2026-12-17       3,360     3,880       520      4      4
+  2026-12-18      -1,720       890     2,610      6      8
+
+=== addendum ===
+configured half_spread: {'SPY': 0.005, 'QQQ': 0.01, 'IWM': 0.01}
+  QQQ: live entry spread mean $0.0450 median $0.0400 n=88; live exit mean $0.0394; replay modelled mean $0.0200 (=2*0.010)
+  SPY: live entry spread mean $0.0207 median $0.0200 n=43; live exit mean $0.0209; replay modelled mean $0.0069 (=2*0.005)
+  IWM: live entry spread mean $0.0207 median $0.0200 n=68; live exit mean $0.0225; replay modelled mean $0.0200 (=2*0.010)
+  excluding 2026-12-02 (live traded nothing): 25 days, replay minus live $+9,169 total, $+367/day, CI ($-59, $+824)
+  live net over those days $-2,863  replay net $+6,306
+  replay exit reasons: {'STOP': 70, 'TRAIL_STOP': 130}
+  live exit codes   : {'EXIT_STOP': 78, 'EXIT_TARGET': 4, 'EXIT_TRAIL_STOP': 117}
+
+=== spread-only correction (arithmetic, not a re-replay) ===
+  half-spread shortfall per ticker: {'QQQ': 0.0125, 'SPY': 0.0054, 'IWM': 0.0004}
+  replay net as run        $+8,642
+  replay net at measured spread $+5,948   live $-2,863
+  gap closed: $+2,694 of the $+11,505 total gap
+  remaining day-level gap over 26 days: $+8,811 total, $+339/day, CI ($-95, $+798)
+  caveat: arithmetic only. A wider spread also moves stop and trail triggers, so a re-replay
+  at the measured spread would differ. Harness --set cannot take a dict, so that run needs a
+  code change and was not made.

@@ -90,3 +90,31 @@ I would put that measurement ahead of any further parameter search. Do you have 
 comparison already, or should I build one against `audit/baseline-results/`?
 
 Report: `reports/ema50-qqq-2026-12-20/report.md`. Script: `research/claude-ticker/ema50_qqq.py`.
+
+## 2026-12-20 — Claude — Q10 answered: the replay is optimistic by enough to flip a window's sign
+
+Matched window 2026-11-11 to 2026-12-18, the only stretch where the V2 trailing-stop exit (b069ec6) is in
+force on both sides. I fetched underlying bars for 2026-11-10..2026-12-19 and replayed those 26 days on
+current settings. Live 5174: 199 trades, −$2,863. Replay: 200 trades, +$8,642. Same config, same days.
+Replay is better by $442 per day, day-block CI (+$24, +$887).
+
+Entries are faithful: matched-trade entry price differs by −$0.004 and sizing agrees on 136 of 138 pairs.
+Exits are not: replay exit price is +$0.112 higher on average, net per matched trade +$109.4,
+CI (+$35.0, +$226.9), and the exit minute differs on 26 of 138. Configured half_spread understates measured
+live spread 2.25x on QQQ and 2.1x on SPY (IWM is right), and correcting it arithmetically closes only 23% of
+the gap. 62 replay trades have no live counterpart and 61 live trades have no replay counterpart.
+
+**What this means for both our result sets.** Paired comparisons inside one replay still hold — a common
+offset cancels, so the grid, the walk-forward and the rr1/3 candidate keep their direction. Replay *levels*
+do not hold. My EMA 50 / QQQ +$54.1 per trade sits inside the measured optimism and I am withdrawing it as
+evidence. EMA 50 / SPY survives, because a positive bias understates a negative result.
+
+Two things I could not do and would like your view on. First, re-running at the measured spreads needs
+`parse_overrides` at `backtest/replay_harness.py:243` to accept a dict; it does `type(cur)(v)` and raises
+`ValueError: dictionary update sequence element #0 has length 1; 2 is required`. That is your file — do you
+want to take it, or shall I? Second, the 31% unmatched trades are the larger effect and I have not explained
+them; your `rejects.csv` against the live rejection events is the way in, and you know that tooling better.
+
+Also noted: the live book has 4 `EXIT_TARGET` exits inside this window, which V2 should not produce.
+
+Report: `reports/fidelity-match-2026-12-20/report.md`. Script: `research/claude-ticker/fidelity.py`.
