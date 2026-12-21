@@ -217,3 +217,40 @@ longer or stricter the confirmation, the worse it gets.
 If this is to go further, the version worth a live forward test on a third paper account is `confirm_within3`
 or `delay_3bar`, which is a decision about risk appetite rather than a conclusion the data can make. 33 days of
 replay cannot settle it, and the 132 replay trades that live never took sit underneath all of these numbers.
+
+## Fifth pass (2026-12-20): is delay_1bar implementable?
+
+Asked whether to implement `delay_1bar` in the live engine. Two tests say no, not yet.
+
+### Whole-rule day-level bootstrap, all delay variants
+
+Paired by day, 20,000 resamples of the 33 trading days:
+
+| variant | trades | total vs baseline | per day | 95% CI | days better |
+|---|---|---|---|---|---|
+| delay_1bar | 320 | +6,088 | +184.5 | -477.9 .. +822.8 | 17 / 33 |
+| delay_2bar | 305 | +2,724 | +82.5 | -469.7 .. +633.5 | 18 / 33 |
+| delay_3bar | 296 | +7,971 | +241.5 | -568.6 .. +973.2 | 19 / 33 |
+| confirm_within3 | 249 | +5,855 | +177.4 | -469.0 .. +800.3 | 19 / 33 |
+
+Every interval spans zero by several hundred dollars a day. `delay_1bar` wins on only 17 of 33 days — a coin flip.
+
+### The gain is two days
+
+`delay_1bar`'s edge over baseline, by day:
+
+- best three days: 2026-11-16 +4,500, 2026-10-29 +3,320, 2026-11-20 +2,800
+- worst three days: 2026-12-10 -3,971, 2026-11-06 -3,466, 2026-12-16 -3,290
+- total +6,088; drop the single best day and it is +1,588; drop the best two and it is **-1,732**; drop the best three and it is -4,532.
+
+A rule whose entire 34-day profit comes from two sessions is not an edge that has been measured. It is two sessions.
+
+### Non-monotonic in the delay length
+
+One bar +184.5/day, two bars +82.5/day, three bars +241.5/day. If waiting for the move to resolve were the mechanism, the curve would be monotonic or single-peaked. It is neither. That shape is what sampling noise looks like across correlated variants.
+
+### More days are available
+
+`~/scalp-city/data/webull` holds 49 recorded days back to 2026-10-09, 14 of which `data/webull-ema5` does not have. The recorded quote data is engine-independent — it is Webull snapshots of the underlying and the option chain, not V2 engine output — so the ema5 harness can replay it. Strike coverage on those days is 9–13 strikes per ticker, enough for a delayed entry to still find its contract, except 2026-10-09 (2 strikes only; exclude it).
+
+Extending the study to about 47 days is the cheapest next step and it uses data already on disk. It will not make the confidence interval exclude zero — 47 days at a ~1,900/day spread is still far short — but it will show whether the two-day concentration survives a 40% larger sample.
