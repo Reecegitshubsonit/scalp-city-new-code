@@ -63,11 +63,65 @@ this one.
 Correcting the spread arithmetically — each trade pays 2Δ×100×qty more — moves the replay from +$8,642 to
 +$5,948. That closes **$2,694 of the $11,505 gap, 23%**. The remaining gap is +$339 per day, CI (−$95, +$798).
 
-The arithmetic is a lower bound on the spread's effect, not a substitute for re-running: a wider spread also
-moves stop and trail triggers. I could not do that run, because `parse_overrides` in
-`backtest/replay_harness.py:243` does `type(cur)(v)` and so cannot take a dict for `half_spread`
-(`ValueError: dictionary update sequence element #0 has length 1; 2 is required`). Fixing that is a one-line
-change to a backtest script, not to the engine, but it is still a code change and I have not made it.
+The arithmetic is a lower bound, not a substitute for re-running, because a wider spread also moves stop and
+trail triggers. That run has now been made — see section 3a — and it closes less than the arithmetic predicted.
+
+### 3a. Re-replayed at the measured spreads
+
+`parse_overrides` in `backtest/replay_harness.py` now takes a JSON object for `half_spread` and for any other
+mapping or sequence field, with unknown keys rejected; three tests cover it and the suite is green at 199
+passed. The window was replayed again with
+`--set 'half_spread={"SPY":0.0104,"QQQ":0.0225,"IWM":0.0104}'`, output
+`reports/fidelity-match-2026-12-20/replay-measured-spread/`.
+
+| | trades | net | modelled spread | entry price vs live |
+|---|---:|---:|---:|---:|
+| Replay, configured spread | 200 | +$8,642 | $0.018 | −$0.004 |
+| Replay, measured spread | 196 | +$6,962 | $0.031 | +$0.002 |
+| Live 5174 | 199 | −$2,863 | $0.033 | — |
+
+The spread model is now correct: modelled $0.031 against live $0.033, and the matched-trade entry price is
+within a fifth of a cent. The gap closes from +$442 to **+$378 per day**, day-block 95% CI (−$50, +$822) —
+$1,680 of $11,505, about **15%**, less than the 23% the arithmetic predicted, because the wider spread also
+trips stops earlier and that partly offsets.
+
+So the spread was real but minor. **The remaining 85% is the trailing stop.**
+
+### 3b. The optimism is in the trail, not the fill
+
+Decomposing the 136 matched pairs by the live exit code:
+
+| Live exit | pairs | net difference, replay minus live |
+|---|---:|---:|
+| `EXIT_TRAIL_STOP` | 83 | **+$172.7** mean, +$70.0 median |
+| `EXIT_STOP` | 52 | −$64.0 mean, −$20.0 median |
+| `EXIT_TARGET` | 1 | +$2,100 |
+
+The asymmetry is the whole story. On hard stops the replay is slightly *worse* than live, which is what an
+honest fill model should look like. On trailing stops it is +$172.7 better. 83 trail pairs at +$172.7 is
++$14,334; 52 stop pairs at −$64.0 is −$3,328. That accounts for the entire matched-trade gap.
+
+Splitting instead by whether the exit minute agrees:
+
+| | pairs | net difference | exit price per contract |
+|---|---:|---:|---:|
+| Same exit minute | 112 | +$38.7 mean, +$20.0 median | +$0.047 |
+| Different minute | 24 | **+$365.6** mean, +$85.0 median | — |
+
+Mean holding time is 11.9 minutes in the replay against 11.5 live, so the replay is not simply holding longer.
+It is leaving at *better moments*.
+
+The mechanism follows from how the replay builds quotes. Option prices come from 1-minute Alpaca trade bars,
+accepted up to five minutes old. A trailing stop is a path-dependent exit: it fires on the first adverse tick
+after the high-water mark. A quote series reconstructed from sparse, up-to-five-minutes-stale trade prints is
+smoother than the real one, so the wiggles that would stop a live trail out are not there. The replay's trail
+survives moves that the live trail does not, and then exits at a print that is on average 4.7 cents better even
+when the minute agrees.
+
+This is worse news than a mispriced spread. A spread error is a constant that cancels in a paired comparison.
+A trail that survives noise the market actually had is a **structural advantage that does not cancel** — it
+flatters every trailing variant against every non-trailing one. That directly undermines the exit grid, where
+the `atr*@arm` and `pct*@arm` families are trailing and the `rr*` family is not.
 
 **Trade selection diverges more than pricing does.** 62 replay trades have no live counterpart and 61 live
 trades have no replay counterpart — about 31% of each book. Per cell the counts drift both ways: QQQ-VWAP
@@ -86,21 +140,27 @@ was not purely V2 on every day here.
 |---|---|
 | EMA 50 / QQQ +$54.1 per trade on 12 months | Within the measured optimism. Treat as not positive. |
 | EMA 50 / SPY −$52.2, CI −95.5 to −4.0 | Survives: the bias is positive, so a negative result is if anything understated. |
-| rr1/3 candidate (3 ATR target) | Unaffected in direction — it is a paired difference inside one replay, where a common offset cancels. The absolute dollar figures are still inflated. |
-| Codex's grid and walk-forward | Same: paired comparisons survive, absolute levels do not. |
+| rr1/3 candidate (3 ATR target) | **Now looks better, not worse.** rr1/3 removes the trail, and the trail is what the replay flatters. A non-trailing variant beating a trailing reference in the replay is beating it uphill. |
+| Codex's grid and walk-forward | Paired comparisons survive only *within* a family. Trailing against non-trailing is biased toward trailing by roughly $170 a trade. |
+| V2 itself (trailing stop, no fixed target) | The case for V2 over a fixed target rests on replay evidence that favours trailing exits by construction. Worth re-examining. |
 | Ticker-specific settings not supported | Unaffected, and reinforced. |
 
-The general rule this establishes: **replay differences between two variants are usable; replay levels are not.**
+The rule this establishes is narrower than it first looked: **replay differences are usable only between
+variants of the same exit type; replay levels are not usable at all; and anything trailing is flattered.**
 
 ## 5. Recommended next steps, in order
 
-1. Allow a dict in `parse_overrides`, then re-replay this window at the measured spreads. Settles how much of
-   the remaining 77% is spread-driven path change versus exit timing. No new Alpaca requests.
-2. Account for the 31% unmatched trades. Compare the replay's `rejects.csv` against the live rejection events
+1. ~~Allow a dict in `parse_overrides`, then re-replay at the measured spreads.~~ Done, sections 3a and 3b.
+   The spread was 15% of the gap; the trailing stop is the rest.
+2. Build the quote series for the trail from something denser than 1-minute trade bars, or stop trusting
+   trailing results. Option quote data at 1-second resolution would settle it; failing that, every trailing
+   variant needs a haircut of roughly $170 a trade before it is compared with a non-trailing one.
+3. Account for the 31% unmatched trades. Compare the replay's `rejects.csv` against the live rejection events
    day by day; that is where the entry divergence will be.
-3. Re-measure `half_spread` on this window and propose the corrected values as a settings change — with the
-   note that raising it makes every backtest worse, which is the point.
-4. Only then spend the untouched prior year (Q11) on EMA 50 / QQQ.
+4. Re-measure `half_spread` on this window and propose the corrected values as a settings change — with the
+   note that raising it makes every backtest worse, which is the point. Measured here: QQQ $0.0225,
+   SPY $0.0104, IWM $0.0104 against the configured $0.010 / $0.005 / $0.010.
+5. Only then spend the untouched prior year (Q11) on EMA 50 / QQQ.
 
 ## 6. Caveat on the live side
 

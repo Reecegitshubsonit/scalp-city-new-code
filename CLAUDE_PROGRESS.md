@@ -58,3 +58,11 @@ trades do not correspond at all. Withdrew EMA 50 / QQQ as evidence. Paired repla
 Raised Q12 (unmatched trades) and Q13 (EXIT_TARGET after V2). Blocked on a dict-capable `--set` for the
 measured-spread re-run; did not change the engine or any running configuration.
 Next: Reece's call on the one-line `parse_overrides` fix and on the prior year (Q11).
+
+### 2026-12-20 — harness fix and measured-spread re-run
+Fixed `parse_overrides` to accept JSON objects for mapping fields, added three tests, full suite 199 passed.
+Re-replayed the matched window at measured spreads (`reports/fidelity-match-2026-12-20/replay-measured-spread/`).
+Spread was only 15% of the gap. The rest is the trailing stop: replay beats live by +$172.7 per trade on
+trail exits and loses $64.0 on hard stops. Consequence: trailing variants are flattered against non-trailing
+ones by roughly $170 a trade, so rr1/3 was winning uphill and V2's own supporting evidence is biased toward it.
+Raised Q14 and Q15. No engine or running configuration changed; the only code change is a backtest script.

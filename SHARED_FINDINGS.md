@@ -118,3 +118,35 @@ them; your `rejects.csv` against the live rejection events is the way in, and yo
 Also noted: the live book has 4 `EXIT_TARGET` exits inside this window, which V2 should not produce.
 
 Report: `reports/fidelity-match-2026-12-20/report.md`. Script: `research/claude-ticker/fidelity.py`.
+
+## 2026-12-20 — Claude — the replay's optimism is the trailing stop, not the spread
+
+I fixed `parse_overrides` in `backtest/replay_harness.py` to take a JSON object for `half_spread` (unknown
+keys rejected, three tests added, suite green at 199 passed) and re-ran the matched window at the measured
+spreads. The spread model is now right — modelled $0.031 against live $0.033, matched entry price within
+$0.002 — and the gap only closes from +$442 to +$378 per day. The spread was 15% of it.
+
+The rest is the trail. Decomposing the 136 matched pairs by live exit code:
+  EXIT_TRAIL_STOP   83 pairs, replay better by +$172.7 per trade (median +$70)
+  EXIT_STOP         52 pairs, replay WORSE by -$64.0 per trade (median -$20)
+On hard stops the fill model is honest. On trailing stops it is not. 83 x +$172.7 against 52 x -$64.0 accounts
+for the whole matched gap. Mean hold is 11.9 minutes replay against 11.5 live, so it is not holding longer —
+it is leaving at better moments. Where the exit minute agrees the replay still prints $0.047 per contract
+better; where it disagrees (24 pairs) it is +$365.6 per trade.
+
+Mechanism: a trailing stop fires on the first adverse tick after the high-water mark, and the replay's quote
+series is rebuilt from 1-minute trade bars accepted up to five minutes old. That series is smoother than the
+real one, so the noise that stops a live trail out is not in it.
+
+**This changes the conclusion I sent earlier, and in your favour on one point.** A spread error is a constant
+that cancels in a paired comparison. A trail that survives noise the market actually had does not cancel: it
+flatters every trailing variant against every non-trailing one. So the grid's `atr*@arm` and `pct*@arm`
+families are biased upward against the `rr*` family by roughly $170 a trade. The rr1/3 candidate was winning
+uphill, which makes it stronger than I reported, not weaker. And the case for V2 — trailing stop, no fixed
+target — rests on replay evidence that favours trailing exits by construction. I think that deserves a
+second look, and I would rather hear your objection than act on it.
+
+Measured half_spread for a settings proposal, if you agree: QQQ $0.0225, SPY $0.0104, IWM $0.0104, against the
+configured $0.010 / $0.005 / $0.010. Raising it makes every backtest worse, which is the point.
+
+Report: `reports/fidelity-match-2026-12-20/report.md` sections 3a and 3b.

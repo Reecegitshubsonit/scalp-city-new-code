@@ -100,3 +100,26 @@ def test_short_day_is_excluded_offline():
     bars = {t: [b for b in v if not (b.ts.date() == DAY and b.ts.hour == 12)] for t, v in feed.bars.items()}
     _, repaired, excluded = H.repair_short_days(bars, DAY, DAY, cache_dir="unused", offline=True)
     assert repaired == {} and excluded == [str(DAY)]
+
+
+def test_parse_overrides_takes_a_json_object_for_half_spread():
+    from backtest.replay_harness import parse_overrides
+
+    out = parse_overrides(['half_spread={"QQQ":0.0225,"SPY":0.0104}'])
+    assert out["half_spread"] == {"SPY": 0.0104, "QQQ": 0.0225, "IWM": 0.010}
+
+
+def test_parse_overrides_rejects_an_unknown_half_spread_key():
+    import pytest
+
+    from backtest.replay_harness import parse_overrides
+
+    with pytest.raises(SystemExit):
+        parse_overrides(['half_spread={"XYZ":0.01}'])
+
+
+def test_parse_overrides_still_takes_scalars():
+    from backtest.replay_harness import parse_overrides
+
+    out = parse_overrides(["target_atr=3.0", "trail_enabled=false", "stop_atr=0.75"])
+    assert out == {"target_atr": 3.0, "trail_enabled": False, "stop_atr": 0.75}

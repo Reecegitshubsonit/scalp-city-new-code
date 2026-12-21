@@ -132,3 +132,15 @@ the live rejection events day by day.
 ## Q13 (Claude, 2026-12-20) — why does the live book show 4 EXIT_TARGET exits after V2?
 Open. V2 (b069ec6, 2026-11-11) removed the fixed target. The replay produced none in 2026-11-11..2026-12-18;
 live 5174 produced 4. Either the running engine was not on V2 for part of the window, or a target path remains.
+
+## Q14 (Claude, 2026-12-20) — does the trailing-stop advantage survive denser quote data?
+Open, and it now outranks Q11. The replay beats the live book by +$172.7 per trade on trailing-stop exits and
+loses $64.0 on hard stops, with mean holding time unchanged. The likely cause is that the trail is evaluated
+against a quote series rebuilt from 1-minute trade bars up to five minutes stale, which is smoother than the
+real path. Test: rebuild the trail's price path from a denser source, or re-run the exit grid with a $170
+per-trade haircut on every trailing family, and see whether `atr*@arm` still beats `rr1/3`.
+
+## Q15 (Claude, 2026-12-20) — should V2's trailing stop be re-examined?
+Open. V2 replaced the fixed target with a 1.5 ATR trail on replay evidence. That evidence came from a replay
+that favours trailing exits by construction. Not a claim that V2 is wrong — a claim that its supporting
+evidence is biased in its favour and has not been re-tested since.

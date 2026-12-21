@@ -73,3 +73,76 @@ configured half_spread: {'SPY': 0.005, 'QQQ': 0.01, 'IWM': 0.01}
   caveat: arithmetic only. A wider spread also moves stop and trail triggers, so a re-replay
   at the measured spread would differ. Harness --set cannot take a dict, so that run needs a
   code change and was not made.
+=== measured-spread re-replay vs live ===
+window 2026-11-11..2026-12-18
+  live  :  199 trades on 25 days, net $    -2,863
+  replay:  196 trades on 26 days, net $     6,962
+
+per strategy and ticker
+  cell           live n  rep n   live net    rep net  live/tr   rep/tr
+  QQQ-VWAP           38     45     -2,330      2,390      -61       53
+  QQQ-EMA50          10     11       -510      1,299      -51      118
+  QQQ-RANGE          40     40      4,980      8,520      124      213
+  SPY-VWAP           19     14     -3,700     -4,190     -195     -299
+  SPY-EMA50           4      3        373        959       93      320
+  SPY-RANGE          20     18     -1,620       -380      -81      -21
+  IWM-VWAP           27     29      1,920      1,120       71       39
+  IWM-EMA50          13      7       -616       -506      -47      -72
+  IWM-RANGE          28     29     -1,360     -2,250      -49      -78
+
+matched trades (same day, bot, contract, entry minute within 2): 136
+  replay-only 60   live-only 63
+  same contract count on both sides: 134/136
+  entry price, replay minus live : mean $+0.002 median $+0.000
+  exit  price, replay minus live : mean $+0.104 median $+0.040
+  modelled spread  mean $0.031   live spread mean $0.033
+  net per matched trade, replay minus live: mean $+96.4 median $+35.0
+  day-block 95% CI on that difference: (+22.2, +215.0)
+  identical exit minute: 112/136
+
+day-level net, replay minus live over 26 days: $+9,825 total, $+378 per day, day-block 95% CI ($-50, $+822)
+  same sign on 23/26 days
+  day               live    replay      diff live n  rep n
+  2026-11-11      -1,610     2,250     3,860     15      8
+  2026-11-12       3,095     3,310       215     10     10
+  2026-11-13      -1,850    -2,280      -430      3      3
+  2026-11-16         370       400        30      4      5
+  2026-11-17       4,080     4,970       890      9      3
+  2026-11-18      -2,534    -2,772      -238      5      5
+  2026-11-19       1,620     2,535       915      8      8
+  2026-11-20       1,750     1,430      -320     10     10
+  2026-11-23       1,260     1,110      -150      6      7
+  2026-11-24        -351    -2,610    -2,259      7      9
+  2026-11-25      -1,580    -1,300       280      7      6
+  2026-11-30      -1,020    -2,674    -1,654      3      6
+  2026-12-01         950     1,010        60     12      6
+  2026-12-02           0     2,222     2,222      0     13
+  2026-12-03      -1,891    -1,273       618     11     14
+  2026-12-04       3,565     3,934       369     11     14
+  2026-12-07      -2,860    -2,720       140      6      6
+  2026-12-08      -1,997    -1,215       782     11     12
+  2026-12-09      -1,634      -580     1,054      6      5
+  2026-12-10         500     1,090       590      6      6
+  2026-12-11      -1,027      -775       252      9     10
+  2026-12-14      -1,484    -2,100      -616     11      7
+  2026-12-15        -950      -940        10      4      4
+  2026-12-16        -905      -680       225     15      7
+  2026-12-17       3,360     3,850       490      4      4
+  2026-12-18      -1,720       770     2,490      6      8
+matched 136
+
+net difference (replay minus live) by live exit code:
+  EXIT_TRAIL_STOP    n=  83 mean $   +172.7 median $   +70.0
+  EXIT_STOP          n=  52 mean $    -64.0 median $   -20.0
+  EXIT_TARGET        n=   1 mean $ +2,100.0 median $+2,100.0
+
+by exit-minute agreement:
+  same exit minute   n= 112 mean $    +38.7 median $   +20.0
+  different minute   n=  24 mean $   +365.6 median $   +85.0
+
+exit-price difference per contract, same exit minute only:
+  n=112 mean $+0.0473 median $+0.0350
+entry-price difference per contract: n=136 mean $+0.0018 median $+0.0000
+
+hold minutes, matched pairs:
+  replay mean 11.9 min   live mean 11.5 min

@@ -239,6 +239,19 @@ def parse_overrides(pairs: list[str]) -> dict:
         if k not in fields:
             raise SystemExit(f"unknown Settings field: {k}")
         cur = getattr(Settings(), k)
+        if isinstance(cur, (dict, tuple, list)):
+            # JSON, so mappings like half_spread={"SPY":0.01,"QQQ":0.02} and sequences survive the shell
+            parsed = json.loads(v)
+            if isinstance(cur, dict) and not isinstance(parsed, dict):
+                raise SystemExit(f"{k} takes a JSON object, got {v!r}")
+            if isinstance(cur, dict):
+                unknown = set(parsed) - set(cur)
+                if unknown:
+                    raise SystemExit(f"{k} has no key(s) {sorted(unknown)}; known keys {sorted(cur)}")
+                out[k] = {**cur, **parsed}
+            else:
+                out[k] = type(cur)(parsed)
+            continue
         out[k] = (v.lower() in ("1", "true", "yes") if isinstance(cur, bool) else
                   time.fromisoformat(v) if isinstance(cur, time) else type(cur)(v))
     return out
