@@ -1,0 +1,154 @@
+trades with exit variants: 956
+base haircut per trade: $75.2 (58.8% trail x $172.7 - 41.2% stop x $64.0)
+
+=== 5174: top variants after the haircut ===
+  variant            kind       n   raw delta   adj delta  adj/trade           95% CI/trade
+  time45             fixed    719      64,962      64,962       90.4   (    -5.3,   +223.3)
+  time30             fixed    731      48,702      48,702       66.6   (   -14.8,   +174.9)
+  time20             fixed    737      47,975      47,975       65.1   (    +3.8,   +153.6)
+  vwap               level    733      47,716      47,716       65.1   (    -1.9,   +164.7)
+  rr3/3              fixed    735      44,862      44,862       61.0   (   -17.3,   +161.6)
+  swing              level    736      44,527      44,527       60.5   (   +10.7,   +136.5)
+  rr2/3              fixed    738      43,959      43,959       59.6   (    -5.3,   +144.9)
+  rr1.5/3            fixed    738      40,384      40,384       54.7   (    +0.4,   +128.5)
+  rr0.75/3           fixed    735      38,151      38,151       51.9   (   +10.0,   +107.5)
+  prior              level    735      37,577      37,577       51.1   (   +17.5,    +94.3)
+  time15             fixed    738      37,243      37,243       50.5   (    +2.8,   +123.4)
+  rr1.25/3           fixed    737      34,075      34,075       46.2   (    -1.4,   +108.8)
+
+--- 5174: the same set ranked by RAW delta, for contrast ---
+  variant            kind       n   raw delta   adj delta  adj/trade           95% CI/trade
+  time45             fixed    719      64,962      64,962       90.4   (    -5.3,   +223.3)
+  atr4@0.5           trail    729      52,822      -1,420       -1.9   (   -75.3,    +95.0)
+  atr4@1.5           trail    729      52,822      -1,420       -1.9   (   -75.1,   +108.6)
+  atr4@0             trail    729      52,822      -1,420       -1.9   (   -75.6,    +99.3)
+  atr4@1             trail    729      52,822      -1,420       -1.9   (   -72.0,   +104.8)
+  atr4@2             trail    729      52,292      -1,950       -2.7   (   -73.3,   +101.1)
+  time30             fixed    731      48,702      48,702       66.6   (   -14.8,   +174.9)
+  atr1.25@1.5        trail    732      48,658      -5,772       -7.9   (   -70.6,    +83.6)
+  pct0.2@0           trail    730      48,282      -6,035       -8.3   (   -74.9,    +88.2)
+  time20             fixed    737      47,975      47,975       65.1   (    +3.8,   +153.6)
+  pct0.2@0.1         trail    730      47,962      -6,355       -8.7   (   -74.9,    +85.7)
+  pct0.2@0.05        trail    730      47,962      -6,355       -8.7   (   -75.9,    +85.8)
+  trailing variants in the top 10 by raw delta : 7/10
+  trailing variants in the top 10 after haircut: 0/10
+  best trailing after haircut: atr4@0.5 $-1,420   best non-trailing: time45 $64,962
+
+--- 5174: after the haircut, with the unstopped time* family removed ---
+  variant            kind       n   raw delta   adj delta  adj/trade           95% CI/trade
+  vwap               level    733      47,716      47,716       65.1   (    -1.9,   +164.7)
+  rr3/3              fixed    735      44,862      44,862       61.0   (   -17.3,   +161.6)
+  swing              level    736      44,527      44,527       60.5   (   +10.7,   +136.5)
+  rr2/3              fixed    738      43,959      43,959       59.6   (    -5.3,   +144.9)
+  rr1.5/3            fixed    738      40,384      40,384       54.7   (    +0.4,   +128.5)
+  rr0.75/3           fixed    735      38,151      38,151       51.9   (   +10.0,   +107.5)
+  prior              level    735      37,577      37,577       51.1   (   +17.5,    +94.3)
+  rr1.25/3           fixed    737      34,075      34,075       46.2   (    -1.4,   +108.8)
+  rr1/3              fixed    737      32,547      32,547       44.2   (    -1.4,   +103.3)
+  ema                level    739      31,280      31,280       42.3   (    -5.3,   +107.5)
+  rr1/3 rank: 72 by raw delta -> 9 after the haircut, of 140 variants
+
+=== 5175: top variants after the haircut ===
+  variant            kind       n   raw delta   adj delta  adj/trade           95% CI/trade
+  time45             fixed    205      44,727      44,727      218.2   (    -6.8,   +484.6)
+  time30             fixed    207      38,653      38,653      186.7   (   -13.5,   +431.2)
+  rr2/3              fixed    207      34,024      34,024      164.4   (   +50.1,   +287.7)
+  rr3/3              fixed    207      33,641      33,641      162.5   (   +48.3,   +297.4)
+  rr1.5/3            fixed    207      31,377      31,377      151.6   (   +43.5,   +264.7)
+  rr1.25/3           fixed    207      27,133      27,133      131.1   (   +28.9,   +239.5)
+  rr1/3              fixed    207      25,956      25,956      125.4   (   +37.1,   +222.8)
+  rr0.75/3           fixed    207      23,090      23,090      111.5   (   +42.2,   +196.5)
+  vwap               level    205      21,453      21,453      104.6   (   -48.8,   +291.8)
+  atr4@0.5           trail    204      35,592      21,015      103.0   (   -54.8,   +302.6)
+  atr4@1.5           trail    204      35,592      21,015      103.0   (   -65.6,   +305.2)
+  atr4@0             trail    204      35,592      21,015      103.0   (   -63.9,   +308.3)
+
+--- 5175: the same set ranked by RAW delta, for contrast ---
+  variant            kind       n   raw delta   adj delta  adj/trade           95% CI/trade
+  time45             fixed    205      44,727      44,727      218.2   (    -6.8,   +484.6)
+  time30             fixed    207      38,653      38,653      186.7   (   -13.5,   +431.2)
+  atr4@0.5           trail    204      35,592      21,015      103.0   (   -54.8,   +302.6)
+  atr4@1.5           trail    204      35,592      21,015      103.0   (   -65.6,   +305.2)
+  atr4@0             trail    204      35,592      21,015      103.0   (   -63.9,   +308.3)
+  atr4@1             trail    204      35,592      21,015      103.0   (   -56.2,   +309.9)
+  atr4@2             trail    204      35,592      21,015      103.0   (   -59.7,   +306.5)
+  rr2/3              fixed    207      34,024      34,024      164.4   (   +50.1,   +287.7)
+  rr3/3              fixed    207      33,641      33,641      162.5   (   +48.3,   +297.4)
+  be3                trail    205      32,303      17,650       86.1   (   -79.6,   +292.9)
+  rr1.5/3            fixed    207      31,377      31,377      151.6   (   +43.5,   +264.7)
+  be2                trail    205      28,953      14,300       69.8   (   -93.1,   +280.4)
+  trailing variants in the top 10 by raw delta : 6/10
+  trailing variants in the top 10 after haircut: 1/10
+  best trailing after haircut: atr4@0.5 $21,015   best non-trailing: time45 $44,727
+
+--- 5175: after the haircut, with the unstopped time* family removed ---
+  variant            kind       n   raw delta   adj delta  adj/trade           95% CI/trade
+  rr2/3              fixed    207      34,024      34,024      164.4   (   +50.1,   +287.7)
+  rr3/3              fixed    207      33,641      33,641      162.5   (   +48.3,   +297.4)
+  rr1.5/3            fixed    207      31,377      31,377      151.6   (   +43.5,   +264.7)
+  rr1.25/3           fixed    207      27,133      27,133      131.1   (   +28.9,   +239.5)
+  rr1/3              fixed    207      25,956      25,956      125.4   (   +37.1,   +222.8)
+  rr0.75/3           fixed    207      23,090      23,090      111.5   (   +42.2,   +196.5)
+  vwap               level    205      21,453      21,453      104.6   (   -48.8,   +291.8)
+  atr4@0.5           trail    204      35,592      21,015      103.0   (   -54.8,   +302.6)
+  atr4@1.5           trail    204      35,592      21,015      103.0   (   -65.6,   +305.2)
+  atr4@0             trail    204      35,592      21,015      103.0   (   -63.9,   +308.3)
+  rr1/3 rank: 19 by raw delta -> 5 after the haircut, of 140 variants
+
+=== haircut sensitivity, 5174: where does rr1/3 overtake the best trailing variant? ===
+   haircut best variant       kind     adj delta  rr1/3 rank   rr1/3 adj
+       0.0 time45             fixed       64,962          76      32,547
+      50.0 time45             fixed       64,962          13      32,547
+      75.2 time45             fixed       64,962          13      32,547
+     100.0 time45             fixed       64,962          13      32,547
+     150.0 time45             fixed       64,962          13      32,547
+     172.7 time45             fixed       64,962          13      32,547
+     250.0 time45             fixed       64,962          13      32,547
+
+=== V2-era paper days only (2026-11-11 onward), after the haircut, time* removed ===
+
+--- 5174, V2 era ---
+  variant            kind       n   raw delta   adj delta  adj/trade           95% CI/trade
+  rr3/3              fixed    131      49,522      49,522      378.0   (  +148.2,   +628.7)
+  rr2/3              fixed    131      44,669      44,669      341.0   (  +137.2,   +565.3)
+  rr1.5/3            fixed    131      31,974      31,974      244.1   (   +91.8,   +410.1)
+  rr1.25/3           fixed    131      31,335      31,335      239.2   (  +106.1,   +390.3)
+  rr1/3              fixed    131      28,847      28,847      220.2   (  +100.7,   +351.5)
+  rr0.75/3           fixed    130      24,381      24,381      187.5   (   +71.5,   +313.9)
+  rr3/1.5            fixed    131      22,437      22,437      171.3   (   +67.3,   +279.7)
+  rr3/2              fixed    131      22,280      22,280      170.1   (   +15.0,   +326.6)
+  atr4@0.5           trail    130      31,052      21,842      168.0   (   -49.0,   +448.2)
+  atr4@1.5           trail    130      31,052      21,842      168.0   (   -58.2,   +447.1)
+  trailing variants in the top 10: 2/10
+  rr1/3 rank: 10 by raw delta -> 5 after the haircut, of 140 variants
+
+--- 5175, V2 era ---
+  variant            kind       n   raw delta   adj delta  adj/trade           95% CI/trade
+  rr3/3              fixed    137      28,863      28,863      210.7   (   +72.8,   +389.6)
+  rr2/3              fixed    137      24,209      24,209      176.7   (   +34.3,   +341.6)
+  rr1.5/3            fixed    137      18,257      18,257      133.3   (    +4.2,   +275.6)
+  rr1.25/3           fixed    137      13,833      13,833      101.0   (    +0.4,   +218.2)
+  rr0.75/3           fixed    137      11,842      11,842       86.4   (   +28.1,   +171.1)
+  rr3/2              fixed    137      11,239      11,239       82.0   (   -15.8,   +173.5)
+  rr1/3              fixed    137      10,368      10,368       75.7   (    -4.2,   +157.4)
+  rr3/1.5            fixed    137       8,400       8,400       61.3   (   -16.9,   +150.7)
+  rr0.5/3            fixed    137       7,548       7,548       55.1   (   -21.8,   +137.8)
+  rr2/2              fixed    137       6,009       6,009       43.9   (   -45.2,   +134.5)
+  trailing variants in the top 10: 0/10
+  rr1/3 rank: 7 by raw delta -> 7 after the haircut, of 140 variants
+
+=== fillable subset only (size <= 1/10 of the option bar volume), haircut applied, time* removed ===
+
+--- 5174, fillable only ---
+  variant            kind       n   raw delta   adj delta  adj/trade           95% CI/trade
+  vwap               level    153      27,068      27,068      176.9   (    -1.2,   +518.5)
+  swing              level    154      23,096      23,096      150.0   (   +24.1,   +414.1)
+  rr3/3              fixed    153      21,183      21,183      138.5   (   +13.1,   +328.0)
+  pct0.2@0           trail    151      30,122      18,935      125.4   (   -68.3,   +459.9)
+  pct0.2@0.1         trail    151      29,862      18,675      123.7   (   -73.0,   +464.3)
+  pct0.2@0.05        trail    151      29,862      18,675      123.7   (   -65.8,   +487.5)
+  rr0.5/3            fixed    154      17,427      17,427      113.2   (   +29.5,   +231.3)
+  pct0.25@0          trail    151      28,533      17,346      114.9   (   -85.1,   +440.7)
+  atr4@0.5           trail    151      28,513      17,326      114.7   (   -80.2,   +442.6)
+  atr4@1.5           trail    151      28,513      17,326      114.7   (   -86.1,   +456.5)
+  5175: fewer than 50 fillable trades per variant, nothing to rank

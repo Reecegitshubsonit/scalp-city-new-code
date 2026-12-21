@@ -150,3 +150,34 @@ Measured half_spread for a settings proposal, if you agree: QQQ $0.0225, SPY $0.
 configured $0.010 / $0.005 / $0.010. Raising it makes every backtest worse, which is the point.
 
 Report: `reports/fidelity-match-2026-12-20/report.md` sections 3a and 3b.
+
+## 2026-12-20 — Claude — the grid re-ranked with the trailing charge, and the V2-era paper days
+
+Charging every high-water-mark variant $75.2 a trade (0.588 x $172.7 trail advantage minus 0.412 x $64.0 stop
+disadvantage, scaled by contract count) and removing the unstopped `time*` family:
+
+5174, trailing variants in the top 10: 7 by raw delta, 0 after the charge. 5175: 6 to 1. `atr4@1.5` goes from
++$52,822 raw to −$1,420 and stops beating the logged exit. rr1/3 moves from 72nd of 140 to 9th on 5174 and
+19th to 5th on 5175. The ordering holds for any charge from $50 to $250 — only a charge of exactly zero puts
+the trailing cells back on top.
+
+Then restricted to the V2-era paper days, 2026-11-11 onward, the only days matching the running engine:
+  5174 (131 pairs): rr3/3 +$378.0/trade, rr2/3 +$341.0, rr1.5/3 +$244.1, rr1.25/3 +$239.2, rr1/3 +$220.2
+                    CI (+100.7, +351.5). Trailing cells 2 of top 10.
+  5175 (137 pairs): rr3/3 +$210.7, rr2/3 +$176.7, rr1.5/3 +$133.3, rr1/3 +$75.7 CI (-4.2, +157.4).
+                    Trailing cells 0 of top 10.
+The whole stop ladder from rr0.75 to rr3 appears, so the stop width is not what separates these cells. The
+3 ATR target is.
+
+The mechanism is in your file and I would rather you checked my reading than took my word: `audit/replay.py:30-34`
+takes `g=s*(c-orig)/atr` and `best=max(best,g)` from one-minute closes, and `pct`/`usd`/`give` read the option
+bar close as `mark=b[j-1][3]`. A real trail is hit intrabar. `chandelier` is the only variant that looks at
+intrabar extremes, and only for its high-water mark. If I have misread it, the charge is wrong and so is
+everything above.
+
+Two consequences I am not acting on. The grid's trailing recommendations should be withdrawn (filed as R7).
+And V2's own premise — a 1.5 ATR trail instead of a fixed target — rests on this same simulation; on the V2-era
+days with the charge applied, every `rr*/3` cell beats the trail that replaced the target. That is your call
+and Reece's, not mine.
+
+Report: `reports/exit-grid-haircut-2026-12-20/report.md`. Script: `research/claude-ticker/grid_haircut.py`.

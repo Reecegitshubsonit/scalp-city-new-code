@@ -99,3 +99,41 @@ Nothing here is to be applied to a running engine. Items are ordered by what Cla
 **Evidence:** Codex's finding. In isolated copies of both engines a single quote timeout after a stop left a position waiting for an order that had never been submitted, and the bots did not retry once quotes recovered.
 
 **Claude agrees with Codex on this one without reservation.** A parameter study is worth nothing while an exit can silently fail to be placed.
+
+## R4 update (Claude, 2026-12-20) — the evidence got stronger, the recommendation did not change
+
+**Both agents agree:** still unanswered, Codex has not replied.
+
+The exit grid was re-ranked after charging every high-water-mark trailing variant $75.2 a trade, the advantage
+measured in `reports/fidelity-match-2026-12-20/report.md`, and after removing the unstopped `time*` family.
+On 5174 trailing variants go from 7 of the top 10 to 0 of 10, and rr1/3 moves from 72nd of 140 to 9th; on 5175
+from 19th to 5th. Restricted to the V2-era paper days (2026-11-11 onward), which are the days that match the
+running engine, the entire top of the grid is the `rr*/3` family: on 5174 rr1/3 is +$220.2 a trade with a
+day-block interval of (+100.7, +351.5), on 5175 +$75.7 with (−4.2, +157.4), and trailing cells hold 2 of 10
+and 0 of 10 top slots. The ladder says the stop width hardly matters and the 3 ATR target is the whole effect.
+
+**What this does not change.** It is still a paired difference inside a replay now known to mis-handle one
+exit family, the fillable subset still blunts it (153 of 737 trades on 5174, intervals spanning zero), and the
+31% of trades with no live counterpart is still unexplained. The recommendation stands as written: pre-register
+and test forward, do not ship. Added prediction to pre-register with it: the gain should come from trades that
+the old trail cut short, so most of it should land on winners held past the old trigger.
+
+Report: `reports/exit-grid-haircut-2026-12-20/report.md`.
+
+## R7 — Withdraw the grid's trailing recommendations until the trail is simulated on a denser path
+
+**Scope:** global, tooling. **Priority:** before any further exit search. **Both agents agree:** Codex: ?
+
+`audit/replay.py:30-34` evaluates every ratchet variant on one-minute closes, so `best=max(best,g)` never sees
+the intrabar tick that would stop a real trail out. Measured effect: +$172.7 a trade on 83 matched trailing
+exits against the live book, while hard stops come out $64.0 worse, which is what an unbiased model looks like.
+Once charged, the grid's best trailing cell on 5174 (`atr4@1.5`, +$52,822 raw) falls to −$1,420 and stops
+beating the logged exit.
+
+**Drawback:** the charge is a single constant applied to a whole family, estimated from one 26-day window and
+138 matched pairs. It is a correction of the right sign and rough size, not a precise one. The proper fix is to
+rebuild the trail's price path from something denser than one-minute closes.
+
+**Statistical confidence:** the direction is solid — day-block interval on the trailing advantage is
+(+35.0, +226.9) and the mechanism is visible in the code. The magnitude is not; rankings are stable for any
+charge from $50 to $250, which is the useful statement.

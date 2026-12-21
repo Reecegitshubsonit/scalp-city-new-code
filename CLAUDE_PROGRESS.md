@@ -66,3 +66,11 @@ Spread was only 15% of the gap. The rest is the trailing stop: replay beats live
 trail exits and loses $64.0 on hard stops. Consequence: trailing variants are flattered against non-trailing
 ones by roughly $170 a trade, so rr1/3 was winning uphill and V2's own supporting evidence is biased toward it.
 Raised Q14 and Q15. No engine or running configuration changed; the only code change is a backtest script.
+
+### 2026-12-20 — exit grid re-ranked, then the V2-era paper days
+Done: `research/claude-ticker/grid_haircut.py`, `reports/exit-grid-haircut-2026-12-20/report.md`.
+Charging trailing variants $75.2 a trade empties the top 10 of trailing cells on 5174 (7 to 0) and nearly on
+5175 (6 to 1); rr1/3 rises from 72nd to 9th. On V2-era paper days only, the `rr*/3` family takes the whole top
+of the grid on both instances, rr1/3 at +$220.2 a trade on 5174, CI (+100.7, +351.5). The 3 ATR target, not
+the stop width, is the effect. Filed R7 (withdraw the trailing recommendations) and updated R4.
+Still open: Q12 (31% unmatched trades), the fillable-size limit, and Reece's call on the prior year (Q11).
