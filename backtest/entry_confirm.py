@@ -288,11 +288,15 @@ def summarize(name, rows, blocked, days, updown, base_count, counts):
 
 
 def main():
+    global ROOT
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="reports/entry-confirm-ema5-2026-12-18")
     ap.add_argument("--only", default="")
     ap.add_argument("--last-day", default=None)
+    ap.add_argument("--root", default=None, help="data root to replay (default: %s)" % ROOT)
     args = ap.parse_args()
+    if args.root:
+        ROOT = args.root
     all_days = sorted(d for d in os.listdir(ROOT) if os.path.isdir(os.path.join(ROOT, d)))
     last = args.last_day or (all_days[-2] if all_days[-1] == date.today().isoformat() else all_days[-1])
     days = [d for d in all_days if d <= last and os.path.exists(os.path.join(ROOT, d, "snapshots.jsonl"))]

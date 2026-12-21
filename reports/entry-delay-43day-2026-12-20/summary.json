@@ -1,0 +1,638 @@
+[
+ {
+  "variant": "baseline",
+  "trades": 472,
+  "trade_change": 0,
+  "net": 7533,
+  "per_trade": 16.0,
+  "t": 0.53,
+  "win_pct": 41.3,
+  "avg_win": 668,
+  "wins": 195,
+  "avg_loss": -443,
+  "losses": 277,
+  "half1_per_trade": 3.7,
+  "half2_per_trade": 30.9,
+  "up_days_per_trade": -1.2,
+  "up_trades": 254,
+  "down_days_per_trade": 35.9,
+  "down_trades": 218,
+  "worst_trade": -1690,
+  "worst_day": -4454,
+  "best_day": 9607,
+  "losing_days": 23,
+  "by_reason": {
+   "STOP": {
+    "trades": 278,
+    "net": -122565
+   },
+   "TARGET": {
+    "trades": 193,
+    "net": 130066
+   },
+   "TIME": {
+    "trades": 1,
+    "net": 32
+   }
+  },
+  "by_side": {
+   "CALL": {
+    "trades": 229,
+    "per_trade": 16.8
+   },
+   "PUT": {
+    "trades": 243,
+    "per_trade": 15.2
+   }
+  },
+  "confirm_counts": {
+   "signals": 0,
+   "confirmed": 0,
+   "failed": 0,
+   "out_of_window": 0
+  },
+  "blocked": {
+   "NO_QUOTE": 562
+  },
+  "unpriced_open": 5,
+  "unpriced_contracts": 37
+ },
+ {
+  "variant": "delay_1bar",
+  "trades": 457,
+  "trade_change": -15,
+  "net": 15140,
+  "per_trade": 33.1,
+  "t": 1.13,
+  "win_pct": 42.9,
+  "avg_win": 633,
+  "wins": 196,
+  "avg_loss": -417,
+  "losses": 261,
+  "half1_per_trade": 13.5,
+  "half2_per_trade": 56.4,
+  "up_days_per_trade": 7.1,
+  "up_trades": 245,
+  "down_days_per_trade": 63.2,
+  "down_trades": 212,
+  "worst_trade": -1740,
+  "worst_day": -5570,
+  "best_day": 5636,
+  "losing_days": 20,
+  "by_reason": {
+   "STOP": {
+    "trades": 261,
+    "net": -108027
+   },
+   "TARGET": {
+    "trades": 195,
+    "net": 123135
+   },
+   "TIME": {
+    "trades": 1,
+    "net": 32
+   }
+  },
+  "by_side": {
+   "CALL": {
+    "trades": 221,
+    "per_trade": 15.7
+   },
+   "PUT": {
+    "trades": 236,
+    "per_trade": 49.4
+   }
+  },
+  "confirm_counts": {
+   "signals": 508,
+   "confirmed": 505,
+   "failed": 0,
+   "out_of_window": 3
+  },
+  "blocked": {
+   "NO_QUOTE": 852
+  },
+  "unpriced_open": 7,
+  "unpriced_contracts": 38
+ },
+ {
+  "variant": "confirm_1bar",
+  "trades": 278,
+  "trade_change": -194,
+  "net": 9137,
+  "per_trade": 32.9,
+  "t": 0.87,
+  "win_pct": 42.4,
+  "avg_win": 629,
+  "wins": 118,
+  "avg_loss": -407,
+  "losses": 160,
+  "half1_per_trade": -0.1,
+  "half2_per_trade": 72.1,
+  "up_days_per_trade": 35.9,
+  "up_trades": 143,
+  "down_days_per_trade": 29.6,
+  "down_trades": 135,
+  "worst_trade": -1740,
+  "worst_day": -5384,
+  "best_day": 7020,
+  "losing_days": 23,
+  "by_reason": {
+   "STOP": {
+    "trades": 161,
+    "net": -64252
+   },
+   "TARGET": {
+    "trades": 116,
+    "net": 73357
+   },
+   "TIME": {
+    "trades": 1,
+    "net": 32
+   }
+  },
+  "by_side": {
+   "CALL": {
+    "trades": 120,
+    "per_trade": 28.8
+   },
+   "PUT": {
+    "trades": 158,
+    "per_trade": 36.0
+   }
+  },
+  "confirm_counts": {
+   "signals": 597,
+   "confirmed": 292,
+   "failed": 301,
+   "out_of_window": 4
+  },
+  "blocked": {
+   "NO_QUOTE": 770
+  },
+  "unpriced_open": 4,
+  "unpriced_contracts": 25
+ },
+ {
+  "variant": "confirm_1bar_body",
+  "trades": 284,
+  "trade_change": -188,
+  "net": 7392,
+  "per_trade": 26.0,
+  "t": 0.71,
+  "win_pct": 41.5,
+  "avg_win": 630,
+  "wins": 118,
+  "avg_loss": -404,
+  "losses": 166,
+  "half1_per_trade": -14.3,
+  "half2_per_trade": 73.2,
+  "up_days_per_trade": 28.8,
+  "up_trades": 143,
+  "down_days_per_trade": 23.2,
+  "down_trades": 141,
+  "worst_trade": -1740,
+  "worst_day": -5904,
+  "best_day": 7020,
+  "losing_days": 22,
+  "by_reason": {
+   "STOP": {
+    "trades": 167,
+    "net": -66102
+   },
+   "TARGET": {
+    "trades": 116,
+    "net": 73462
+   },
+   "TIME": {
+    "trades": 1,
+    "net": 32
+   }
+  },
+  "by_side": {
+   "CALL": {
+    "trades": 127,
+    "per_trade": 23.2
+   },
+   "PUT": {
+    "trades": 157,
+    "per_trade": 28.3
+   }
+  },
+  "confirm_counts": {
+   "signals": 595,
+   "confirmed": 298,
+   "failed": 293,
+   "out_of_window": 4
+  },
+  "blocked": {
+   "NO_QUOTE": 568
+  },
+  "unpriced_open": 4,
+  "unpriced_contracts": 26
+ },
+ {
+  "variant": "against_1bar",
+  "trades": 243,
+  "trade_change": -229,
+  "net": 10386,
+  "per_trade": 42.7,
+  "t": 1.09,
+  "win_pct": 44.9,
+  "avg_win": 611,
+  "wins": 109,
+  "avg_loss": -419,
+  "losses": 134,
+  "half1_per_trade": 11.1,
+  "half2_per_trade": 81.0,
+  "up_days_per_trade": 2.2,
+  "up_trades": 135,
+  "down_days_per_trade": 93.5,
+  "down_trades": 108,
+  "worst_trade": -1530,
+  "worst_day": -3340,
+  "best_day": 3660,
+  "losing_days": 21,
+  "by_reason": {
+   "STOP": {
+    "trades": 134,
+    "net": -56176
+   },
+   "TARGET": {
+    "trades": 109,
+    "net": 66562
+   }
+  },
+  "by_side": {
+   "CALL": {
+    "trades": 122,
+    "per_trade": 17.7
+   },
+   "PUT": {
+    "trades": 121,
+    "per_trade": 68.0
+   }
+  },
+  "confirm_counts": {
+   "signals": 529,
+   "confirmed": 260,
+   "failed": 267,
+   "out_of_window": 2
+  },
+  "blocked": {
+   "NO_QUOTE": 420
+  },
+  "unpriced_open": 3,
+  "unpriced_contracts": 22
+ },
+ {
+  "variant": "delay_2bar",
+  "trades": 434,
+  "trade_change": -38,
+  "net": 14572,
+  "per_trade": 33.6,
+  "t": 1.07,
+  "win_pct": 44.0,
+  "avg_win": 638,
+  "wins": 191,
+  "avg_loss": -441,
+  "losses": 243,
+  "half1_per_trade": 14.7,
+  "half2_per_trade": 56.5,
+  "up_days_per_trade": 40.0,
+  "up_trades": 234,
+  "down_days_per_trade": 26.1,
+  "down_trades": 200,
+  "worst_trade": -1670,
+  "worst_day": -4960,
+  "best_day": 5990,
+  "losing_days": 20,
+  "by_reason": {
+   "STOP": {
+    "trades": 242,
+    "net": -107076
+   },
+   "TARGET": {
+    "trades": 191,
+    "net": 121616
+   },
+   "TIME": {
+    "trades": 1,
+    "net": 32
+   }
+  },
+  "by_side": {
+   "CALL": {
+    "trades": 218,
+    "per_trade": 49.7
+   },
+   "PUT": {
+    "trades": 216,
+    "per_trade": 17.3
+   }
+  },
+  "confirm_counts": {
+   "signals": 484,
+   "confirmed": 479,
+   "failed": 0,
+   "out_of_window": 5
+  },
+  "blocked": {
+   "NO_QUOTE": 1564,
+   "BAD_QUOTE": 1
+  },
+  "unpriced_open": 8,
+  "unpriced_contracts": 39
+ },
+ {
+  "variant": "delay_3bar",
+  "trades": 425,
+  "trade_change": -47,
+  "net": 16486,
+  "per_trade": 38.8,
+  "t": 1.26,
+  "win_pct": 43.5,
+  "avg_win": 638,
+  "wins": 185,
+  "avg_loss": -423,
+  "losses": 240,
+  "half1_per_trade": 16.6,
+  "half2_per_trade": 66.3,
+  "up_days_per_trade": 51.0,
+  "up_trades": 232,
+  "down_days_per_trade": 24.2,
+  "down_trades": 193,
+  "worst_trade": -1500,
+  "worst_day": -6080,
+  "best_day": 4826,
+  "losing_days": 16,
+  "by_reason": {
+   "STOP": {
+    "trades": 239,
+    "net": -101131
+   },
+   "TARGET": {
+    "trades": 185,
+    "net": 117633
+   },
+   "TIME": {
+    "trades": 1,
+    "net": -16
+   }
+  },
+  "by_side": {
+   "CALL": {
+    "trades": 212,
+    "per_trade": 54.1
+   },
+   "PUT": {
+    "trades": 213,
+    "per_trade": 23.6
+   }
+  },
+  "confirm_counts": {
+   "signals": 468,
+   "confirmed": 461,
+   "failed": 0,
+   "out_of_window": 7
+  },
+  "blocked": {
+   "NO_QUOTE": 1470
+  },
+  "unpriced_open": 7,
+  "unpriced_contracts": 41
+ },
+ {
+  "variant": "confirm_high",
+  "trades": 198,
+  "trade_change": -274,
+  "net": 4237,
+  "per_trade": 21.4,
+  "t": 0.47,
+  "win_pct": 40.4,
+  "avg_win": 660,
+  "wins": 80,
+  "avg_loss": -411,
+  "losses": 118,
+  "half1_per_trade": -4.9,
+  "half2_per_trade": 54.3,
+  "up_days_per_trade": 16.6,
+  "up_trades": 96,
+  "down_days_per_trade": 25.9,
+  "down_trades": 102,
+  "worst_trade": -1740,
+  "worst_day": -4204,
+  "best_day": 7020,
+  "losing_days": 22,
+  "by_reason": {
+   "STOP": {
+    "trades": 119,
+    "net": -47657
+   },
+   "TARGET": {
+    "trades": 78,
+    "net": 51862
+   },
+   "TIME": {
+    "trades": 1,
+    "net": 32
+   }
+  },
+  "by_side": {
+   "CALL": {
+    "trades": 82,
+    "per_trade": 52.2
+   },
+   "PUT": {
+    "trades": 116,
+    "per_trade": -0.4
+   }
+  },
+  "confirm_counts": {
+   "signals": 613,
+   "confirmed": 210,
+   "failed": 398,
+   "out_of_window": 5
+  },
+  "blocked": {
+   "NO_QUOTE": 768
+  },
+  "unpriced_open": 4,
+  "unpriced_contracts": 20
+ },
+ {
+  "variant": "confirm_atr0.25",
+  "trades": 185,
+  "trade_change": -287,
+  "net": 392,
+  "per_trade": 2.1,
+  "t": 0.05,
+  "win_pct": 39.5,
+  "avg_win": 628,
+  "wins": 73,
+  "avg_loss": -406,
+  "losses": 112,
+  "half1_per_trade": -21.6,
+  "half2_per_trade": 35.3,
+  "up_days_per_trade": 4.4,
+  "up_trades": 98,
+  "down_days_per_trade": -0.4,
+  "down_trades": 87,
+  "worst_trade": -1330,
+  "worst_day": -3694,
+  "best_day": 6650,
+  "losing_days": 23,
+  "by_reason": {
+   "STOP": {
+    "trades": 113,
+    "net": -44717
+   },
+   "TARGET": {
+    "trades": 71,
+    "net": 45077
+   },
+   "TIME": {
+    "trades": 1,
+    "net": 32
+   }
+  },
+  "by_side": {
+   "CALL": {
+    "trades": 82,
+    "per_trade": 28.6
+   },
+   "PUT": {
+    "trades": 103,
+    "per_trade": -18.9
+   }
+  },
+  "confirm_counts": {
+   "signals": 622,
+   "confirmed": 196,
+   "failed": 421,
+   "out_of_window": 5
+  },
+  "blocked": {
+   "NO_QUOTE": 557
+  },
+  "unpriced_open": 2,
+  "unpriced_contracts": 18
+ },
+ {
+  "variant": "confirm_5m",
+  "trades": 284,
+  "trade_change": -188,
+  "net": -3880,
+  "per_trade": -13.7,
+  "t": -0.36,
+  "win_pct": 40.5,
+  "avg_win": 614,
+  "wins": 115,
+  "avg_loss": -441,
+  "losses": 169,
+  "half1_per_trade": 13.6,
+  "half2_per_trade": -43.8,
+  "up_days_per_trade": 1.1,
+  "up_trades": 147,
+  "down_days_per_trade": -29.5,
+  "down_trades": 137,
+  "worst_trade": -1610,
+  "worst_day": -3900,
+  "best_day": 4590,
+  "losing_days": 21,
+  "by_reason": {
+   "STOP": {
+    "trades": 169,
+    "net": -74167
+   },
+   "TARGET": {
+    "trades": 114,
+    "net": 70291
+   },
+   "TIME": {
+    "trades": 1,
+    "net": -4
+   }
+  },
+  "by_side": {
+   "CALL": {
+    "trades": 136,
+    "per_trade": -28.7
+   },
+   "PUT": {
+    "trades": 148,
+    "per_trade": 0.1
+   }
+  },
+  "confirm_counts": {
+   "signals": 572,
+   "confirmed": 299,
+   "failed": 253,
+   "out_of_window": 20
+  },
+  "blocked": {
+   "NO_QUOTE": 719,
+   "BAD_QUOTE": 1
+  },
+  "unpriced_open": 4,
+  "unpriced_contracts": 24
+ },
+ {
+  "variant": "confirm_within3",
+  "trades": 352,
+  "trade_change": -120,
+  "net": 14379,
+  "per_trade": 40.8,
+  "t": 1.25,
+  "win_pct": 42.6,
+  "avg_win": 632,
+  "wins": 150,
+  "avg_loss": -398,
+  "losses": 202,
+  "half1_per_trade": 20.7,
+  "half2_per_trade": 64.5,
+  "up_days_per_trade": 39.7,
+  "up_trades": 186,
+  "down_days_per_trade": 42.1,
+  "down_trades": 166,
+  "worst_trade": -1740,
+  "worst_day": -4414,
+  "best_day": 5664,
+  "losing_days": 21,
+  "by_reason": {
+   "STOP": {
+    "trades": 202,
+    "net": -79614
+   },
+   "TARGET": {
+    "trades": 149,
+    "net": 93961
+   },
+   "TIME": {
+    "trades": 1,
+    "net": 32
+   }
+  },
+  "by_side": {
+   "CALL": {
+    "trades": 165,
+    "per_trade": 34.1
+   },
+   "PUT": {
+    "trades": 187,
+    "per_trade": 46.8
+   }
+  },
+  "confirm_counts": {
+   "signals": 552,
+   "confirmed": 380,
+   "failed": 167,
+   "out_of_window": 5
+  },
+  "blocked": {
+   "NO_QUOTE": 950
+  },
+  "unpriced_open": 5,
+  "unpriced_contracts": 30
+ }
+]
