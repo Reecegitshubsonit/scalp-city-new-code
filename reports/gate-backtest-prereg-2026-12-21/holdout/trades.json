@@ -1,0 +1,9002 @@
+[
+ {
+  "variant": "baseline",
+  "day": "2026-10-14",
+  "bot": "SPY-RANGE",
+  "entry": "09:57",
+  "exit": "09:59",
+  "pnl": 420.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-14",
+  "bot": "IWM-RANGE",
+  "entry": "10:00",
+  "exit": "10:02",
+  "pnl": -210.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-14",
+  "bot": "IWM-RANGE",
+  "entry": "10:04",
+  "exit": "10:10",
+  "pnl": -170.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-14",
+  "bot": "IWM-RANGE",
+  "entry": "10:12",
+  "exit": "10:32",
+  "pnl": -210.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-14",
+  "bot": "IWM-VWAP",
+  "entry": "09:54",
+  "exit": "10:44",
+  "pnl": -90.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-14",
+  "bot": "IWM-RANGE",
+  "entry": "10:52",
+  "exit": "11:06",
+  "pnl": 130.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-14",
+  "bot": "QQQ-RANGE",
+  "entry": "09:49",
+  "exit": null,
+  "pnl": null,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-15",
+  "bot": "SPY-VWAP",
+  "entry": "09:36",
+  "exit": "09:37",
+  "pnl": -390.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-15",
+  "bot": "QQQ-VWAP",
+  "entry": "09:36",
+  "exit": "09:39",
+  "pnl": -810.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-15",
+  "bot": "IWM-VWAP",
+  "entry": "09:38",
+  "exit": "09:54",
+  "pnl": -200.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-15",
+  "bot": "QQQ-VWAP",
+  "entry": "09:51",
+  "exit": "09:54",
+  "pnl": 990.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-15",
+  "bot": "QQQ-RANGE",
+  "entry": "09:54",
+  "exit": "10:01",
+  "pnl": -690.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-15",
+  "bot": "SPY-VWAP",
+  "entry": "09:54",
+  "exit": "10:01",
+  "pnl": -490.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-15",
+  "bot": "SPY-RANGE",
+  "entry": "09:54",
+  "exit": "10:01",
+  "pnl": -490.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-15",
+  "bot": "IWM-VWAP",
+  "entry": "10:01",
+  "exit": "10:06",
+  "pnl": 340.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-15",
+  "bot": "IWM-EMA50",
+  "entry": "10:00",
+  "exit": "10:06",
+  "pnl": 330.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-15",
+  "bot": "IWM-RANGE",
+  "entry": "10:02",
+  "exit": "10:10",
+  "pnl": 450.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-15",
+  "bot": "QQQ-RANGE",
+  "entry": "10:12",
+  "exit": "10:14",
+  "pnl": -730.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-15",
+  "bot": "SPY-RANGE",
+  "entry": "10:11",
+  "exit": "10:14",
+  "pnl": -340.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-15",
+  "bot": "SPY-RANGE",
+  "entry": "10:21",
+  "exit": "10:22",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-15",
+  "bot": "SPY-RANGE",
+  "entry": "10:27",
+  "exit": "10:43",
+  "pnl": 700.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-15",
+  "bot": "QQQ-RANGE",
+  "entry": "10:41",
+  "exit": "10:48",
+  "pnl": 740.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-15",
+  "bot": "SPY-EMA50",
+  "entry": "10:45",
+  "exit": "13:41",
+  "pnl": 404.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-16",
+  "bot": "IWM-VWAP",
+  "entry": "09:34",
+  "exit": "09:35",
+  "pnl": -140.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-16",
+  "bot": "QQQ-VWAP",
+  "entry": "09:35",
+  "exit": "09:38",
+  "pnl": 1170.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-16",
+  "bot": "IWM-VWAP",
+  "entry": "09:37",
+  "exit": "09:51",
+  "pnl": -200.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-16",
+  "bot": "IWM-RANGE",
+  "entry": "09:52",
+  "exit": "09:55",
+  "pnl": -210.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-16",
+  "bot": "QQQ-RANGE",
+  "entry": "09:52",
+  "exit": "09:55",
+  "pnl": -600.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-16",
+  "bot": "SPY-VWAP",
+  "entry": "09:52",
+  "exit": "09:56",
+  "pnl": -360.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-16",
+  "bot": "QQQ-RANGE",
+  "entry": "09:57",
+  "exit": "10:02",
+  "pnl": -740.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-16",
+  "bot": "IWM-VWAP",
+  "entry": "10:04",
+  "exit": "10:11",
+  "pnl": 250.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-16",
+  "bot": "IWM-RANGE",
+  "entry": "10:05",
+  "exit": "10:11",
+  "pnl": 270.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-16",
+  "bot": "SPY-VWAP",
+  "entry": "10:04",
+  "exit": "10:11",
+  "pnl": 300.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-16",
+  "bot": "QQQ-RANGE",
+  "entry": "10:07",
+  "exit": "10:14",
+  "pnl": -430.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-16",
+  "bot": "SPY-RANGE",
+  "entry": "10:12",
+  "exit": "10:18",
+  "pnl": -220.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-16",
+  "bot": "SPY-RANGE",
+  "entry": "10:28",
+  "exit": "10:33",
+  "pnl": -240.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-16",
+  "bot": "QQQ-RANGE",
+  "entry": "10:22",
+  "exit": "10:35",
+  "pnl": -520.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-16",
+  "bot": "SPY-EMA50",
+  "entry": "10:30",
+  "exit": "10:38",
+  "pnl": -255.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-16",
+  "bot": "IWM-RANGE",
+  "entry": "10:26",
+  "exit": "10:43",
+  "pnl": 140.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-16",
+  "bot": "SPY-VWAP",
+  "entry": "10:39",
+  "exit": "10:54",
+  "pnl": -290.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-16",
+  "bot": "QQQ-RANGE",
+  "entry": "10:55",
+  "exit": "11:06",
+  "pnl": 1170.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-16",
+  "bot": "IWM-EMA50",
+  "entry": "10:55",
+  "exit": "11:22",
+  "pnl": 174.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-20",
+  "bot": "SPY-VWAP",
+  "entry": "09:33",
+  "exit": "09:37",
+  "pnl": -160.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-20",
+  "bot": "IWM-VWAP",
+  "entry": "09:37",
+  "exit": "09:40",
+  "pnl": 340.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-20",
+  "bot": "QQQ-VWAP",
+  "entry": "09:40",
+  "exit": "09:42",
+  "pnl": 810.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-20",
+  "bot": "SPY-VWAP",
+  "entry": "09:42",
+  "exit": "09:48",
+  "pnl": -300.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-20",
+  "bot": "IWM-RANGE",
+  "entry": "09:46",
+  "exit": "09:51",
+  "pnl": 270.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-20",
+  "bot": "SPY-RANGE",
+  "entry": "09:54",
+  "exit": "10:00",
+  "pnl": 470.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-20",
+  "bot": "QQQ-RANGE",
+  "entry": "09:59",
+  "exit": "10:07",
+  "pnl": 1040.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-20",
+  "bot": "SPY-EMA50",
+  "entry": "10:00",
+  "exit": "10:19",
+  "pnl": 540.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-20",
+  "bot": "QQQ-EMA50",
+  "entry": "10:10",
+  "exit": "11:13",
+  "pnl": 16.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "09:41",
+  "exit": "09:43",
+  "pnl": -190.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-21",
+  "bot": "IWM-VWAP",
+  "entry": "09:37",
+  "exit": "09:44",
+  "pnl": -230.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-21",
+  "bot": "QQQ-VWAP",
+  "entry": "09:49",
+  "exit": "09:54",
+  "pnl": -720.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "09:47",
+  "exit": "09:54",
+  "pnl": -250.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-21",
+  "bot": "IWM-RANGE",
+  "entry": "09:52",
+  "exit": "09:55",
+  "pnl": -140.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "09:57",
+  "exit": "10:00",
+  "pnl": -320.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-21",
+  "bot": "IWM-VWAP",
+  "entry": "09:47",
+  "exit": "10:01",
+  "pnl": -210.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-21",
+  "bot": "QQQ-RANGE",
+  "entry": "10:04",
+  "exit": "10:05",
+  "pnl": -460.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-21",
+  "bot": "QQQ-VWAP",
+  "entry": "09:58",
+  "exit": "10:06",
+  "pnl": -410.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-21",
+  "bot": "IWM-RANGE",
+  "entry": "10:05",
+  "exit": "10:13",
+  "pnl": -150.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-21",
+  "bot": "IWM-RANGE",
+  "entry": "10:15",
+  "exit": "10:24",
+  "pnl": -150.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "10:06",
+  "exit": "10:31",
+  "pnl": -470.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-21",
+  "bot": "SPY-EMA50",
+  "entry": "10:10",
+  "exit": "10:31",
+  "pnl": -300.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-21",
+  "bot": "SPY-RANGE",
+  "entry": "10:06",
+  "exit": "10:31",
+  "pnl": -470.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-21",
+  "bot": "QQQ-VWAP",
+  "entry": "10:28",
+  "exit": "10:39",
+  "pnl": -390.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "10:45",
+  "exit": "10:49",
+  "pnl": 190.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-21",
+  "bot": "IWM-VWAP",
+  "entry": "10:32",
+  "exit": "11:00",
+  "pnl": -180.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-21",
+  "bot": "QQQ-VWAP",
+  "entry": "10:44",
+  "exit": "11:08",
+  "pnl": 420.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-21",
+  "bot": "QQQ-RANGE",
+  "entry": "10:50",
+  "exit": "11:12",
+  "pnl": 560.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-22",
+  "bot": "SPY-RANGE",
+  "entry": "09:49",
+  "exit": "09:50",
+  "pnl": -150.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-22",
+  "bot": "QQQ-RANGE",
+  "entry": "09:52",
+  "exit": "09:55",
+  "pnl": -510.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-22",
+  "bot": "SPY-RANGE",
+  "entry": "09:52",
+  "exit": "09:55",
+  "pnl": -250.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-22",
+  "bot": "QQQ-VWAP",
+  "entry": "09:42",
+  "exit": "09:58",
+  "pnl": -910.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-22",
+  "bot": "SPY-VWAP",
+  "entry": "09:43",
+  "exit": "09:58",
+  "pnl": -250.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-22",
+  "bot": "IWM-RANGE",
+  "entry": "09:56",
+  "exit": "10:00",
+  "pnl": 340.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-22",
+  "bot": "IWM-EMA50",
+  "entry": "10:00",
+  "exit": "10:07",
+  "pnl": -174.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-22",
+  "bot": "IWM-VWAP",
+  "entry": "10:16",
+  "exit": "10:17",
+  "pnl": -40.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-22",
+  "bot": "SPY-RANGE",
+  "entry": "10:16",
+  "exit": "10:18",
+  "pnl": -180.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-22",
+  "bot": "QQQ-VWAP",
+  "entry": "10:08",
+  "exit": "10:23",
+  "pnl": 920.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-22",
+  "bot": "SPY-VWAP",
+  "entry": "10:08",
+  "exit": "10:23",
+  "pnl": 570.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-22",
+  "bot": "IWM-VWAP",
+  "entry": "10:21",
+  "exit": "10:27",
+  "pnl": 400.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-22",
+  "bot": "IWM-EMA50",
+  "entry": "10:10",
+  "exit": "10:29",
+  "pnl": 315.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-22",
+  "bot": "QQQ-RANGE",
+  "entry": "10:16",
+  "exit": "10:29",
+  "pnl": 1480.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-22",
+  "bot": "IWM-RANGE",
+  "entry": "10:36",
+  "exit": "10:41",
+  "pnl": -270.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-23",
+  "bot": "QQQ-VWAP",
+  "entry": "09:35",
+  "exit": "09:42",
+  "pnl": -1070.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-23",
+  "bot": "SPY-VWAP",
+  "entry": "09:35",
+  "exit": "09:44",
+  "pnl": -690.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-23",
+  "bot": "IWM-VWAP",
+  "entry": "09:33",
+  "exit": "10:00",
+  "pnl": -400.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-23",
+  "bot": "IWM-RANGE",
+  "entry": "10:02",
+  "exit": "10:05",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:03",
+  "exit": "10:12",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-23",
+  "bot": "IWM-VWAP",
+  "entry": "10:09",
+  "exit": "10:13",
+  "pnl": 350.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-23",
+  "bot": "QQQ-RANGE",
+  "entry": "09:53",
+  "exit": "10:19",
+  "pnl": -600.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-23",
+  "bot": "SPY-VWAP",
+  "entry": "10:13",
+  "exit": "10:19",
+  "pnl": 520.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-23",
+  "bot": "QQQ-VWAP",
+  "entry": "10:20",
+  "exit": "10:22",
+  "pnl": -400.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:19",
+  "exit": "10:22",
+  "pnl": -330.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-23",
+  "bot": "IWM-RANGE",
+  "entry": "10:13",
+  "exit": "10:28",
+  "pnl": 190.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-23",
+  "bot": "QQQ-VWAP",
+  "entry": "10:28",
+  "exit": "10:30",
+  "pnl": -580.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:27",
+  "exit": "10:30",
+  "pnl": -480.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-23",
+  "bot": "SPY-VWAP",
+  "entry": "10:40",
+  "exit": "10:45",
+  "pnl": 560.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-23",
+  "bot": "IWM-VWAP",
+  "entry": "10:42",
+  "exit": "10:46",
+  "pnl": 300.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:42",
+  "exit": "10:48",
+  "pnl": 480.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-23",
+  "bot": "IWM-RANGE",
+  "entry": "10:49",
+  "exit": "11:20",
+  "pnl": 160.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-23",
+  "bot": "SPY-EMA50",
+  "entry": "10:50",
+  "exit": "13:06",
+  "pnl": -316.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-23",
+  "bot": "QQQ-EMA50",
+  "entry": "10:40",
+  "exit": "13:16",
+  "pnl": -680.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-23",
+  "bot": "IWM-EMA50",
+  "entry": "10:50",
+  "exit": "15:55",
+  "pnl": 32.0,
+  "exit_reason": "TIME"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-26",
+  "bot": "QQQ-VWAP",
+  "entry": "09:34",
+  "exit": "09:39",
+  "pnl": 920.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-26",
+  "bot": "SPY-VWAP",
+  "entry": "09:35",
+  "exit": "09:39",
+  "pnl": 640.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-26",
+  "bot": "IWM-VWAP",
+  "entry": "09:38",
+  "exit": "09:44",
+  "pnl": -220.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-26",
+  "bot": "IWM-VWAP",
+  "entry": "09:47",
+  "exit": "09:49",
+  "pnl": 200.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-26",
+  "bot": "SPY-RANGE",
+  "entry": "09:56",
+  "exit": "09:57",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-26",
+  "bot": "IWM-RANGE",
+  "entry": "09:49",
+  "exit": "10:11",
+  "pnl": 430.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-26",
+  "bot": "SPY-RANGE",
+  "entry": "10:12",
+  "exit": "10:19",
+  "pnl": 650.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-26",
+  "bot": "QQQ-RANGE",
+  "entry": "10:19",
+  "exit": "10:31",
+  "pnl": -690.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-26",
+  "bot": "QQQ-RANGE",
+  "entry": "10:37",
+  "exit": "10:42",
+  "pnl": 810.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-27",
+  "bot": "QQQ-VWAP",
+  "entry": "09:33",
+  "exit": "09:38",
+  "pnl": 610.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-27",
+  "bot": "IWM-VWAP",
+  "entry": "09:40",
+  "exit": "09:42",
+  "pnl": -150.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-27",
+  "bot": "SPY-VWAP",
+  "entry": "09:38",
+  "exit": "09:49",
+  "pnl": -500.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-27",
+  "bot": "IWM-VWAP",
+  "entry": "09:44",
+  "exit": "09:50",
+  "pnl": -100.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-27",
+  "bot": "IWM-EMA50",
+  "entry": "10:00",
+  "exit": "10:13",
+  "pnl": -126.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-27",
+  "bot": "IWM-VWAP",
+  "entry": "10:14",
+  "exit": "10:20",
+  "pnl": -130.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-27",
+  "bot": "IWM-RANGE",
+  "entry": "10:25",
+  "exit": "10:26",
+  "pnl": -70.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-27",
+  "bot": "QQQ-RANGE",
+  "entry": "10:12",
+  "exit": "10:26",
+  "pnl": -540.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-27",
+  "bot": "SPY-EMA50",
+  "entry": "10:20",
+  "exit": "10:26",
+  "pnl": -128.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-27",
+  "bot": "IWM-EMA50",
+  "entry": "10:25",
+  "exit": "10:30",
+  "pnl": -100.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-27",
+  "bot": "SPY-VWAP",
+  "entry": "10:32",
+  "exit": "10:47",
+  "pnl": 400.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-27",
+  "bot": "IWM-RANGE",
+  "entry": "10:37",
+  "exit": "10:48",
+  "pnl": 250.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-27",
+  "bot": "SPY-RANGE",
+  "entry": "10:57",
+  "exit": "11:01",
+  "pnl": 460.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-27",
+  "bot": "QQQ-RANGE",
+  "entry": "10:55",
+  "exit": "11:03",
+  "pnl": 560.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-28",
+  "bot": "IWM-VWAP",
+  "entry": "09:37",
+  "exit": "09:38",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-28",
+  "bot": "IWM-VWAP",
+  "entry": "09:43",
+  "exit": "09:47",
+  "pnl": -120.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-28",
+  "bot": "SPY-RANGE",
+  "entry": "09:48",
+  "exit": "09:49",
+  "pnl": 170.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-28",
+  "bot": "IWM-RANGE",
+  "entry": "09:55",
+  "exit": "10:02",
+  "pnl": -210.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-28",
+  "bot": "QQQ-RANGE",
+  "entry": "10:01",
+  "exit": "10:05",
+  "pnl": -550.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-28",
+  "bot": "QQQ-VWAP",
+  "entry": "10:06",
+  "exit": "10:07",
+  "pnl": -450.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-28",
+  "bot": "SPY-VWAP",
+  "entry": "10:05",
+  "exit": "10:08",
+  "pnl": -240.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-28",
+  "bot": "SPY-VWAP",
+  "entry": "10:14",
+  "exit": "10:26",
+  "pnl": -160.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-28",
+  "bot": "IWM-VWAP",
+  "entry": "10:18",
+  "exit": "10:30",
+  "pnl": 190.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-28",
+  "bot": "SPY-RANGE",
+  "entry": "10:41",
+  "exit": "10:43",
+  "pnl": -160.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-28",
+  "bot": "SPY-RANGE",
+  "entry": "10:50",
+  "exit": "11:04",
+  "pnl": -250.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-28",
+  "bot": "QQQ-EMA50",
+  "entry": "10:55",
+  "exit": "11:05",
+  "pnl": -256.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-28",
+  "bot": "SPY-VWAP",
+  "entry": "10:46",
+  "exit": "11:06",
+  "pnl": -270.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-28",
+  "bot": "IWM-RANGE",
+  "entry": "10:55",
+  "exit": "11:09",
+  "pnl": 90.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "baseline",
+  "day": "2026-10-28",
+  "bot": "IWM-EMA50",
+  "entry": "10:35",
+  "exit": "12:55",
+  "pnl": -210.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-14",
+  "bot": "SPY-RANGE",
+  "entry": "09:57",
+  "exit": "09:59",
+  "pnl": 420.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-14",
+  "bot": "IWM-RANGE",
+  "entry": "10:00",
+  "exit": "10:02",
+  "pnl": -210.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-14",
+  "bot": "QQQ-RANGE",
+  "entry": "09:59",
+  "exit": "10:07",
+  "pnl": -190.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-14",
+  "bot": "IWM-RANGE",
+  "entry": "10:12",
+  "exit": "10:32",
+  "pnl": -210.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-14",
+  "bot": "IWM-VWAP",
+  "entry": "09:54",
+  "exit": "10:44",
+  "pnl": -90.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-14",
+  "bot": "QQQ-RANGE",
+  "entry": "10:37",
+  "exit": "10:47",
+  "pnl": -370.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-14",
+  "bot": "QQQ-RANGE",
+  "entry": "10:50",
+  "exit": "10:59",
+  "pnl": -510.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-14",
+  "bot": "IWM-RANGE",
+  "entry": "10:52",
+  "exit": "11:06",
+  "pnl": 130.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-15",
+  "bot": "SPY-VWAP",
+  "entry": "09:36",
+  "exit": "09:37",
+  "pnl": -390.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-15",
+  "bot": "QQQ-VWAP",
+  "entry": "09:36",
+  "exit": "09:39",
+  "pnl": -810.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-15",
+  "bot": "IWM-VWAP",
+  "entry": "09:38",
+  "exit": "09:54",
+  "pnl": -200.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-15",
+  "bot": "QQQ-RANGE",
+  "entry": "09:54",
+  "exit": "10:01",
+  "pnl": -690.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-15",
+  "bot": "SPY-VWAP",
+  "entry": "09:54",
+  "exit": "10:01",
+  "pnl": -490.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-15",
+  "bot": "SPY-RANGE",
+  "entry": "09:54",
+  "exit": "10:01",
+  "pnl": -490.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-15",
+  "bot": "IWM-VWAP",
+  "entry": "10:01",
+  "exit": "10:06",
+  "pnl": 340.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-15",
+  "bot": "IWM-EMA50",
+  "entry": "10:00",
+  "exit": "10:06",
+  "pnl": 330.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-15",
+  "bot": "IWM-RANGE",
+  "entry": "10:02",
+  "exit": "10:10",
+  "pnl": 450.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-15",
+  "bot": "QQQ-RANGE",
+  "entry": "10:12",
+  "exit": "10:14",
+  "pnl": -730.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-15",
+  "bot": "SPY-RANGE",
+  "entry": "10:11",
+  "exit": "10:14",
+  "pnl": -340.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-15",
+  "bot": "SPY-RANGE",
+  "entry": "10:21",
+  "exit": "10:22",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-15",
+  "bot": "QQQ-RANGE",
+  "entry": "10:41",
+  "exit": "10:48",
+  "pnl": 740.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-15",
+  "bot": "SPY-RANGE",
+  "entry": "10:39",
+  "exit": "10:56",
+  "pnl": 250.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-15",
+  "bot": "SPY-EMA50",
+  "entry": "10:45",
+  "exit": "13:41",
+  "pnl": 404.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-16",
+  "bot": "IWM-VWAP",
+  "entry": "09:34",
+  "exit": "09:35",
+  "pnl": -140.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-16",
+  "bot": "QQQ-VWAP",
+  "entry": "09:35",
+  "exit": "09:38",
+  "pnl": 1170.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-16",
+  "bot": "IWM-VWAP",
+  "entry": "09:44",
+  "exit": "09:46",
+  "pnl": -90.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-16",
+  "bot": "IWM-RANGE",
+  "entry": "09:52",
+  "exit": "09:55",
+  "pnl": -210.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-16",
+  "bot": "QQQ-RANGE",
+  "entry": "09:52",
+  "exit": "09:55",
+  "pnl": -600.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-16",
+  "bot": "SPY-VWAP",
+  "entry": "09:52",
+  "exit": "09:56",
+  "pnl": -360.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-16",
+  "bot": "QQQ-RANGE",
+  "entry": "10:07",
+  "exit": "10:14",
+  "pnl": -430.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-16",
+  "bot": "SPY-RANGE",
+  "entry": "10:12",
+  "exit": "10:18",
+  "pnl": -220.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-16",
+  "bot": "SPY-RANGE",
+  "entry": "10:28",
+  "exit": "10:33",
+  "pnl": -240.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-16",
+  "bot": "SPY-EMA50",
+  "entry": "10:30",
+  "exit": "10:38",
+  "pnl": -255.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-16",
+  "bot": "IWM-RANGE",
+  "entry": "10:26",
+  "exit": "10:43",
+  "pnl": 140.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-16",
+  "bot": "SPY-VWAP",
+  "entry": "10:39",
+  "exit": "10:54",
+  "pnl": -290.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-16",
+  "bot": "QQQ-RANGE",
+  "entry": "10:55",
+  "exit": "11:06",
+  "pnl": 1170.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-16",
+  "bot": "IWM-EMA50",
+  "entry": "10:55",
+  "exit": "11:22",
+  "pnl": 174.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-20",
+  "bot": "SPY-VWAP",
+  "entry": "09:33",
+  "exit": "09:37",
+  "pnl": -160.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-20",
+  "bot": "IWM-VWAP",
+  "entry": "09:37",
+  "exit": "09:40",
+  "pnl": 340.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-20",
+  "bot": "SPY-RANGE",
+  "entry": "09:54",
+  "exit": "10:00",
+  "pnl": 470.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-20",
+  "bot": "QQQ-RANGE",
+  "entry": "09:59",
+  "exit": "10:07",
+  "pnl": 1040.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-20",
+  "bot": "SPY-EMA50",
+  "entry": "10:00",
+  "exit": "10:19",
+  "pnl": 540.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-20",
+  "bot": "QQQ-EMA50",
+  "entry": "10:10",
+  "exit": "11:13",
+  "pnl": 16.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "09:41",
+  "exit": "09:43",
+  "pnl": -190.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-21",
+  "bot": "QQQ-VWAP",
+  "entry": "09:49",
+  "exit": "09:54",
+  "pnl": -720.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-21",
+  "bot": "IWM-RANGE",
+  "entry": "10:05",
+  "exit": "10:13",
+  "pnl": -150.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-21",
+  "bot": "IWM-RANGE",
+  "entry": "10:15",
+  "exit": "10:24",
+  "pnl": -150.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "10:06",
+  "exit": "10:31",
+  "pnl": -470.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-21",
+  "bot": "SPY-EMA50",
+  "entry": "10:10",
+  "exit": "10:31",
+  "pnl": -300.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-21",
+  "bot": "SPY-RANGE",
+  "entry": "10:06",
+  "exit": "10:31",
+  "pnl": -470.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-21",
+  "bot": "QQQ-VWAP",
+  "entry": "10:28",
+  "exit": "10:39",
+  "pnl": -390.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "10:45",
+  "exit": "10:49",
+  "pnl": 190.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-21",
+  "bot": "IWM-VWAP",
+  "entry": "10:32",
+  "exit": "11:00",
+  "pnl": -180.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-21",
+  "bot": "QQQ-RANGE",
+  "entry": "10:50",
+  "exit": "11:12",
+  "pnl": 560.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-22",
+  "bot": "QQQ-RANGE",
+  "entry": "09:52",
+  "exit": "09:55",
+  "pnl": -510.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-22",
+  "bot": "SPY-RANGE",
+  "entry": "09:52",
+  "exit": "09:55",
+  "pnl": -250.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-22",
+  "bot": "QQQ-VWAP",
+  "entry": "09:42",
+  "exit": "09:58",
+  "pnl": -910.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-22",
+  "bot": "SPY-VWAP",
+  "entry": "09:43",
+  "exit": "09:58",
+  "pnl": -250.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-22",
+  "bot": "IWM-RANGE",
+  "entry": "09:56",
+  "exit": "10:00",
+  "pnl": 340.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-22",
+  "bot": "IWM-EMA50",
+  "entry": "10:00",
+  "exit": "10:07",
+  "pnl": -174.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-22",
+  "bot": "IWM-VWAP",
+  "entry": "10:16",
+  "exit": "10:17",
+  "pnl": -40.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-22",
+  "bot": "SPY-RANGE",
+  "entry": "10:16",
+  "exit": "10:18",
+  "pnl": -180.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-22",
+  "bot": "QQQ-VWAP",
+  "entry": "10:08",
+  "exit": "10:23",
+  "pnl": 920.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-22",
+  "bot": "SPY-VWAP",
+  "entry": "10:08",
+  "exit": "10:23",
+  "pnl": 570.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-22",
+  "bot": "IWM-EMA50",
+  "entry": "10:10",
+  "exit": "10:29",
+  "pnl": 315.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-22",
+  "bot": "QQQ-RANGE",
+  "entry": "10:16",
+  "exit": "10:29",
+  "pnl": 1480.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-22",
+  "bot": "IWM-RANGE",
+  "entry": "10:36",
+  "exit": "10:41",
+  "pnl": -270.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-23",
+  "bot": "QQQ-VWAP",
+  "entry": "09:35",
+  "exit": "09:42",
+  "pnl": -1070.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-23",
+  "bot": "SPY-VWAP",
+  "entry": "09:35",
+  "exit": "09:44",
+  "pnl": -690.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-23",
+  "bot": "IWM-VWAP",
+  "entry": "09:33",
+  "exit": "10:00",
+  "pnl": -400.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-23",
+  "bot": "IWM-RANGE",
+  "entry": "10:02",
+  "exit": "10:05",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:03",
+  "exit": "10:12",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-23",
+  "bot": "IWM-VWAP",
+  "entry": "10:09",
+  "exit": "10:13",
+  "pnl": 350.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-23",
+  "bot": "QQQ-RANGE",
+  "entry": "09:53",
+  "exit": "10:19",
+  "pnl": -600.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-23",
+  "bot": "SPY-VWAP",
+  "entry": "10:13",
+  "exit": "10:19",
+  "pnl": 520.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-23",
+  "bot": "QQQ-VWAP",
+  "entry": "10:20",
+  "exit": "10:22",
+  "pnl": -400.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:19",
+  "exit": "10:22",
+  "pnl": -330.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-23",
+  "bot": "IWM-RANGE",
+  "entry": "10:13",
+  "exit": "10:28",
+  "pnl": 190.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-23",
+  "bot": "QQQ-VWAP",
+  "entry": "10:28",
+  "exit": "10:30",
+  "pnl": -580.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:27",
+  "exit": "10:30",
+  "pnl": -480.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-23",
+  "bot": "SPY-VWAP",
+  "entry": "10:40",
+  "exit": "10:45",
+  "pnl": 560.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-23",
+  "bot": "IWM-VWAP",
+  "entry": "10:42",
+  "exit": "10:46",
+  "pnl": 300.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:42",
+  "exit": "10:48",
+  "pnl": 480.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-23",
+  "bot": "IWM-RANGE",
+  "entry": "10:49",
+  "exit": "11:20",
+  "pnl": 160.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-23",
+  "bot": "SPY-EMA50",
+  "entry": "10:50",
+  "exit": "13:06",
+  "pnl": -316.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-23",
+  "bot": "QQQ-EMA50",
+  "entry": "10:40",
+  "exit": "13:16",
+  "pnl": -680.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-23",
+  "bot": "IWM-EMA50",
+  "entry": "10:50",
+  "exit": "15:55",
+  "pnl": 32.0,
+  "exit_reason": "TIME"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-26",
+  "bot": "QQQ-VWAP",
+  "entry": "09:34",
+  "exit": "09:39",
+  "pnl": 920.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-26",
+  "bot": "SPY-VWAP",
+  "entry": "09:35",
+  "exit": "09:39",
+  "pnl": 640.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-26",
+  "bot": "IWM-VWAP",
+  "entry": "09:38",
+  "exit": "09:44",
+  "pnl": -220.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-26",
+  "bot": "SPY-RANGE",
+  "entry": "09:56",
+  "exit": "09:57",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-26",
+  "bot": "IWM-RANGE",
+  "entry": "09:49",
+  "exit": "10:11",
+  "pnl": 430.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-26",
+  "bot": "SPY-RANGE",
+  "entry": "10:12",
+  "exit": "10:19",
+  "pnl": 650.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-26",
+  "bot": "QQQ-RANGE",
+  "entry": "10:19",
+  "exit": "10:31",
+  "pnl": -690.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-26",
+  "bot": "QQQ-RANGE",
+  "entry": "10:37",
+  "exit": "10:42",
+  "pnl": 810.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-27",
+  "bot": "QQQ-VWAP",
+  "entry": "09:33",
+  "exit": "09:38",
+  "pnl": 610.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-27",
+  "bot": "IWM-VWAP",
+  "entry": "09:40",
+  "exit": "09:42",
+  "pnl": -150.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-27",
+  "bot": "SPY-VWAP",
+  "entry": "09:38",
+  "exit": "09:49",
+  "pnl": -500.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-27",
+  "bot": "SPY-EMA50",
+  "entry": "10:20",
+  "exit": "10:26",
+  "pnl": -128.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-27",
+  "bot": "IWM-EMA50",
+  "entry": "10:30",
+  "exit": "10:46",
+  "pnl": 252.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-27",
+  "bot": "SPY-VWAP",
+  "entry": "10:32",
+  "exit": "10:47",
+  "pnl": 400.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-27",
+  "bot": "IWM-RANGE",
+  "entry": "10:37",
+  "exit": "10:48",
+  "pnl": 250.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-27",
+  "bot": "SPY-RANGE",
+  "entry": "10:57",
+  "exit": "11:01",
+  "pnl": 460.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-27",
+  "bot": "QQQ-RANGE",
+  "entry": "10:55",
+  "exit": "11:03",
+  "pnl": 560.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-28",
+  "bot": "SPY-RANGE",
+  "entry": "09:48",
+  "exit": "09:49",
+  "pnl": 170.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-28",
+  "bot": "IWM-RANGE",
+  "entry": "09:55",
+  "exit": "10:02",
+  "pnl": -210.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-28",
+  "bot": "QQQ-VWAP",
+  "entry": "10:06",
+  "exit": "10:07",
+  "pnl": -450.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-28",
+  "bot": "SPY-VWAP",
+  "entry": "10:14",
+  "exit": "10:26",
+  "pnl": -160.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-28",
+  "bot": "SPY-RANGE",
+  "entry": "10:41",
+  "exit": "10:43",
+  "pnl": -160.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-28",
+  "bot": "IWM-EMA50",
+  "entry": "10:45",
+  "exit": "10:56",
+  "pnl": -80.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-28",
+  "bot": "SPY-RANGE",
+  "entry": "10:50",
+  "exit": "11:04",
+  "pnl": -250.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-28",
+  "bot": "QQQ-EMA50",
+  "entry": "10:55",
+  "exit": "11:05",
+  "pnl": -256.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth",
+  "day": "2026-10-28",
+  "bot": "IWM-RANGE",
+  "entry": "10:55",
+  "exit": "11:09",
+  "pnl": 90.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-14",
+  "bot": "SPY-RANGE",
+  "entry": "09:57",
+  "exit": "09:59",
+  "pnl": 420.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-14",
+  "bot": "QQQ-RANGE",
+  "entry": "09:59",
+  "exit": "10:07",
+  "pnl": -190.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-14",
+  "bot": "IWM-VWAP",
+  "entry": "09:54",
+  "exit": "10:44",
+  "pnl": -90.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-14",
+  "bot": "QQQ-RANGE",
+  "entry": "10:37",
+  "exit": "10:47",
+  "pnl": -370.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-14",
+  "bot": "QQQ-RANGE",
+  "entry": "10:50",
+  "exit": "10:59",
+  "pnl": -510.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-14",
+  "bot": "IWM-RANGE",
+  "entry": "10:52",
+  "exit": "11:06",
+  "pnl": 130.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-15",
+  "bot": "SPY-VWAP",
+  "entry": "09:36",
+  "exit": "09:37",
+  "pnl": -390.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-15",
+  "bot": "QQQ-VWAP",
+  "entry": "09:36",
+  "exit": "09:39",
+  "pnl": -810.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-15",
+  "bot": "IWM-VWAP",
+  "entry": "09:38",
+  "exit": "09:54",
+  "pnl": -200.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-15",
+  "bot": "QQQ-VWAP",
+  "entry": "09:51",
+  "exit": "09:54",
+  "pnl": 990.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-15",
+  "bot": "QQQ-RANGE",
+  "entry": "09:54",
+  "exit": "10:01",
+  "pnl": -690.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-15",
+  "bot": "SPY-VWAP",
+  "entry": "09:54",
+  "exit": "10:01",
+  "pnl": -490.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-15",
+  "bot": "SPY-RANGE",
+  "entry": "09:54",
+  "exit": "10:01",
+  "pnl": -490.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-15",
+  "bot": "IWM-VWAP",
+  "entry": "10:01",
+  "exit": "10:06",
+  "pnl": 340.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-15",
+  "bot": "IWM-EMA50",
+  "entry": "10:00",
+  "exit": "10:06",
+  "pnl": 330.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-15",
+  "bot": "IWM-RANGE",
+  "entry": "10:02",
+  "exit": "10:10",
+  "pnl": 450.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-15",
+  "bot": "QQQ-RANGE",
+  "entry": "10:12",
+  "exit": "10:14",
+  "pnl": -730.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-15",
+  "bot": "SPY-RANGE",
+  "entry": "10:21",
+  "exit": "10:22",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-15",
+  "bot": "SPY-RANGE",
+  "entry": "10:27",
+  "exit": "10:43",
+  "pnl": 700.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-15",
+  "bot": "QQQ-RANGE",
+  "entry": "10:41",
+  "exit": "10:48",
+  "pnl": 740.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-16",
+  "bot": "IWM-VWAP",
+  "entry": "09:34",
+  "exit": "09:35",
+  "pnl": -140.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-16",
+  "bot": "QQQ-VWAP",
+  "entry": "09:35",
+  "exit": "09:38",
+  "pnl": 1170.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-16",
+  "bot": "IWM-VWAP",
+  "entry": "09:37",
+  "exit": "09:51",
+  "pnl": -200.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-16",
+  "bot": "IWM-RANGE",
+  "entry": "09:52",
+  "exit": "09:55",
+  "pnl": -210.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-16",
+  "bot": "SPY-VWAP",
+  "entry": "09:52",
+  "exit": "09:56",
+  "pnl": -360.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-16",
+  "bot": "IWM-VWAP",
+  "entry": "10:04",
+  "exit": "10:11",
+  "pnl": 250.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-16",
+  "bot": "IWM-RANGE",
+  "entry": "10:05",
+  "exit": "10:11",
+  "pnl": 270.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-16",
+  "bot": "SPY-VWAP",
+  "entry": "10:04",
+  "exit": "10:11",
+  "pnl": 300.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-16",
+  "bot": "QQQ-RANGE",
+  "entry": "10:11",
+  "exit": "10:13",
+  "pnl": -460.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-16",
+  "bot": "SPY-RANGE",
+  "entry": "10:12",
+  "exit": "10:18",
+  "pnl": -220.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-16",
+  "bot": "SPY-RANGE",
+  "entry": "10:28",
+  "exit": "10:33",
+  "pnl": -240.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-16",
+  "bot": "QQQ-RANGE",
+  "entry": "10:22",
+  "exit": "10:35",
+  "pnl": -520.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-16",
+  "bot": "SPY-EMA50",
+  "entry": "10:30",
+  "exit": "10:38",
+  "pnl": -255.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-16",
+  "bot": "IWM-RANGE",
+  "entry": "10:26",
+  "exit": "10:43",
+  "pnl": 140.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-16",
+  "bot": "SPY-VWAP",
+  "entry": "10:39",
+  "exit": "10:54",
+  "pnl": -290.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-16",
+  "bot": "QQQ-RANGE",
+  "entry": "10:55",
+  "exit": "11:06",
+  "pnl": 1170.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-20",
+  "bot": "SPY-VWAP",
+  "entry": "09:33",
+  "exit": "09:37",
+  "pnl": -160.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-20",
+  "bot": "IWM-VWAP",
+  "entry": "09:37",
+  "exit": "09:40",
+  "pnl": 340.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-20",
+  "bot": "QQQ-VWAP",
+  "entry": "09:40",
+  "exit": "09:42",
+  "pnl": 810.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-20",
+  "bot": "SPY-VWAP",
+  "entry": "09:42",
+  "exit": "09:48",
+  "pnl": -300.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-20",
+  "bot": "SPY-RANGE",
+  "entry": "09:54",
+  "exit": "10:00",
+  "pnl": 470.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-20",
+  "bot": "QQQ-RANGE",
+  "entry": "09:59",
+  "exit": "10:07",
+  "pnl": 1040.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "09:41",
+  "exit": "09:43",
+  "pnl": -190.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-21",
+  "bot": "IWM-VWAP",
+  "entry": "09:37",
+  "exit": "09:44",
+  "pnl": -230.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-21",
+  "bot": "QQQ-VWAP",
+  "entry": "09:49",
+  "exit": "09:54",
+  "pnl": -720.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "09:47",
+  "exit": "09:54",
+  "pnl": -250.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-21",
+  "bot": "IWM-RANGE",
+  "entry": "09:52",
+  "exit": "09:55",
+  "pnl": -140.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "09:57",
+  "exit": "10:00",
+  "pnl": -320.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-21",
+  "bot": "IWM-VWAP",
+  "entry": "09:47",
+  "exit": "10:01",
+  "pnl": -210.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-21",
+  "bot": "QQQ-RANGE",
+  "entry": "10:04",
+  "exit": "10:05",
+  "pnl": -460.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-21",
+  "bot": "QQQ-VWAP",
+  "entry": "09:58",
+  "exit": "10:06",
+  "pnl": -410.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-21",
+  "bot": "IWM-RANGE",
+  "entry": "10:05",
+  "exit": "10:13",
+  "pnl": -150.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "10:06",
+  "exit": "10:31",
+  "pnl": -470.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-21",
+  "bot": "SPY-RANGE",
+  "entry": "10:06",
+  "exit": "10:31",
+  "pnl": -470.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-21",
+  "bot": "QQQ-VWAP",
+  "entry": "10:28",
+  "exit": "10:39",
+  "pnl": -390.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "10:45",
+  "exit": "10:49",
+  "pnl": 190.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-21",
+  "bot": "SPY-EMA50",
+  "entry": "10:30",
+  "exit": "10:49",
+  "pnl": 360.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-21",
+  "bot": "IWM-VWAP",
+  "entry": "10:32",
+  "exit": "11:00",
+  "pnl": -180.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-21",
+  "bot": "QQQ-VWAP",
+  "entry": "10:44",
+  "exit": "11:08",
+  "pnl": 420.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-21",
+  "bot": "QQQ-RANGE",
+  "entry": "10:50",
+  "exit": "11:12",
+  "pnl": 560.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-22",
+  "bot": "QQQ-RANGE",
+  "entry": "09:52",
+  "exit": "09:55",
+  "pnl": -510.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-22",
+  "bot": "QQQ-VWAP",
+  "entry": "09:42",
+  "exit": "09:58",
+  "pnl": -910.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-22",
+  "bot": "SPY-VWAP",
+  "entry": "09:43",
+  "exit": "09:58",
+  "pnl": -250.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-22",
+  "bot": "IWM-VWAP",
+  "entry": "10:16",
+  "exit": "10:17",
+  "pnl": -40.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-22",
+  "bot": "SPY-RANGE",
+  "entry": "10:16",
+  "exit": "10:18",
+  "pnl": -180.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-22",
+  "bot": "QQQ-VWAP",
+  "entry": "10:08",
+  "exit": "10:23",
+  "pnl": 920.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-22",
+  "bot": "SPY-VWAP",
+  "entry": "10:08",
+  "exit": "10:23",
+  "pnl": 570.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-22",
+  "bot": "IWM-VWAP",
+  "entry": "10:21",
+  "exit": "10:27",
+  "pnl": 400.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-22",
+  "bot": "IWM-EMA50",
+  "entry": "10:10",
+  "exit": "10:29",
+  "pnl": 315.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-22",
+  "bot": "QQQ-RANGE",
+  "entry": "10:16",
+  "exit": "10:29",
+  "pnl": 1480.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-23",
+  "bot": "QQQ-VWAP",
+  "entry": "09:35",
+  "exit": "09:42",
+  "pnl": -1070.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-23",
+  "bot": "SPY-VWAP",
+  "entry": "09:35",
+  "exit": "09:44",
+  "pnl": -690.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-23",
+  "bot": "IWM-VWAP",
+  "entry": "09:33",
+  "exit": "10:00",
+  "pnl": -400.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-23",
+  "bot": "IWM-RANGE",
+  "entry": "10:02",
+  "exit": "10:05",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:03",
+  "exit": "10:12",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-23",
+  "bot": "IWM-VWAP",
+  "entry": "10:09",
+  "exit": "10:13",
+  "pnl": 350.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-23",
+  "bot": "SPY-VWAP",
+  "entry": "10:13",
+  "exit": "10:19",
+  "pnl": 520.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-23",
+  "bot": "QQQ-VWAP",
+  "entry": "10:20",
+  "exit": "10:22",
+  "pnl": -400.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:19",
+  "exit": "10:22",
+  "pnl": -330.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-23",
+  "bot": "IWM-RANGE",
+  "entry": "10:13",
+  "exit": "10:28",
+  "pnl": 190.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-23",
+  "bot": "QQQ-VWAP",
+  "entry": "10:28",
+  "exit": "10:30",
+  "pnl": -580.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:27",
+  "exit": "10:30",
+  "pnl": -480.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-23",
+  "bot": "SPY-VWAP",
+  "entry": "10:40",
+  "exit": "10:45",
+  "pnl": 560.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-23",
+  "bot": "IWM-VWAP",
+  "entry": "10:42",
+  "exit": "10:46",
+  "pnl": 300.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:42",
+  "exit": "10:48",
+  "pnl": 480.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-23",
+  "bot": "IWM-RANGE",
+  "entry": "10:49",
+  "exit": "11:20",
+  "pnl": 160.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-23",
+  "bot": "QQQ-EMA50",
+  "entry": "10:40",
+  "exit": "13:16",
+  "pnl": -680.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-23",
+  "bot": "IWM-EMA50",
+  "entry": "10:50",
+  "exit": "15:55",
+  "pnl": 32.0,
+  "exit_reason": "TIME"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-26",
+  "bot": "QQQ-VWAP",
+  "entry": "09:34",
+  "exit": "09:39",
+  "pnl": 920.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-26",
+  "bot": "SPY-VWAP",
+  "entry": "09:35",
+  "exit": "09:39",
+  "pnl": 640.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-26",
+  "bot": "IWM-VWAP",
+  "entry": "09:38",
+  "exit": "09:44",
+  "pnl": -220.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-26",
+  "bot": "IWM-VWAP",
+  "entry": "09:47",
+  "exit": "09:49",
+  "pnl": 200.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-26",
+  "bot": "SPY-RANGE",
+  "entry": "09:56",
+  "exit": "09:57",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-26",
+  "bot": "IWM-RANGE",
+  "entry": "09:49",
+  "exit": "10:11",
+  "pnl": 430.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-26",
+  "bot": "SPY-RANGE",
+  "entry": "10:12",
+  "exit": "10:19",
+  "pnl": 650.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-26",
+  "bot": "QQQ-RANGE",
+  "entry": "10:19",
+  "exit": "10:31",
+  "pnl": -690.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-26",
+  "bot": "QQQ-RANGE",
+  "entry": "10:37",
+  "exit": "10:42",
+  "pnl": 810.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-27",
+  "bot": "QQQ-VWAP",
+  "entry": "09:33",
+  "exit": "09:38",
+  "pnl": 610.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-27",
+  "bot": "IWM-VWAP",
+  "entry": "09:40",
+  "exit": "09:42",
+  "pnl": -150.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-27",
+  "bot": "SPY-VWAP",
+  "entry": "09:38",
+  "exit": "09:49",
+  "pnl": -500.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-27",
+  "bot": "IWM-VWAP",
+  "entry": "09:44",
+  "exit": "09:50",
+  "pnl": -100.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-27",
+  "bot": "IWM-VWAP",
+  "entry": "10:14",
+  "exit": "10:20",
+  "pnl": -130.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-27",
+  "bot": "IWM-RANGE",
+  "entry": "10:25",
+  "exit": "10:26",
+  "pnl": -70.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-27",
+  "bot": "QQQ-RANGE",
+  "entry": "10:12",
+  "exit": "10:26",
+  "pnl": -540.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-27",
+  "bot": "SPY-EMA50",
+  "entry": "10:25",
+  "exit": "10:34",
+  "pnl": 495.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-27",
+  "bot": "IWM-EMA50",
+  "entry": "10:10",
+  "exit": "10:37",
+  "pnl": 162.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-27",
+  "bot": "SPY-VWAP",
+  "entry": "10:32",
+  "exit": "10:47",
+  "pnl": 400.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-27",
+  "bot": "IWM-RANGE",
+  "entry": "10:37",
+  "exit": "10:48",
+  "pnl": 250.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-27",
+  "bot": "QQQ-RANGE",
+  "entry": "10:55",
+  "exit": "11:03",
+  "pnl": 560.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-28",
+  "bot": "IWM-VWAP",
+  "entry": "09:37",
+  "exit": "09:38",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-28",
+  "bot": "IWM-VWAP",
+  "entry": "09:43",
+  "exit": "09:47",
+  "pnl": -120.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-28",
+  "bot": "IWM-RANGE",
+  "entry": "09:55",
+  "exit": "10:02",
+  "pnl": -210.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-28",
+  "bot": "QQQ-VWAP",
+  "entry": "10:06",
+  "exit": "10:07",
+  "pnl": -450.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-28",
+  "bot": "SPY-VWAP",
+  "entry": "10:05",
+  "exit": "10:08",
+  "pnl": -240.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-28",
+  "bot": "SPY-VWAP",
+  "entry": "10:14",
+  "exit": "10:26",
+  "pnl": -160.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-28",
+  "bot": "IWM-VWAP",
+  "entry": "10:18",
+  "exit": "10:30",
+  "pnl": 190.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-28",
+  "bot": "SPY-RANGE",
+  "entry": "10:41",
+  "exit": "10:43",
+  "pnl": -160.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-28",
+  "bot": "IWM-EMA50",
+  "entry": "10:45",
+  "exit": "10:56",
+  "pnl": -80.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-28",
+  "bot": "SPY-RANGE",
+  "entry": "10:50",
+  "exit": "11:04",
+  "pnl": -250.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-28",
+  "bot": "QQQ-EMA50",
+  "entry": "10:55",
+  "exit": "11:05",
+  "pnl": -256.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "slope",
+  "day": "2026-10-28",
+  "bot": "SPY-VWAP",
+  "entry": "10:46",
+  "exit": "11:06",
+  "pnl": -270.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-14",
+  "bot": "SPY-RANGE",
+  "entry": "09:57",
+  "exit": "09:59",
+  "pnl": 420.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-14",
+  "bot": "QQQ-RANGE",
+  "entry": "09:59",
+  "exit": "10:07",
+  "pnl": -190.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-14",
+  "bot": "IWM-VWAP",
+  "entry": "09:54",
+  "exit": "10:44",
+  "pnl": -90.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-14",
+  "bot": "QQQ-RANGE",
+  "entry": "10:37",
+  "exit": "10:47",
+  "pnl": -370.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-14",
+  "bot": "QQQ-RANGE",
+  "entry": "10:50",
+  "exit": "10:59",
+  "pnl": -510.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-14",
+  "bot": "IWM-RANGE",
+  "entry": "10:52",
+  "exit": "11:06",
+  "pnl": 130.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-15",
+  "bot": "SPY-VWAP",
+  "entry": "09:36",
+  "exit": "09:37",
+  "pnl": -390.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-15",
+  "bot": "QQQ-VWAP",
+  "entry": "09:36",
+  "exit": "09:39",
+  "pnl": -810.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-15",
+  "bot": "IWM-VWAP",
+  "entry": "09:38",
+  "exit": "09:54",
+  "pnl": -200.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-15",
+  "bot": "QQQ-RANGE",
+  "entry": "09:54",
+  "exit": "10:01",
+  "pnl": -690.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-15",
+  "bot": "SPY-VWAP",
+  "entry": "09:54",
+  "exit": "10:01",
+  "pnl": -490.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-15",
+  "bot": "SPY-RANGE",
+  "entry": "09:54",
+  "exit": "10:01",
+  "pnl": -490.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-15",
+  "bot": "IWM-VWAP",
+  "entry": "10:01",
+  "exit": "10:06",
+  "pnl": 340.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-15",
+  "bot": "IWM-EMA50",
+  "entry": "10:00",
+  "exit": "10:06",
+  "pnl": 330.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-15",
+  "bot": "IWM-RANGE",
+  "entry": "10:02",
+  "exit": "10:10",
+  "pnl": 450.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-15",
+  "bot": "QQQ-RANGE",
+  "entry": "10:12",
+  "exit": "10:14",
+  "pnl": -730.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-15",
+  "bot": "SPY-RANGE",
+  "entry": "10:21",
+  "exit": "10:22",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-15",
+  "bot": "QQQ-RANGE",
+  "entry": "10:41",
+  "exit": "10:48",
+  "pnl": 740.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-15",
+  "bot": "SPY-RANGE",
+  "entry": "10:39",
+  "exit": "10:56",
+  "pnl": 250.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-16",
+  "bot": "IWM-VWAP",
+  "entry": "09:34",
+  "exit": "09:35",
+  "pnl": -140.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-16",
+  "bot": "QQQ-VWAP",
+  "entry": "09:35",
+  "exit": "09:38",
+  "pnl": 1170.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-16",
+  "bot": "IWM-VWAP",
+  "entry": "09:44",
+  "exit": "09:46",
+  "pnl": -90.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-16",
+  "bot": "IWM-RANGE",
+  "entry": "09:52",
+  "exit": "09:55",
+  "pnl": -210.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-16",
+  "bot": "SPY-VWAP",
+  "entry": "09:52",
+  "exit": "09:56",
+  "pnl": -360.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-16",
+  "bot": "QQQ-RANGE",
+  "entry": "10:11",
+  "exit": "10:13",
+  "pnl": -460.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-16",
+  "bot": "SPY-RANGE",
+  "entry": "10:12",
+  "exit": "10:18",
+  "pnl": -220.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-16",
+  "bot": "SPY-RANGE",
+  "entry": "10:28",
+  "exit": "10:33",
+  "pnl": -240.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-16",
+  "bot": "SPY-EMA50",
+  "entry": "10:30",
+  "exit": "10:38",
+  "pnl": -255.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-16",
+  "bot": "IWM-RANGE",
+  "entry": "10:26",
+  "exit": "10:43",
+  "pnl": 140.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-16",
+  "bot": "SPY-VWAP",
+  "entry": "10:39",
+  "exit": "10:54",
+  "pnl": -290.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-16",
+  "bot": "QQQ-RANGE",
+  "entry": "10:55",
+  "exit": "11:06",
+  "pnl": 1170.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-20",
+  "bot": "SPY-VWAP",
+  "entry": "09:33",
+  "exit": "09:37",
+  "pnl": -160.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-20",
+  "bot": "IWM-VWAP",
+  "entry": "09:37",
+  "exit": "09:40",
+  "pnl": 340.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-20",
+  "bot": "SPY-RANGE",
+  "entry": "09:54",
+  "exit": "10:00",
+  "pnl": 470.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-20",
+  "bot": "QQQ-RANGE",
+  "entry": "09:59",
+  "exit": "10:07",
+  "pnl": 1040.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "09:41",
+  "exit": "09:43",
+  "pnl": -190.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-21",
+  "bot": "QQQ-VWAP",
+  "entry": "09:49",
+  "exit": "09:54",
+  "pnl": -720.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-21",
+  "bot": "IWM-RANGE",
+  "entry": "10:05",
+  "exit": "10:13",
+  "pnl": -150.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "10:06",
+  "exit": "10:31",
+  "pnl": -470.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-21",
+  "bot": "SPY-RANGE",
+  "entry": "10:06",
+  "exit": "10:31",
+  "pnl": -470.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-21",
+  "bot": "QQQ-VWAP",
+  "entry": "10:28",
+  "exit": "10:39",
+  "pnl": -390.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "10:45",
+  "exit": "10:49",
+  "pnl": 190.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-21",
+  "bot": "IWM-VWAP",
+  "entry": "10:32",
+  "exit": "11:00",
+  "pnl": -180.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-21",
+  "bot": "QQQ-RANGE",
+  "entry": "10:50",
+  "exit": "11:12",
+  "pnl": 560.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-22",
+  "bot": "QQQ-RANGE",
+  "entry": "09:52",
+  "exit": "09:55",
+  "pnl": -510.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-22",
+  "bot": "QQQ-VWAP",
+  "entry": "09:42",
+  "exit": "09:58",
+  "pnl": -910.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-22",
+  "bot": "SPY-VWAP",
+  "entry": "09:43",
+  "exit": "09:58",
+  "pnl": -250.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-22",
+  "bot": "IWM-VWAP",
+  "entry": "10:16",
+  "exit": "10:17",
+  "pnl": -40.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-22",
+  "bot": "SPY-RANGE",
+  "entry": "10:16",
+  "exit": "10:18",
+  "pnl": -180.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-22",
+  "bot": "QQQ-VWAP",
+  "entry": "10:08",
+  "exit": "10:23",
+  "pnl": 920.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-22",
+  "bot": "SPY-VWAP",
+  "entry": "10:08",
+  "exit": "10:23",
+  "pnl": 570.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-22",
+  "bot": "IWM-EMA50",
+  "entry": "10:10",
+  "exit": "10:29",
+  "pnl": 315.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-22",
+  "bot": "QQQ-RANGE",
+  "entry": "10:16",
+  "exit": "10:29",
+  "pnl": 1480.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-23",
+  "bot": "QQQ-VWAP",
+  "entry": "09:35",
+  "exit": "09:42",
+  "pnl": -1070.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-23",
+  "bot": "SPY-VWAP",
+  "entry": "09:35",
+  "exit": "09:44",
+  "pnl": -690.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-23",
+  "bot": "IWM-VWAP",
+  "entry": "09:33",
+  "exit": "10:00",
+  "pnl": -400.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-23",
+  "bot": "IWM-RANGE",
+  "entry": "10:02",
+  "exit": "10:05",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:03",
+  "exit": "10:12",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-23",
+  "bot": "IWM-VWAP",
+  "entry": "10:09",
+  "exit": "10:13",
+  "pnl": 350.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-23",
+  "bot": "SPY-VWAP",
+  "entry": "10:13",
+  "exit": "10:19",
+  "pnl": 520.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-23",
+  "bot": "QQQ-VWAP",
+  "entry": "10:20",
+  "exit": "10:22",
+  "pnl": -400.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:19",
+  "exit": "10:22",
+  "pnl": -330.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-23",
+  "bot": "IWM-RANGE",
+  "entry": "10:13",
+  "exit": "10:28",
+  "pnl": 190.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-23",
+  "bot": "QQQ-VWAP",
+  "entry": "10:28",
+  "exit": "10:30",
+  "pnl": -580.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:27",
+  "exit": "10:30",
+  "pnl": -480.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-23",
+  "bot": "SPY-VWAP",
+  "entry": "10:40",
+  "exit": "10:45",
+  "pnl": 560.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-23",
+  "bot": "IWM-VWAP",
+  "entry": "10:42",
+  "exit": "10:46",
+  "pnl": 300.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:42",
+  "exit": "10:48",
+  "pnl": 480.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-23",
+  "bot": "IWM-RANGE",
+  "entry": "10:49",
+  "exit": "11:20",
+  "pnl": 160.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-23",
+  "bot": "QQQ-EMA50",
+  "entry": "10:40",
+  "exit": "13:16",
+  "pnl": -680.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-23",
+  "bot": "IWM-EMA50",
+  "entry": "10:50",
+  "exit": "15:55",
+  "pnl": 32.0,
+  "exit_reason": "TIME"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-26",
+  "bot": "QQQ-VWAP",
+  "entry": "09:34",
+  "exit": "09:39",
+  "pnl": 920.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-26",
+  "bot": "SPY-VWAP",
+  "entry": "09:35",
+  "exit": "09:39",
+  "pnl": 640.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-26",
+  "bot": "IWM-VWAP",
+  "entry": "09:38",
+  "exit": "09:44",
+  "pnl": -220.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-26",
+  "bot": "SPY-RANGE",
+  "entry": "09:56",
+  "exit": "09:57",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-26",
+  "bot": "IWM-RANGE",
+  "entry": "09:49",
+  "exit": "10:11",
+  "pnl": 430.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-26",
+  "bot": "SPY-RANGE",
+  "entry": "10:12",
+  "exit": "10:19",
+  "pnl": 650.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-26",
+  "bot": "QQQ-RANGE",
+  "entry": "10:19",
+  "exit": "10:31",
+  "pnl": -690.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-26",
+  "bot": "QQQ-RANGE",
+  "entry": "10:37",
+  "exit": "10:42",
+  "pnl": 810.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-27",
+  "bot": "QQQ-VWAP",
+  "entry": "09:33",
+  "exit": "09:38",
+  "pnl": 610.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-27",
+  "bot": "IWM-VWAP",
+  "entry": "09:40",
+  "exit": "09:42",
+  "pnl": -150.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-27",
+  "bot": "SPY-VWAP",
+  "entry": "09:38",
+  "exit": "09:49",
+  "pnl": -500.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-27",
+  "bot": "IWM-EMA50",
+  "entry": "10:30",
+  "exit": "10:46",
+  "pnl": 252.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-27",
+  "bot": "SPY-VWAP",
+  "entry": "10:32",
+  "exit": "10:47",
+  "pnl": 400.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-27",
+  "bot": "IWM-RANGE",
+  "entry": "10:37",
+  "exit": "10:48",
+  "pnl": 250.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-27",
+  "bot": "QQQ-RANGE",
+  "entry": "10:55",
+  "exit": "11:03",
+  "pnl": 560.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-28",
+  "bot": "IWM-RANGE",
+  "entry": "09:55",
+  "exit": "10:02",
+  "pnl": -210.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-28",
+  "bot": "QQQ-VWAP",
+  "entry": "10:06",
+  "exit": "10:07",
+  "pnl": -450.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-28",
+  "bot": "SPY-VWAP",
+  "entry": "10:14",
+  "exit": "10:26",
+  "pnl": -160.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-28",
+  "bot": "SPY-RANGE",
+  "entry": "10:41",
+  "exit": "10:43",
+  "pnl": -160.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-28",
+  "bot": "IWM-EMA50",
+  "entry": "10:45",
+  "exit": "10:56",
+  "pnl": -80.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-28",
+  "bot": "SPY-RANGE",
+  "entry": "10:50",
+  "exit": "11:04",
+  "pnl": -250.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "breadth_slope",
+  "day": "2026-10-28",
+  "bot": "QQQ-EMA50",
+  "entry": "10:55",
+  "exit": "11:05",
+  "pnl": -256.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-14",
+  "bot": "SPY-RANGE",
+  "entry": "09:57",
+  "exit": "09:59",
+  "pnl": 420.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-14",
+  "bot": "IWM-RANGE",
+  "entry": "10:00",
+  "exit": "10:02",
+  "pnl": -210.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-14",
+  "bot": "IWM-RANGE",
+  "entry": "10:04",
+  "exit": "10:07",
+  "pnl": -120.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-14",
+  "bot": "IWM-RANGE",
+  "entry": "10:12",
+  "exit": "10:32",
+  "pnl": -210.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-14",
+  "bot": "IWM-VWAP",
+  "entry": "09:54",
+  "exit": "10:44",
+  "pnl": -90.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-14",
+  "bot": "IWM-RANGE",
+  "entry": "10:52",
+  "exit": "11:06",
+  "pnl": 130.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-14",
+  "bot": "QQQ-RANGE",
+  "entry": "09:49",
+  "exit": null,
+  "pnl": null,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-15",
+  "bot": "SPY-VWAP",
+  "entry": "09:36",
+  "exit": "09:37",
+  "pnl": -390.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-15",
+  "bot": "QQQ-VWAP",
+  "entry": "09:36",
+  "exit": "09:39",
+  "pnl": -810.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-15",
+  "bot": "IWM-VWAP",
+  "entry": "09:38",
+  "exit": "09:46",
+  "pnl": -50.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-15",
+  "bot": "QQQ-VWAP",
+  "entry": "09:51",
+  "exit": "09:54",
+  "pnl": 990.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-15",
+  "bot": "QQQ-RANGE",
+  "entry": "09:54",
+  "exit": "09:59",
+  "pnl": 80.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-15",
+  "bot": "SPY-VWAP",
+  "entry": "09:54",
+  "exit": "09:59",
+  "pnl": -10.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-15",
+  "bot": "SPY-RANGE",
+  "entry": "09:54",
+  "exit": "09:59",
+  "pnl": -10.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-15",
+  "bot": "IWM-VWAP",
+  "entry": "10:01",
+  "exit": "10:06",
+  "pnl": 340.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-15",
+  "bot": "IWM-EMA50",
+  "entry": "10:00",
+  "exit": "10:06",
+  "pnl": 330.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-15",
+  "bot": "IWM-RANGE",
+  "entry": "10:02",
+  "exit": "10:10",
+  "pnl": 450.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-15",
+  "bot": "QQQ-RANGE",
+  "entry": "10:12",
+  "exit": "10:14",
+  "pnl": -730.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-15",
+  "bot": "SPY-RANGE",
+  "entry": "10:11",
+  "exit": "10:14",
+  "pnl": -340.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-15",
+  "bot": "SPY-RANGE",
+  "entry": "10:21",
+  "exit": "10:22",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-15",
+  "bot": "SPY-RANGE",
+  "entry": "10:27",
+  "exit": "10:43",
+  "pnl": 700.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-15",
+  "bot": "QQQ-RANGE",
+  "entry": "10:41",
+  "exit": "10:48",
+  "pnl": 740.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-15",
+  "bot": "SPY-EMA50",
+  "entry": "10:45",
+  "exit": "13:41",
+  "pnl": 404.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-16",
+  "bot": "IWM-VWAP",
+  "entry": "09:34",
+  "exit": "09:35",
+  "pnl": -140.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-16",
+  "bot": "QQQ-VWAP",
+  "entry": "09:35",
+  "exit": "09:38",
+  "pnl": 1170.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-16",
+  "bot": "IWM-VWAP",
+  "entry": "09:37",
+  "exit": "09:42",
+  "pnl": -80.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-16",
+  "bot": "IWM-VWAP",
+  "entry": "09:44",
+  "exit": "09:46",
+  "pnl": -90.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-16",
+  "bot": "IWM-RANGE",
+  "entry": "09:52",
+  "exit": "09:55",
+  "pnl": -210.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-16",
+  "bot": "QQQ-RANGE",
+  "entry": "09:52",
+  "exit": "09:55",
+  "pnl": -600.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-16",
+  "bot": "SPY-VWAP",
+  "entry": "09:52",
+  "exit": "09:56",
+  "pnl": -360.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-16",
+  "bot": "QQQ-RANGE",
+  "entry": "09:57",
+  "exit": "10:02",
+  "pnl": -740.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-16",
+  "bot": "IWM-VWAP",
+  "entry": "10:04",
+  "exit": "10:11",
+  "pnl": 250.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-16",
+  "bot": "IWM-RANGE",
+  "entry": "10:05",
+  "exit": "10:11",
+  "pnl": 270.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-16",
+  "bot": "SPY-VWAP",
+  "entry": "10:04",
+  "exit": "10:11",
+  "pnl": 300.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-16",
+  "bot": "QQQ-RANGE",
+  "entry": "10:07",
+  "exit": "10:13",
+  "pnl": -100.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-16",
+  "bot": "SPY-RANGE",
+  "entry": "10:12",
+  "exit": "10:18",
+  "pnl": -220.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-16",
+  "bot": "SPY-RANGE",
+  "entry": "10:28",
+  "exit": "10:33",
+  "pnl": -240.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-16",
+  "bot": "QQQ-RANGE",
+  "entry": "10:22",
+  "exit": "10:35",
+  "pnl": -520.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-16",
+  "bot": "SPY-EMA50",
+  "entry": "10:30",
+  "exit": "10:38",
+  "pnl": -255.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-16",
+  "bot": "IWM-RANGE",
+  "entry": "10:26",
+  "exit": "10:43",
+  "pnl": 140.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-16",
+  "bot": "SPY-VWAP",
+  "entry": "10:39",
+  "exit": "10:54",
+  "pnl": -290.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-16",
+  "bot": "QQQ-RANGE",
+  "entry": "10:55",
+  "exit": "11:06",
+  "pnl": 1170.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-16",
+  "bot": "IWM-EMA50",
+  "entry": "10:55",
+  "exit": "11:22",
+  "pnl": 174.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-20",
+  "bot": "SPY-VWAP",
+  "entry": "09:33",
+  "exit": "09:37",
+  "pnl": -160.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-20",
+  "bot": "IWM-VWAP",
+  "entry": "09:37",
+  "exit": "09:40",
+  "pnl": 340.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-20",
+  "bot": "QQQ-VWAP",
+  "entry": "09:40",
+  "exit": "09:42",
+  "pnl": 810.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-20",
+  "bot": "SPY-VWAP",
+  "entry": "09:42",
+  "exit": "09:46",
+  "pnl": -70.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-20",
+  "bot": "IWM-RANGE",
+  "entry": "09:46",
+  "exit": "09:51",
+  "pnl": 270.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-20",
+  "bot": "SPY-RANGE",
+  "entry": "09:54",
+  "exit": "10:00",
+  "pnl": 470.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-20",
+  "bot": "QQQ-RANGE",
+  "entry": "09:59",
+  "exit": "10:07",
+  "pnl": 1040.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-20",
+  "bot": "SPY-EMA50",
+  "entry": "10:00",
+  "exit": "10:19",
+  "pnl": 540.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-20",
+  "bot": "QQQ-EMA50",
+  "entry": "10:10",
+  "exit": "11:13",
+  "pnl": 16.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-21",
+  "bot": "IWM-VWAP",
+  "entry": "09:37",
+  "exit": "09:43",
+  "pnl": -120.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "09:41",
+  "exit": "09:43",
+  "pnl": -190.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "09:47",
+  "exit": "09:52",
+  "pnl": -90.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-21",
+  "bot": "QQQ-VWAP",
+  "entry": "09:49",
+  "exit": "09:54",
+  "pnl": -720.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-21",
+  "bot": "IWM-RANGE",
+  "entry": "09:52",
+  "exit": "09:55",
+  "pnl": -140.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "09:57",
+  "exit": "10:00",
+  "pnl": -320.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-21",
+  "bot": "IWM-VWAP",
+  "entry": "09:47",
+  "exit": "10:01",
+  "pnl": -210.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-21",
+  "bot": "QQQ-VWAP",
+  "entry": "09:58",
+  "exit": "10:05",
+  "pnl": 30.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-21",
+  "bot": "QQQ-RANGE",
+  "entry": "10:04",
+  "exit": "10:05",
+  "pnl": -460.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-21",
+  "bot": "IWM-RANGE",
+  "entry": "10:05",
+  "exit": "10:11",
+  "pnl": -60.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-21",
+  "bot": "IWM-RANGE",
+  "entry": "10:15",
+  "exit": "10:24",
+  "pnl": -150.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-21",
+  "bot": "SPY-RANGE",
+  "entry": "10:06",
+  "exit": "10:24",
+  "pnl": -200.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "10:06",
+  "exit": "10:31",
+  "pnl": -470.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-21",
+  "bot": "SPY-EMA50",
+  "entry": "10:10",
+  "exit": "10:31",
+  "pnl": -300.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-21",
+  "bot": "QQQ-VWAP",
+  "entry": "10:28",
+  "exit": "10:39",
+  "pnl": -390.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "10:45",
+  "exit": "10:49",
+  "pnl": 190.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-21",
+  "bot": "QQQ-RANGE",
+  "entry": "10:50",
+  "exit": "10:54",
+  "pnl": -40.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-21",
+  "bot": "IWM-VWAP",
+  "entry": "10:32",
+  "exit": "11:00",
+  "pnl": -180.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-21",
+  "bot": "QQQ-VWAP",
+  "entry": "10:44",
+  "exit": "11:08",
+  "pnl": 420.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-21",
+  "bot": "QQQ-RANGE",
+  "entry": "10:59",
+  "exit": "11:12",
+  "pnl": 430.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-22",
+  "bot": "QQQ-VWAP",
+  "entry": "09:42",
+  "exit": "09:50",
+  "pnl": -160.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-22",
+  "bot": "SPY-RANGE",
+  "entry": "09:49",
+  "exit": "09:50",
+  "pnl": -150.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-22",
+  "bot": "QQQ-RANGE",
+  "entry": "09:52",
+  "exit": "09:55",
+  "pnl": -510.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-22",
+  "bot": "SPY-RANGE",
+  "entry": "09:52",
+  "exit": "09:55",
+  "pnl": -250.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-22",
+  "bot": "SPY-VWAP",
+  "entry": "09:43",
+  "exit": "09:56",
+  "pnl": -100.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-22",
+  "bot": "IWM-RANGE",
+  "entry": "09:56",
+  "exit": "10:00",
+  "pnl": 340.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-22",
+  "bot": "IWM-EMA50",
+  "entry": "10:00",
+  "exit": "10:03",
+  "pnl": -42.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-22",
+  "bot": "IWM-VWAP",
+  "entry": "10:16",
+  "exit": "10:17",
+  "pnl": -40.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-22",
+  "bot": "SPY-RANGE",
+  "entry": "10:16",
+  "exit": "10:18",
+  "pnl": -180.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-22",
+  "bot": "QQQ-VWAP",
+  "entry": "10:08",
+  "exit": "10:23",
+  "pnl": 920.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-22",
+  "bot": "SPY-VWAP",
+  "entry": "10:08",
+  "exit": "10:23",
+  "pnl": 570.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-22",
+  "bot": "IWM-VWAP",
+  "entry": "10:21",
+  "exit": "10:27",
+  "pnl": 400.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-22",
+  "bot": "IWM-EMA50",
+  "entry": "10:10",
+  "exit": "10:29",
+  "pnl": 315.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-22",
+  "bot": "QQQ-RANGE",
+  "entry": "10:16",
+  "exit": "10:29",
+  "pnl": 1480.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-22",
+  "bot": "IWM-RANGE",
+  "entry": "10:36",
+  "exit": "10:41",
+  "pnl": -270.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-23",
+  "bot": "QQQ-VWAP",
+  "entry": "09:35",
+  "exit": "09:40",
+  "pnl": -400.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-23",
+  "bot": "IWM-VWAP",
+  "entry": "09:33",
+  "exit": "09:42",
+  "pnl": -100.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-23",
+  "bot": "SPY-VWAP",
+  "entry": "09:35",
+  "exit": "09:42",
+  "pnl": -510.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-23",
+  "bot": "IWM-VWAP",
+  "entry": "09:47",
+  "exit": "09:50",
+  "pnl": -210.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-23",
+  "bot": "QQQ-RANGE",
+  "entry": "09:53",
+  "exit": "10:01",
+  "pnl": 170.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-23",
+  "bot": "IWM-RANGE",
+  "entry": "10:02",
+  "exit": "10:05",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:03",
+  "exit": "10:12",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-23",
+  "bot": "IWM-VWAP",
+  "entry": "10:09",
+  "exit": "10:13",
+  "pnl": 350.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-23",
+  "bot": "SPY-VWAP",
+  "entry": "10:13",
+  "exit": "10:19",
+  "pnl": 520.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-23",
+  "bot": "QQQ-VWAP",
+  "entry": "10:20",
+  "exit": "10:22",
+  "pnl": -400.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:19",
+  "exit": "10:22",
+  "pnl": -330.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-23",
+  "bot": "IWM-RANGE",
+  "entry": "10:13",
+  "exit": "10:28",
+  "pnl": 190.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-23",
+  "bot": "QQQ-VWAP",
+  "entry": "10:28",
+  "exit": "10:30",
+  "pnl": -580.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:27",
+  "exit": "10:30",
+  "pnl": -480.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-23",
+  "bot": "SPY-VWAP",
+  "entry": "10:40",
+  "exit": "10:45",
+  "pnl": 560.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-23",
+  "bot": "IWM-VWAP",
+  "entry": "10:42",
+  "exit": "10:46",
+  "pnl": 300.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:42",
+  "exit": "10:48",
+  "pnl": 480.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-23",
+  "bot": "SPY-EMA50",
+  "entry": "10:50",
+  "exit": "11:03",
+  "pnl": -56.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-23",
+  "bot": "IWM-EMA50",
+  "entry": "10:50",
+  "exit": "11:10",
+  "pnl": -80.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-23",
+  "bot": "IWM-RANGE",
+  "entry": "10:49",
+  "exit": "11:20",
+  "pnl": 160.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-23",
+  "bot": "QQQ-EMA50",
+  "entry": "10:40",
+  "exit": "12:24",
+  "pnl": -250.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-26",
+  "bot": "QQQ-VWAP",
+  "entry": "09:34",
+  "exit": "09:39",
+  "pnl": 920.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-26",
+  "bot": "SPY-VWAP",
+  "entry": "09:35",
+  "exit": "09:39",
+  "pnl": 640.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-26",
+  "bot": "IWM-VWAP",
+  "entry": "09:38",
+  "exit": "09:42",
+  "pnl": -50.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-26",
+  "bot": "IWM-VWAP",
+  "entry": "09:47",
+  "exit": "09:49",
+  "pnl": 200.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-26",
+  "bot": "SPY-RANGE",
+  "entry": "09:56",
+  "exit": "09:57",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-26",
+  "bot": "IWM-RANGE",
+  "entry": "09:49",
+  "exit": "09:58",
+  "pnl": -70.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-26",
+  "bot": "SPY-RANGE",
+  "entry": "10:12",
+  "exit": "10:19",
+  "pnl": 650.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-26",
+  "bot": "QQQ-RANGE",
+  "entry": "10:19",
+  "exit": "10:25",
+  "pnl": -380.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-26",
+  "bot": "QQQ-RANGE",
+  "entry": "10:29",
+  "exit": "10:31",
+  "pnl": -380.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-26",
+  "bot": "QQQ-RANGE",
+  "entry": "10:37",
+  "exit": "10:42",
+  "pnl": 810.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-27",
+  "bot": "QQQ-VWAP",
+  "entry": "09:33",
+  "exit": "09:38",
+  "pnl": 610.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-27",
+  "bot": "IWM-VWAP",
+  "entry": "09:40",
+  "exit": "09:42",
+  "pnl": -150.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-27",
+  "bot": "SPY-VWAP",
+  "entry": "09:38",
+  "exit": "09:44",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-27",
+  "bot": "IWM-VWAP",
+  "entry": "09:44",
+  "exit": "09:50",
+  "pnl": -100.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-27",
+  "bot": "IWM-EMA50",
+  "entry": "10:00",
+  "exit": "10:07",
+  "pnl": -60.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-27",
+  "bot": "QQQ-RANGE",
+  "entry": "10:12",
+  "exit": "10:14",
+  "pnl": -120.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-27",
+  "bot": "IWM-VWAP",
+  "entry": "10:14",
+  "exit": "10:20",
+  "pnl": -130.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-27",
+  "bot": "IWM-RANGE",
+  "entry": "10:25",
+  "exit": "10:26",
+  "pnl": -70.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-27",
+  "bot": "SPY-EMA50",
+  "entry": "10:20",
+  "exit": "10:26",
+  "pnl": -128.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-27",
+  "bot": "IWM-EMA50",
+  "entry": "10:10",
+  "exit": "10:37",
+  "pnl": 162.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-27",
+  "bot": "SPY-VWAP",
+  "entry": "10:32",
+  "exit": "10:47",
+  "pnl": 400.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-27",
+  "bot": "IWM-RANGE",
+  "entry": "10:37",
+  "exit": "10:48",
+  "pnl": 250.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-27",
+  "bot": "SPY-RANGE",
+  "entry": "10:57",
+  "exit": "11:01",
+  "pnl": 460.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-27",
+  "bot": "QQQ-RANGE",
+  "entry": "10:55",
+  "exit": "11:03",
+  "pnl": 560.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-28",
+  "bot": "IWM-VWAP",
+  "entry": "09:37",
+  "exit": "09:38",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-28",
+  "bot": "IWM-VWAP",
+  "entry": "09:43",
+  "exit": "09:47",
+  "pnl": -120.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-28",
+  "bot": "SPY-RANGE",
+  "entry": "09:48",
+  "exit": "09:49",
+  "pnl": 170.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-28",
+  "bot": "IWM-RANGE",
+  "entry": "09:55",
+  "exit": "10:01",
+  "pnl": -180.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-28",
+  "bot": "QQQ-RANGE",
+  "entry": "10:01",
+  "exit": "10:05",
+  "pnl": -550.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-28",
+  "bot": "QQQ-VWAP",
+  "entry": "10:06",
+  "exit": "10:07",
+  "pnl": -450.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-28",
+  "bot": "SPY-VWAP",
+  "entry": "10:05",
+  "exit": "10:08",
+  "pnl": -240.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-28",
+  "bot": "SPY-VWAP",
+  "entry": "10:14",
+  "exit": "10:26",
+  "pnl": -160.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-28",
+  "bot": "IWM-VWAP",
+  "entry": "10:18",
+  "exit": "10:30",
+  "pnl": 190.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-28",
+  "bot": "SPY-RANGE",
+  "entry": "10:41",
+  "exit": "10:43",
+  "pnl": -160.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-28",
+  "bot": "SPY-VWAP",
+  "entry": "10:46",
+  "exit": "11:04",
+  "pnl": -150.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-28",
+  "bot": "SPY-RANGE",
+  "entry": "10:50",
+  "exit": "11:04",
+  "pnl": -250.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-28",
+  "bot": "QQQ-EMA50",
+  "entry": "10:55",
+  "exit": "11:05",
+  "pnl": -256.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-28",
+  "bot": "IWM-RANGE",
+  "entry": "10:55",
+  "exit": "11:09",
+  "pnl": 90.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.50",
+  "day": "2026-10-28",
+  "bot": "IWM-EMA50",
+  "entry": "10:35",
+  "exit": "11:21",
+  "pnl": -60.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-14",
+  "bot": "SPY-RANGE",
+  "entry": "09:57",
+  "exit": "09:59",
+  "pnl": 420.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-14",
+  "bot": "IWM-RANGE",
+  "entry": "10:00",
+  "exit": "10:02",
+  "pnl": -210.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-14",
+  "bot": "IWM-RANGE",
+  "entry": "10:04",
+  "exit": "10:07",
+  "pnl": -120.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-14",
+  "bot": "IWM-RANGE",
+  "entry": "10:12",
+  "exit": "10:32",
+  "pnl": -210.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-14",
+  "bot": "IWM-VWAP",
+  "entry": "09:54",
+  "exit": "10:44",
+  "pnl": -90.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-14",
+  "bot": "IWM-RANGE",
+  "entry": "10:52",
+  "exit": "11:06",
+  "pnl": 130.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-14",
+  "bot": "QQQ-RANGE",
+  "entry": "09:49",
+  "exit": null,
+  "pnl": null,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-15",
+  "bot": "SPY-VWAP",
+  "entry": "09:36",
+  "exit": "09:37",
+  "pnl": -390.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-15",
+  "bot": "QQQ-VWAP",
+  "entry": "09:36",
+  "exit": "09:39",
+  "pnl": -810.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-15",
+  "bot": "IWM-VWAP",
+  "entry": "09:38",
+  "exit": "09:46",
+  "pnl": -50.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-15",
+  "bot": "QQQ-VWAP",
+  "entry": "09:51",
+  "exit": "09:54",
+  "pnl": 990.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-15",
+  "bot": "SPY-VWAP",
+  "entry": "09:54",
+  "exit": "09:59",
+  "pnl": -10.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-15",
+  "bot": "SPY-RANGE",
+  "entry": "09:54",
+  "exit": "09:59",
+  "pnl": -10.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-15",
+  "bot": "QQQ-RANGE",
+  "entry": "09:54",
+  "exit": "10:01",
+  "pnl": -690.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-15",
+  "bot": "IWM-VWAP",
+  "entry": "10:01",
+  "exit": "10:06",
+  "pnl": 340.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-15",
+  "bot": "IWM-EMA50",
+  "entry": "10:00",
+  "exit": "10:06",
+  "pnl": 330.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-15",
+  "bot": "IWM-RANGE",
+  "entry": "10:02",
+  "exit": "10:10",
+  "pnl": 450.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-15",
+  "bot": "QQQ-RANGE",
+  "entry": "10:12",
+  "exit": "10:14",
+  "pnl": -730.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-15",
+  "bot": "SPY-RANGE",
+  "entry": "10:11",
+  "exit": "10:14",
+  "pnl": -340.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-15",
+  "bot": "SPY-RANGE",
+  "entry": "10:21",
+  "exit": "10:22",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-15",
+  "bot": "SPY-RANGE",
+  "entry": "10:27",
+  "exit": "10:43",
+  "pnl": 700.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-15",
+  "bot": "QQQ-RANGE",
+  "entry": "10:41",
+  "exit": "10:48",
+  "pnl": 740.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-15",
+  "bot": "SPY-EMA50",
+  "entry": "10:45",
+  "exit": "13:41",
+  "pnl": 404.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-16",
+  "bot": "IWM-VWAP",
+  "entry": "09:34",
+  "exit": "09:35",
+  "pnl": -140.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-16",
+  "bot": "QQQ-VWAP",
+  "entry": "09:35",
+  "exit": "09:38",
+  "pnl": 1170.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-16",
+  "bot": "IWM-VWAP",
+  "entry": "09:37",
+  "exit": "09:47",
+  "pnl": -110.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-16",
+  "bot": "IWM-RANGE",
+  "entry": "09:52",
+  "exit": "09:55",
+  "pnl": -210.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-16",
+  "bot": "QQQ-RANGE",
+  "entry": "09:52",
+  "exit": "09:55",
+  "pnl": -600.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-16",
+  "bot": "SPY-VWAP",
+  "entry": "09:52",
+  "exit": "09:56",
+  "pnl": -360.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-16",
+  "bot": "QQQ-RANGE",
+  "entry": "09:57",
+  "exit": "10:02",
+  "pnl": -740.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-16",
+  "bot": "IWM-VWAP",
+  "entry": "10:04",
+  "exit": "10:11",
+  "pnl": 250.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-16",
+  "bot": "IWM-RANGE",
+  "entry": "10:05",
+  "exit": "10:11",
+  "pnl": 270.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-16",
+  "bot": "SPY-VWAP",
+  "entry": "10:04",
+  "exit": "10:11",
+  "pnl": 300.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-16",
+  "bot": "QQQ-RANGE",
+  "entry": "10:07",
+  "exit": "10:13",
+  "pnl": -100.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-16",
+  "bot": "SPY-RANGE",
+  "entry": "10:12",
+  "exit": "10:18",
+  "pnl": -220.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-16",
+  "bot": "SPY-RANGE",
+  "entry": "10:28",
+  "exit": "10:33",
+  "pnl": -240.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-16",
+  "bot": "QQQ-RANGE",
+  "entry": "10:22",
+  "exit": "10:35",
+  "pnl": -520.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-16",
+  "bot": "SPY-EMA50",
+  "entry": "10:30",
+  "exit": "10:38",
+  "pnl": -255.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-16",
+  "bot": "IWM-RANGE",
+  "entry": "10:26",
+  "exit": "10:43",
+  "pnl": 140.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-16",
+  "bot": "SPY-VWAP",
+  "entry": "10:39",
+  "exit": "10:54",
+  "pnl": -290.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-16",
+  "bot": "QQQ-RANGE",
+  "entry": "10:55",
+  "exit": "11:06",
+  "pnl": 1170.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-16",
+  "bot": "IWM-EMA50",
+  "entry": "10:55",
+  "exit": "11:22",
+  "pnl": 174.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-20",
+  "bot": "SPY-VWAP",
+  "entry": "09:33",
+  "exit": "09:37",
+  "pnl": -160.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-20",
+  "bot": "IWM-VWAP",
+  "entry": "09:37",
+  "exit": "09:40",
+  "pnl": 340.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-20",
+  "bot": "QQQ-VWAP",
+  "entry": "09:40",
+  "exit": "09:42",
+  "pnl": 810.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-20",
+  "bot": "SPY-VWAP",
+  "entry": "09:42",
+  "exit": "09:46",
+  "pnl": -70.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-20",
+  "bot": "IWM-RANGE",
+  "entry": "09:46",
+  "exit": "09:51",
+  "pnl": 270.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-20",
+  "bot": "SPY-RANGE",
+  "entry": "09:54",
+  "exit": "10:00",
+  "pnl": 470.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-20",
+  "bot": "QQQ-RANGE",
+  "entry": "09:59",
+  "exit": "10:07",
+  "pnl": 1040.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-20",
+  "bot": "SPY-EMA50",
+  "entry": "10:00",
+  "exit": "10:19",
+  "pnl": 540.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-20",
+  "bot": "QQQ-EMA50",
+  "entry": "10:10",
+  "exit": "11:13",
+  "pnl": 16.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "09:41",
+  "exit": "09:43",
+  "pnl": -190.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-21",
+  "bot": "IWM-VWAP",
+  "entry": "09:37",
+  "exit": "09:44",
+  "pnl": -230.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-21",
+  "bot": "QQQ-VWAP",
+  "entry": "09:49",
+  "exit": "09:54",
+  "pnl": -720.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "09:47",
+  "exit": "09:54",
+  "pnl": -250.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-21",
+  "bot": "IWM-RANGE",
+  "entry": "09:52",
+  "exit": "09:55",
+  "pnl": -140.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-21",
+  "bot": "IWM-VWAP",
+  "entry": "09:47",
+  "exit": "09:58",
+  "pnl": -80.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "09:57",
+  "exit": "10:00",
+  "pnl": -320.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-21",
+  "bot": "QQQ-VWAP",
+  "entry": "09:58",
+  "exit": "10:05",
+  "pnl": 30.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-21",
+  "bot": "QQQ-RANGE",
+  "entry": "10:04",
+  "exit": "10:05",
+  "pnl": -460.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-21",
+  "bot": "IWM-RANGE",
+  "entry": "10:05",
+  "exit": "10:11",
+  "pnl": -60.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-21",
+  "bot": "IWM-RANGE",
+  "entry": "10:15",
+  "exit": "10:24",
+  "pnl": -150.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "10:06",
+  "exit": "10:24",
+  "pnl": -200.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-21",
+  "bot": "SPY-RANGE",
+  "entry": "10:06",
+  "exit": "10:24",
+  "pnl": -200.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-21",
+  "bot": "SPY-EMA50",
+  "entry": "10:10",
+  "exit": "10:31",
+  "pnl": -300.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-21",
+  "bot": "QQQ-VWAP",
+  "entry": "10:28",
+  "exit": "10:39",
+  "pnl": -390.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "10:45",
+  "exit": "10:49",
+  "pnl": 190.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-21",
+  "bot": "QQQ-RANGE",
+  "entry": "10:50",
+  "exit": "10:54",
+  "pnl": -40.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-21",
+  "bot": "IWM-VWAP",
+  "entry": "10:32",
+  "exit": "11:00",
+  "pnl": -180.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-21",
+  "bot": "QQQ-VWAP",
+  "entry": "10:44",
+  "exit": "11:08",
+  "pnl": 420.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-21",
+  "bot": "QQQ-RANGE",
+  "entry": "10:59",
+  "exit": "11:12",
+  "pnl": 430.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-22",
+  "bot": "QQQ-VWAP",
+  "entry": "09:42",
+  "exit": "09:50",
+  "pnl": -160.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-22",
+  "bot": "SPY-RANGE",
+  "entry": "09:49",
+  "exit": "09:50",
+  "pnl": -150.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-22",
+  "bot": "QQQ-RANGE",
+  "entry": "09:52",
+  "exit": "09:55",
+  "pnl": -510.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-22",
+  "bot": "SPY-RANGE",
+  "entry": "09:52",
+  "exit": "09:55",
+  "pnl": -250.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-22",
+  "bot": "SPY-VWAP",
+  "entry": "09:43",
+  "exit": "09:56",
+  "pnl": -100.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-22",
+  "bot": "IWM-RANGE",
+  "entry": "09:56",
+  "exit": "10:00",
+  "pnl": 340.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-22",
+  "bot": "IWM-EMA50",
+  "entry": "10:00",
+  "exit": "10:07",
+  "pnl": -174.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-22",
+  "bot": "IWM-VWAP",
+  "entry": "10:16",
+  "exit": "10:17",
+  "pnl": -40.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-22",
+  "bot": "SPY-RANGE",
+  "entry": "10:16",
+  "exit": "10:18",
+  "pnl": -180.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-22",
+  "bot": "QQQ-VWAP",
+  "entry": "10:08",
+  "exit": "10:23",
+  "pnl": 920.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-22",
+  "bot": "SPY-VWAP",
+  "entry": "10:08",
+  "exit": "10:23",
+  "pnl": 570.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-22",
+  "bot": "IWM-VWAP",
+  "entry": "10:21",
+  "exit": "10:27",
+  "pnl": 400.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-22",
+  "bot": "IWM-EMA50",
+  "entry": "10:10",
+  "exit": "10:29",
+  "pnl": 315.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-22",
+  "bot": "QQQ-RANGE",
+  "entry": "10:16",
+  "exit": "10:29",
+  "pnl": 1480.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-22",
+  "bot": "IWM-RANGE",
+  "entry": "10:36",
+  "exit": "10:41",
+  "pnl": -270.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-23",
+  "bot": "QQQ-VWAP",
+  "entry": "09:35",
+  "exit": "09:40",
+  "pnl": -400.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-23",
+  "bot": "IWM-VWAP",
+  "entry": "09:33",
+  "exit": "09:42",
+  "pnl": -100.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-23",
+  "bot": "SPY-VWAP",
+  "entry": "09:35",
+  "exit": "09:42",
+  "pnl": -510.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-23",
+  "bot": "IWM-VWAP",
+  "entry": "09:47",
+  "exit": "09:50",
+  "pnl": -210.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-23",
+  "bot": "IWM-RANGE",
+  "entry": "10:02",
+  "exit": "10:05",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:03",
+  "exit": "10:12",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-23",
+  "bot": "IWM-VWAP",
+  "entry": "10:09",
+  "exit": "10:13",
+  "pnl": 350.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-23",
+  "bot": "QQQ-RANGE",
+  "entry": "09:53",
+  "exit": "10:17",
+  "pnl": -530.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-23",
+  "bot": "SPY-VWAP",
+  "entry": "10:13",
+  "exit": "10:19",
+  "pnl": 520.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-23",
+  "bot": "QQQ-VWAP",
+  "entry": "10:20",
+  "exit": "10:22",
+  "pnl": -400.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:19",
+  "exit": "10:22",
+  "pnl": -330.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-23",
+  "bot": "IWM-RANGE",
+  "entry": "10:13",
+  "exit": "10:28",
+  "pnl": 190.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-23",
+  "bot": "QQQ-VWAP",
+  "entry": "10:28",
+  "exit": "10:30",
+  "pnl": -580.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:27",
+  "exit": "10:30",
+  "pnl": -480.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-23",
+  "bot": "SPY-VWAP",
+  "entry": "10:40",
+  "exit": "10:45",
+  "pnl": 560.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-23",
+  "bot": "IWM-VWAP",
+  "entry": "10:42",
+  "exit": "10:46",
+  "pnl": 300.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:42",
+  "exit": "10:48",
+  "pnl": 480.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-23",
+  "bot": "IWM-RANGE",
+  "entry": "10:49",
+  "exit": "11:20",
+  "pnl": 160.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-23",
+  "bot": "SPY-EMA50",
+  "entry": "10:50",
+  "exit": "11:43",
+  "pnl": -76.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-23",
+  "bot": "QQQ-EMA50",
+  "entry": "10:40",
+  "exit": "12:24",
+  "pnl": -250.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-23",
+  "bot": "IWM-EMA50",
+  "entry": "10:50",
+  "exit": "15:55",
+  "pnl": 32.0,
+  "exit_reason": "TIME"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-26",
+  "bot": "QQQ-VWAP",
+  "entry": "09:34",
+  "exit": "09:39",
+  "pnl": 920.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-26",
+  "bot": "SPY-VWAP",
+  "entry": "09:35",
+  "exit": "09:39",
+  "pnl": 640.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-26",
+  "bot": "IWM-VWAP",
+  "entry": "09:38",
+  "exit": "09:42",
+  "pnl": -50.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-26",
+  "bot": "IWM-VWAP",
+  "entry": "09:47",
+  "exit": "09:49",
+  "pnl": 200.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-26",
+  "bot": "SPY-RANGE",
+  "entry": "09:56",
+  "exit": "09:57",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-26",
+  "bot": "IWM-RANGE",
+  "entry": "09:49",
+  "exit": "09:58",
+  "pnl": -70.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-26",
+  "bot": "SPY-RANGE",
+  "entry": "10:12",
+  "exit": "10:19",
+  "pnl": 650.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-26",
+  "bot": "QQQ-RANGE",
+  "entry": "10:19",
+  "exit": "10:31",
+  "pnl": -690.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-26",
+  "bot": "QQQ-RANGE",
+  "entry": "10:37",
+  "exit": "10:42",
+  "pnl": 810.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-27",
+  "bot": "QQQ-VWAP",
+  "entry": "09:33",
+  "exit": "09:38",
+  "pnl": 610.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-27",
+  "bot": "IWM-VWAP",
+  "entry": "09:40",
+  "exit": "09:42",
+  "pnl": -150.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-27",
+  "bot": "SPY-VWAP",
+  "entry": "09:38",
+  "exit": "09:44",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-27",
+  "bot": "IWM-VWAP",
+  "entry": "09:44",
+  "exit": "09:50",
+  "pnl": -100.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-27",
+  "bot": "IWM-EMA50",
+  "entry": "10:00",
+  "exit": "10:07",
+  "pnl": -60.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-27",
+  "bot": "IWM-VWAP",
+  "entry": "10:14",
+  "exit": "10:20",
+  "pnl": -130.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-27",
+  "bot": "QQQ-RANGE",
+  "entry": "10:12",
+  "exit": "10:23",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-27",
+  "bot": "IWM-RANGE",
+  "entry": "10:25",
+  "exit": "10:26",
+  "pnl": -70.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-27",
+  "bot": "SPY-EMA50",
+  "entry": "10:20",
+  "exit": "10:26",
+  "pnl": -128.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-27",
+  "bot": "IWM-EMA50",
+  "entry": "10:10",
+  "exit": "10:37",
+  "pnl": 162.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-27",
+  "bot": "SPY-VWAP",
+  "entry": "10:32",
+  "exit": "10:47",
+  "pnl": 400.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-27",
+  "bot": "IWM-RANGE",
+  "entry": "10:37",
+  "exit": "10:48",
+  "pnl": 250.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-27",
+  "bot": "SPY-RANGE",
+  "entry": "10:57",
+  "exit": "11:01",
+  "pnl": 460.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-27",
+  "bot": "QQQ-RANGE",
+  "entry": "10:55",
+  "exit": "11:03",
+  "pnl": 560.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-28",
+  "bot": "IWM-VWAP",
+  "entry": "09:37",
+  "exit": "09:38",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-28",
+  "bot": "IWM-VWAP",
+  "entry": "09:43",
+  "exit": "09:47",
+  "pnl": -120.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-28",
+  "bot": "SPY-RANGE",
+  "entry": "09:48",
+  "exit": "09:49",
+  "pnl": 170.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-28",
+  "bot": "IWM-RANGE",
+  "entry": "09:55",
+  "exit": "10:01",
+  "pnl": -180.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-28",
+  "bot": "QQQ-RANGE",
+  "entry": "10:01",
+  "exit": "10:05",
+  "pnl": -550.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-28",
+  "bot": "QQQ-VWAP",
+  "entry": "10:06",
+  "exit": "10:07",
+  "pnl": -450.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-28",
+  "bot": "SPY-VWAP",
+  "entry": "10:05",
+  "exit": "10:08",
+  "pnl": -240.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-28",
+  "bot": "SPY-VWAP",
+  "entry": "10:14",
+  "exit": "10:26",
+  "pnl": -160.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-28",
+  "bot": "IWM-VWAP",
+  "entry": "10:18",
+  "exit": "10:30",
+  "pnl": 190.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-28",
+  "bot": "SPY-RANGE",
+  "entry": "10:41",
+  "exit": "10:43",
+  "pnl": -160.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-28",
+  "bot": "SPY-VWAP",
+  "entry": "10:46",
+  "exit": "11:04",
+  "pnl": -150.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-28",
+  "bot": "SPY-RANGE",
+  "entry": "10:50",
+  "exit": "11:04",
+  "pnl": -250.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-28",
+  "bot": "QQQ-EMA50",
+  "entry": "10:55",
+  "exit": "11:05",
+  "pnl": -256.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-28",
+  "bot": "IWM-RANGE",
+  "entry": "10:55",
+  "exit": "11:09",
+  "pnl": 90.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be0.75",
+  "day": "2026-10-28",
+  "bot": "IWM-EMA50",
+  "entry": "10:35",
+  "exit": "11:21",
+  "pnl": -60.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-14",
+  "bot": "SPY-RANGE",
+  "entry": "09:57",
+  "exit": "09:59",
+  "pnl": 420.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-14",
+  "bot": "IWM-RANGE",
+  "entry": "10:00",
+  "exit": "10:02",
+  "pnl": -210.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-14",
+  "bot": "IWM-RANGE",
+  "entry": "10:04",
+  "exit": "10:07",
+  "pnl": -120.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-14",
+  "bot": "IWM-RANGE",
+  "entry": "10:12",
+  "exit": "10:32",
+  "pnl": -210.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-14",
+  "bot": "IWM-VWAP",
+  "entry": "09:54",
+  "exit": "10:44",
+  "pnl": -90.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-14",
+  "bot": "IWM-RANGE",
+  "entry": "10:52",
+  "exit": "11:06",
+  "pnl": 130.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-14",
+  "bot": "QQQ-RANGE",
+  "entry": "09:49",
+  "exit": null,
+  "pnl": null,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-15",
+  "bot": "SPY-VWAP",
+  "entry": "09:36",
+  "exit": "09:37",
+  "pnl": -390.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-15",
+  "bot": "QQQ-VWAP",
+  "entry": "09:36",
+  "exit": "09:39",
+  "pnl": -810.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-15",
+  "bot": "IWM-VWAP",
+  "entry": "09:38",
+  "exit": "09:46",
+  "pnl": -50.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-15",
+  "bot": "QQQ-VWAP",
+  "entry": "09:51",
+  "exit": "09:54",
+  "pnl": 990.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-15",
+  "bot": "QQQ-RANGE",
+  "entry": "09:54",
+  "exit": "10:01",
+  "pnl": -690.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-15",
+  "bot": "SPY-VWAP",
+  "entry": "09:54",
+  "exit": "10:01",
+  "pnl": -490.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-15",
+  "bot": "SPY-RANGE",
+  "entry": "09:54",
+  "exit": "10:01",
+  "pnl": -490.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-15",
+  "bot": "IWM-VWAP",
+  "entry": "10:01",
+  "exit": "10:06",
+  "pnl": 340.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-15",
+  "bot": "IWM-EMA50",
+  "entry": "10:00",
+  "exit": "10:06",
+  "pnl": 330.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-15",
+  "bot": "IWM-RANGE",
+  "entry": "10:02",
+  "exit": "10:10",
+  "pnl": 450.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-15",
+  "bot": "QQQ-RANGE",
+  "entry": "10:12",
+  "exit": "10:14",
+  "pnl": -730.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-15",
+  "bot": "SPY-RANGE",
+  "entry": "10:11",
+  "exit": "10:14",
+  "pnl": -340.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-15",
+  "bot": "SPY-RANGE",
+  "entry": "10:21",
+  "exit": "10:22",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-15",
+  "bot": "SPY-RANGE",
+  "entry": "10:27",
+  "exit": "10:43",
+  "pnl": 700.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-15",
+  "bot": "QQQ-RANGE",
+  "entry": "10:41",
+  "exit": "10:48",
+  "pnl": 740.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-15",
+  "bot": "SPY-EMA50",
+  "entry": "10:45",
+  "exit": "13:41",
+  "pnl": 404.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-16",
+  "bot": "IWM-VWAP",
+  "entry": "09:34",
+  "exit": "09:35",
+  "pnl": -140.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-16",
+  "bot": "QQQ-VWAP",
+  "entry": "09:35",
+  "exit": "09:38",
+  "pnl": 1170.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-16",
+  "bot": "IWM-VWAP",
+  "entry": "09:37",
+  "exit": "09:47",
+  "pnl": -110.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-16",
+  "bot": "IWM-RANGE",
+  "entry": "09:52",
+  "exit": "09:55",
+  "pnl": -210.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-16",
+  "bot": "QQQ-RANGE",
+  "entry": "09:52",
+  "exit": "09:55",
+  "pnl": -600.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-16",
+  "bot": "SPY-VWAP",
+  "entry": "09:52",
+  "exit": "09:56",
+  "pnl": -360.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-16",
+  "bot": "QQQ-RANGE",
+  "entry": "09:57",
+  "exit": "10:02",
+  "pnl": -740.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-16",
+  "bot": "IWM-VWAP",
+  "entry": "10:04",
+  "exit": "10:11",
+  "pnl": 250.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-16",
+  "bot": "IWM-RANGE",
+  "entry": "10:05",
+  "exit": "10:11",
+  "pnl": 270.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-16",
+  "bot": "SPY-VWAP",
+  "entry": "10:04",
+  "exit": "10:11",
+  "pnl": 300.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-16",
+  "bot": "QQQ-RANGE",
+  "entry": "10:07",
+  "exit": "10:13",
+  "pnl": -100.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-16",
+  "bot": "SPY-RANGE",
+  "entry": "10:12",
+  "exit": "10:18",
+  "pnl": -220.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-16",
+  "bot": "SPY-RANGE",
+  "entry": "10:28",
+  "exit": "10:33",
+  "pnl": -240.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-16",
+  "bot": "QQQ-RANGE",
+  "entry": "10:22",
+  "exit": "10:35",
+  "pnl": -520.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-16",
+  "bot": "SPY-EMA50",
+  "entry": "10:30",
+  "exit": "10:38",
+  "pnl": -255.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-16",
+  "bot": "IWM-RANGE",
+  "entry": "10:26",
+  "exit": "10:43",
+  "pnl": 140.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-16",
+  "bot": "SPY-VWAP",
+  "entry": "10:39",
+  "exit": "10:54",
+  "pnl": -290.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-16",
+  "bot": "QQQ-RANGE",
+  "entry": "10:55",
+  "exit": "11:06",
+  "pnl": 1170.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-16",
+  "bot": "IWM-EMA50",
+  "entry": "10:55",
+  "exit": "11:22",
+  "pnl": 174.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-20",
+  "bot": "SPY-VWAP",
+  "entry": "09:33",
+  "exit": "09:37",
+  "pnl": -160.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-20",
+  "bot": "IWM-VWAP",
+  "entry": "09:37",
+  "exit": "09:40",
+  "pnl": 340.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-20",
+  "bot": "QQQ-VWAP",
+  "entry": "09:40",
+  "exit": "09:42",
+  "pnl": 810.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-20",
+  "bot": "SPY-VWAP",
+  "entry": "09:42",
+  "exit": "09:46",
+  "pnl": -70.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-20",
+  "bot": "IWM-RANGE",
+  "entry": "09:46",
+  "exit": "09:51",
+  "pnl": 270.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-20",
+  "bot": "SPY-RANGE",
+  "entry": "09:54",
+  "exit": "10:00",
+  "pnl": 470.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-20",
+  "bot": "QQQ-RANGE",
+  "entry": "09:59",
+  "exit": "10:07",
+  "pnl": 1040.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-20",
+  "bot": "SPY-EMA50",
+  "entry": "10:00",
+  "exit": "10:19",
+  "pnl": 540.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-20",
+  "bot": "QQQ-EMA50",
+  "entry": "10:10",
+  "exit": "11:13",
+  "pnl": 16.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "09:41",
+  "exit": "09:43",
+  "pnl": -190.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-21",
+  "bot": "IWM-VWAP",
+  "entry": "09:37",
+  "exit": "09:44",
+  "pnl": -230.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-21",
+  "bot": "QQQ-VWAP",
+  "entry": "09:49",
+  "exit": "09:54",
+  "pnl": -720.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "09:47",
+  "exit": "09:54",
+  "pnl": -250.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-21",
+  "bot": "IWM-RANGE",
+  "entry": "09:52",
+  "exit": "09:55",
+  "pnl": -140.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-21",
+  "bot": "IWM-VWAP",
+  "entry": "09:47",
+  "exit": "09:58",
+  "pnl": -80.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "09:57",
+  "exit": "10:00",
+  "pnl": -320.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-21",
+  "bot": "QQQ-VWAP",
+  "entry": "09:58",
+  "exit": "10:05",
+  "pnl": 30.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-21",
+  "bot": "QQQ-RANGE",
+  "entry": "10:04",
+  "exit": "10:05",
+  "pnl": -460.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-21",
+  "bot": "IWM-RANGE",
+  "entry": "10:05",
+  "exit": "10:11",
+  "pnl": -60.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-21",
+  "bot": "IWM-RANGE",
+  "entry": "10:15",
+  "exit": "10:24",
+  "pnl": -150.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "10:06",
+  "exit": "10:24",
+  "pnl": -200.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-21",
+  "bot": "SPY-RANGE",
+  "entry": "10:06",
+  "exit": "10:24",
+  "pnl": -200.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-21",
+  "bot": "SPY-EMA50",
+  "entry": "10:10",
+  "exit": "10:31",
+  "pnl": -300.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-21",
+  "bot": "QQQ-VWAP",
+  "entry": "10:28",
+  "exit": "10:39",
+  "pnl": -390.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "10:45",
+  "exit": "10:49",
+  "pnl": 190.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-21",
+  "bot": "QQQ-RANGE",
+  "entry": "10:50",
+  "exit": "10:54",
+  "pnl": -40.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-21",
+  "bot": "IWM-VWAP",
+  "entry": "10:32",
+  "exit": "11:00",
+  "pnl": -180.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-21",
+  "bot": "QQQ-VWAP",
+  "entry": "10:44",
+  "exit": "11:08",
+  "pnl": 420.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-21",
+  "bot": "QQQ-RANGE",
+  "entry": "10:59",
+  "exit": "11:12",
+  "pnl": 430.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-22",
+  "bot": "QQQ-VWAP",
+  "entry": "09:42",
+  "exit": "09:50",
+  "pnl": -160.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-22",
+  "bot": "SPY-RANGE",
+  "entry": "09:49",
+  "exit": "09:50",
+  "pnl": -150.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-22",
+  "bot": "QQQ-RANGE",
+  "entry": "09:52",
+  "exit": "09:55",
+  "pnl": -510.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-22",
+  "bot": "SPY-RANGE",
+  "entry": "09:52",
+  "exit": "09:55",
+  "pnl": -250.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-22",
+  "bot": "SPY-VWAP",
+  "entry": "09:43",
+  "exit": "09:56",
+  "pnl": -100.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-22",
+  "bot": "IWM-RANGE",
+  "entry": "09:56",
+  "exit": "10:00",
+  "pnl": 340.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-22",
+  "bot": "IWM-EMA50",
+  "entry": "10:00",
+  "exit": "10:07",
+  "pnl": -174.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-22",
+  "bot": "IWM-VWAP",
+  "entry": "10:16",
+  "exit": "10:17",
+  "pnl": -40.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-22",
+  "bot": "SPY-RANGE",
+  "entry": "10:16",
+  "exit": "10:18",
+  "pnl": -180.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-22",
+  "bot": "QQQ-VWAP",
+  "entry": "10:08",
+  "exit": "10:23",
+  "pnl": 920.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-22",
+  "bot": "SPY-VWAP",
+  "entry": "10:08",
+  "exit": "10:23",
+  "pnl": 570.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-22",
+  "bot": "IWM-VWAP",
+  "entry": "10:21",
+  "exit": "10:27",
+  "pnl": 400.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-22",
+  "bot": "IWM-EMA50",
+  "entry": "10:10",
+  "exit": "10:29",
+  "pnl": 315.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-22",
+  "bot": "QQQ-RANGE",
+  "entry": "10:16",
+  "exit": "10:29",
+  "pnl": 1480.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-22",
+  "bot": "IWM-RANGE",
+  "entry": "10:36",
+  "exit": "10:41",
+  "pnl": -270.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-23",
+  "bot": "IWM-VWAP",
+  "entry": "09:33",
+  "exit": "09:42",
+  "pnl": -100.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-23",
+  "bot": "QQQ-VWAP",
+  "entry": "09:35",
+  "exit": "09:42",
+  "pnl": -1070.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-23",
+  "bot": "SPY-VWAP",
+  "entry": "09:35",
+  "exit": "09:42",
+  "pnl": -510.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-23",
+  "bot": "IWM-VWAP",
+  "entry": "09:47",
+  "exit": "09:50",
+  "pnl": -210.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-23",
+  "bot": "IWM-RANGE",
+  "entry": "10:02",
+  "exit": "10:05",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:03",
+  "exit": "10:12",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-23",
+  "bot": "IWM-VWAP",
+  "entry": "10:09",
+  "exit": "10:13",
+  "pnl": 350.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-23",
+  "bot": "QQQ-RANGE",
+  "entry": "09:53",
+  "exit": "10:17",
+  "pnl": -530.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-23",
+  "bot": "SPY-VWAP",
+  "entry": "10:13",
+  "exit": "10:19",
+  "pnl": 520.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-23",
+  "bot": "QQQ-VWAP",
+  "entry": "10:20",
+  "exit": "10:22",
+  "pnl": -400.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:19",
+  "exit": "10:22",
+  "pnl": -330.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-23",
+  "bot": "IWM-RANGE",
+  "entry": "10:13",
+  "exit": "10:28",
+  "pnl": 190.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-23",
+  "bot": "QQQ-VWAP",
+  "entry": "10:28",
+  "exit": "10:30",
+  "pnl": -580.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:27",
+  "exit": "10:30",
+  "pnl": -480.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-23",
+  "bot": "SPY-VWAP",
+  "entry": "10:40",
+  "exit": "10:45",
+  "pnl": 560.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-23",
+  "bot": "IWM-VWAP",
+  "entry": "10:42",
+  "exit": "10:46",
+  "pnl": 300.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:42",
+  "exit": "10:48",
+  "pnl": 480.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-23",
+  "bot": "IWM-RANGE",
+  "entry": "10:49",
+  "exit": "11:20",
+  "pnl": 160.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-23",
+  "bot": "QQQ-EMA50",
+  "entry": "10:40",
+  "exit": "12:24",
+  "pnl": -250.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-23",
+  "bot": "SPY-EMA50",
+  "entry": "10:50",
+  "exit": "13:06",
+  "pnl": -316.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-23",
+  "bot": "IWM-EMA50",
+  "entry": "10:50",
+  "exit": "15:55",
+  "pnl": 32.0,
+  "exit_reason": "TIME"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-26",
+  "bot": "QQQ-VWAP",
+  "entry": "09:34",
+  "exit": "09:39",
+  "pnl": 920.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-26",
+  "bot": "SPY-VWAP",
+  "entry": "09:35",
+  "exit": "09:39",
+  "pnl": 640.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-26",
+  "bot": "IWM-VWAP",
+  "entry": "09:38",
+  "exit": "09:44",
+  "pnl": -220.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-26",
+  "bot": "IWM-VWAP",
+  "entry": "09:47",
+  "exit": "09:49",
+  "pnl": 200.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-26",
+  "bot": "SPY-RANGE",
+  "entry": "09:56",
+  "exit": "09:57",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-26",
+  "bot": "IWM-RANGE",
+  "entry": "09:49",
+  "exit": "09:58",
+  "pnl": -70.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-26",
+  "bot": "SPY-RANGE",
+  "entry": "10:12",
+  "exit": "10:19",
+  "pnl": 650.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-26",
+  "bot": "QQQ-RANGE",
+  "entry": "10:19",
+  "exit": "10:31",
+  "pnl": -690.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-26",
+  "bot": "QQQ-RANGE",
+  "entry": "10:37",
+  "exit": "10:42",
+  "pnl": 810.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-27",
+  "bot": "QQQ-VWAP",
+  "entry": "09:33",
+  "exit": "09:38",
+  "pnl": 610.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-27",
+  "bot": "IWM-VWAP",
+  "entry": "09:40",
+  "exit": "09:42",
+  "pnl": -150.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-27",
+  "bot": "SPY-VWAP",
+  "entry": "09:38",
+  "exit": "09:44",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-27",
+  "bot": "IWM-VWAP",
+  "entry": "09:44",
+  "exit": "09:50",
+  "pnl": -100.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-27",
+  "bot": "IWM-EMA50",
+  "entry": "10:00",
+  "exit": "10:07",
+  "pnl": -60.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-27",
+  "bot": "IWM-VWAP",
+  "entry": "10:14",
+  "exit": "10:20",
+  "pnl": -130.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-27",
+  "bot": "QQQ-RANGE",
+  "entry": "10:12",
+  "exit": "10:23",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-27",
+  "bot": "IWM-RANGE",
+  "entry": "10:25",
+  "exit": "10:26",
+  "pnl": -70.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-27",
+  "bot": "SPY-EMA50",
+  "entry": "10:20",
+  "exit": "10:26",
+  "pnl": -128.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-27",
+  "bot": "IWM-EMA50",
+  "entry": "10:10",
+  "exit": "10:37",
+  "pnl": 162.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-27",
+  "bot": "SPY-VWAP",
+  "entry": "10:32",
+  "exit": "10:47",
+  "pnl": 400.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-27",
+  "bot": "IWM-RANGE",
+  "entry": "10:37",
+  "exit": "10:48",
+  "pnl": 250.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-27",
+  "bot": "SPY-RANGE",
+  "entry": "10:57",
+  "exit": "11:01",
+  "pnl": 460.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-27",
+  "bot": "QQQ-RANGE",
+  "entry": "10:55",
+  "exit": "11:03",
+  "pnl": 560.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-28",
+  "bot": "IWM-VWAP",
+  "entry": "09:37",
+  "exit": "09:38",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-28",
+  "bot": "IWM-VWAP",
+  "entry": "09:43",
+  "exit": "09:47",
+  "pnl": -120.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-28",
+  "bot": "SPY-RANGE",
+  "entry": "09:48",
+  "exit": "09:49",
+  "pnl": 170.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-28",
+  "bot": "IWM-RANGE",
+  "entry": "09:55",
+  "exit": "10:02",
+  "pnl": -210.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-28",
+  "bot": "QQQ-RANGE",
+  "entry": "10:01",
+  "exit": "10:05",
+  "pnl": -550.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-28",
+  "bot": "QQQ-VWAP",
+  "entry": "10:06",
+  "exit": "10:07",
+  "pnl": -450.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-28",
+  "bot": "SPY-VWAP",
+  "entry": "10:05",
+  "exit": "10:08",
+  "pnl": -240.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-28",
+  "bot": "SPY-VWAP",
+  "entry": "10:14",
+  "exit": "10:26",
+  "pnl": -160.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-28",
+  "bot": "IWM-VWAP",
+  "entry": "10:18",
+  "exit": "10:30",
+  "pnl": 190.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-28",
+  "bot": "SPY-RANGE",
+  "entry": "10:41",
+  "exit": "10:43",
+  "pnl": -160.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-28",
+  "bot": "SPY-VWAP",
+  "entry": "10:46",
+  "exit": "11:04",
+  "pnl": -150.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-28",
+  "bot": "SPY-RANGE",
+  "entry": "10:50",
+  "exit": "11:04",
+  "pnl": -250.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-28",
+  "bot": "QQQ-EMA50",
+  "entry": "10:55",
+  "exit": "11:05",
+  "pnl": -256.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-28",
+  "bot": "IWM-RANGE",
+  "entry": "10:55",
+  "exit": "11:09",
+  "pnl": 90.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "be1.00",
+  "day": "2026-10-28",
+  "bot": "IWM-EMA50",
+  "entry": "10:35",
+  "exit": "11:21",
+  "pnl": -60.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-14",
+  "bot": "SPY-RANGE",
+  "entry": "09:57",
+  "exit": "09:59",
+  "pnl": 420.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-14",
+  "bot": "QQQ-RANGE",
+  "entry": "09:59",
+  "exit": "10:07",
+  "pnl": -190.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-14",
+  "bot": "QQQ-RANGE",
+  "entry": "10:37",
+  "exit": "10:41",
+  "pnl": -20.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-14",
+  "bot": "IWM-VWAP",
+  "entry": "09:54",
+  "exit": "10:44",
+  "pnl": -90.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-14",
+  "bot": "QQQ-RANGE",
+  "entry": "10:50",
+  "exit": "10:59",
+  "pnl": -510.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-14",
+  "bot": "IWM-RANGE",
+  "entry": "10:52",
+  "exit": "11:06",
+  "pnl": 130.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-15",
+  "bot": "SPY-VWAP",
+  "entry": "09:36",
+  "exit": "09:37",
+  "pnl": -390.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-15",
+  "bot": "QQQ-VWAP",
+  "entry": "09:36",
+  "exit": "09:39",
+  "pnl": -810.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-15",
+  "bot": "IWM-VWAP",
+  "entry": "09:38",
+  "exit": "09:46",
+  "pnl": -50.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-15",
+  "bot": "SPY-VWAP",
+  "entry": "09:54",
+  "exit": "09:59",
+  "pnl": -10.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-15",
+  "bot": "SPY-RANGE",
+  "entry": "09:54",
+  "exit": "09:59",
+  "pnl": -10.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-15",
+  "bot": "QQQ-RANGE",
+  "entry": "09:54",
+  "exit": "10:01",
+  "pnl": -690.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-15",
+  "bot": "IWM-VWAP",
+  "entry": "10:01",
+  "exit": "10:06",
+  "pnl": 340.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-15",
+  "bot": "IWM-EMA50",
+  "entry": "10:00",
+  "exit": "10:06",
+  "pnl": 330.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-15",
+  "bot": "IWM-RANGE",
+  "entry": "10:02",
+  "exit": "10:10",
+  "pnl": 450.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-15",
+  "bot": "QQQ-RANGE",
+  "entry": "10:12",
+  "exit": "10:14",
+  "pnl": -730.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-15",
+  "bot": "SPY-RANGE",
+  "entry": "10:21",
+  "exit": "10:22",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-15",
+  "bot": "QQQ-RANGE",
+  "entry": "10:41",
+  "exit": "10:48",
+  "pnl": 740.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-15",
+  "bot": "SPY-RANGE",
+  "entry": "10:39",
+  "exit": "10:56",
+  "pnl": 250.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-16",
+  "bot": "IWM-VWAP",
+  "entry": "09:34",
+  "exit": "09:35",
+  "pnl": -140.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-16",
+  "bot": "QQQ-VWAP",
+  "entry": "09:35",
+  "exit": "09:38",
+  "pnl": 1170.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-16",
+  "bot": "IWM-VWAP",
+  "entry": "09:44",
+  "exit": "09:46",
+  "pnl": -90.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-16",
+  "bot": "IWM-RANGE",
+  "entry": "09:52",
+  "exit": "09:55",
+  "pnl": -210.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-16",
+  "bot": "SPY-VWAP",
+  "entry": "09:52",
+  "exit": "09:56",
+  "pnl": -360.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-16",
+  "bot": "QQQ-RANGE",
+  "entry": "10:11",
+  "exit": "10:13",
+  "pnl": -460.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-16",
+  "bot": "SPY-RANGE",
+  "entry": "10:12",
+  "exit": "10:18",
+  "pnl": -220.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-16",
+  "bot": "SPY-RANGE",
+  "entry": "10:28",
+  "exit": "10:33",
+  "pnl": -240.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-16",
+  "bot": "SPY-EMA50",
+  "entry": "10:30",
+  "exit": "10:38",
+  "pnl": -255.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-16",
+  "bot": "IWM-RANGE",
+  "entry": "10:26",
+  "exit": "10:43",
+  "pnl": 140.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-16",
+  "bot": "SPY-VWAP",
+  "entry": "10:39",
+  "exit": "10:52",
+  "pnl": -30.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-16",
+  "bot": "QQQ-RANGE",
+  "entry": "10:55",
+  "exit": "11:06",
+  "pnl": 1170.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-20",
+  "bot": "SPY-VWAP",
+  "entry": "09:33",
+  "exit": "09:37",
+  "pnl": -160.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-20",
+  "bot": "IWM-VWAP",
+  "entry": "09:37",
+  "exit": "09:40",
+  "pnl": 340.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-20",
+  "bot": "SPY-RANGE",
+  "entry": "09:54",
+  "exit": "10:00",
+  "pnl": 470.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-20",
+  "bot": "QQQ-RANGE",
+  "entry": "09:59",
+  "exit": "10:07",
+  "pnl": 1040.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "09:41",
+  "exit": "09:43",
+  "pnl": -190.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-21",
+  "bot": "QQQ-VWAP",
+  "entry": "09:49",
+  "exit": "09:54",
+  "pnl": -720.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-21",
+  "bot": "IWM-RANGE",
+  "entry": "10:05",
+  "exit": "10:11",
+  "pnl": -60.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "10:06",
+  "exit": "10:24",
+  "pnl": -200.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-21",
+  "bot": "SPY-RANGE",
+  "entry": "10:06",
+  "exit": "10:24",
+  "pnl": -200.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-21",
+  "bot": "QQQ-VWAP",
+  "entry": "10:28",
+  "exit": "10:37",
+  "pnl": -220.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-21",
+  "bot": "SPY-VWAP",
+  "entry": "10:45",
+  "exit": "10:49",
+  "pnl": 190.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-21",
+  "bot": "QQQ-RANGE",
+  "entry": "10:50",
+  "exit": "10:54",
+  "pnl": -40.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-21",
+  "bot": "IWM-VWAP",
+  "entry": "10:32",
+  "exit": "10:57",
+  "pnl": -60.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-22",
+  "bot": "QQQ-VWAP",
+  "entry": "09:42",
+  "exit": "09:50",
+  "pnl": -160.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-22",
+  "bot": "QQQ-RANGE",
+  "entry": "09:52",
+  "exit": "09:55",
+  "pnl": -510.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-22",
+  "bot": "SPY-VWAP",
+  "entry": "09:43",
+  "exit": "09:56",
+  "pnl": -100.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-22",
+  "bot": "IWM-VWAP",
+  "entry": "10:16",
+  "exit": "10:17",
+  "pnl": -40.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-22",
+  "bot": "SPY-RANGE",
+  "entry": "10:16",
+  "exit": "10:18",
+  "pnl": -180.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-22",
+  "bot": "QQQ-VWAP",
+  "entry": "10:08",
+  "exit": "10:23",
+  "pnl": 920.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-22",
+  "bot": "SPY-VWAP",
+  "entry": "10:08",
+  "exit": "10:23",
+  "pnl": 570.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-22",
+  "bot": "IWM-EMA50",
+  "entry": "10:10",
+  "exit": "10:29",
+  "pnl": 315.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-22",
+  "bot": "QQQ-RANGE",
+  "entry": "10:16",
+  "exit": "10:29",
+  "pnl": 1480.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-23",
+  "bot": "QQQ-VWAP",
+  "entry": "09:35",
+  "exit": "09:40",
+  "pnl": -400.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-23",
+  "bot": "IWM-VWAP",
+  "entry": "09:33",
+  "exit": "09:42",
+  "pnl": -100.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-23",
+  "bot": "SPY-VWAP",
+  "entry": "09:35",
+  "exit": "09:42",
+  "pnl": -510.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-23",
+  "bot": "IWM-RANGE",
+  "entry": "10:02",
+  "exit": "10:05",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:03",
+  "exit": "10:12",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-23",
+  "bot": "IWM-VWAP",
+  "entry": "10:09",
+  "exit": "10:13",
+  "pnl": 350.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-23",
+  "bot": "SPY-VWAP",
+  "entry": "10:13",
+  "exit": "10:19",
+  "pnl": 520.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-23",
+  "bot": "QQQ-VWAP",
+  "entry": "10:20",
+  "exit": "10:22",
+  "pnl": -400.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:19",
+  "exit": "10:22",
+  "pnl": -330.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-23",
+  "bot": "IWM-RANGE",
+  "entry": "10:13",
+  "exit": "10:28",
+  "pnl": 190.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-23",
+  "bot": "QQQ-VWAP",
+  "entry": "10:28",
+  "exit": "10:30",
+  "pnl": -580.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:27",
+  "exit": "10:30",
+  "pnl": -480.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-23",
+  "bot": "SPY-VWAP",
+  "entry": "10:40",
+  "exit": "10:45",
+  "pnl": 560.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-23",
+  "bot": "IWM-VWAP",
+  "entry": "10:42",
+  "exit": "10:46",
+  "pnl": 300.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-23",
+  "bot": "SPY-RANGE",
+  "entry": "10:42",
+  "exit": "10:48",
+  "pnl": 480.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-23",
+  "bot": "IWM-RANGE",
+  "entry": "10:49",
+  "exit": "11:20",
+  "pnl": 160.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-23",
+  "bot": "QQQ-EMA50",
+  "entry": "10:40",
+  "exit": "12:24",
+  "pnl": -250.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-23",
+  "bot": "IWM-EMA50",
+  "entry": "10:50",
+  "exit": "15:55",
+  "pnl": 32.0,
+  "exit_reason": "TIME"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-26",
+  "bot": "QQQ-VWAP",
+  "entry": "09:34",
+  "exit": "09:39",
+  "pnl": 920.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-26",
+  "bot": "SPY-VWAP",
+  "entry": "09:35",
+  "exit": "09:39",
+  "pnl": 640.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-26",
+  "bot": "IWM-VWAP",
+  "entry": "09:38",
+  "exit": "09:42",
+  "pnl": -50.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-26",
+  "bot": "SPY-RANGE",
+  "entry": "09:56",
+  "exit": "09:57",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-26",
+  "bot": "IWM-RANGE",
+  "entry": "09:49",
+  "exit": "09:58",
+  "pnl": -70.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-26",
+  "bot": "SPY-RANGE",
+  "entry": "10:12",
+  "exit": "10:19",
+  "pnl": 650.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-26",
+  "bot": "QQQ-RANGE",
+  "entry": "10:19",
+  "exit": "10:31",
+  "pnl": -690.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-26",
+  "bot": "QQQ-RANGE",
+  "entry": "10:37",
+  "exit": "10:42",
+  "pnl": 810.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-27",
+  "bot": "QQQ-VWAP",
+  "entry": "09:33",
+  "exit": "09:38",
+  "pnl": 610.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-27",
+  "bot": "IWM-VWAP",
+  "entry": "09:40",
+  "exit": "09:42",
+  "pnl": -150.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-27",
+  "bot": "SPY-VWAP",
+  "entry": "09:38",
+  "exit": "09:44",
+  "pnl": -230.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-27",
+  "bot": "IWM-EMA50",
+  "entry": "10:30",
+  "exit": "10:46",
+  "pnl": 252.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-27",
+  "bot": "SPY-VWAP",
+  "entry": "10:32",
+  "exit": "10:47",
+  "pnl": 400.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-27",
+  "bot": "IWM-RANGE",
+  "entry": "10:37",
+  "exit": "10:48",
+  "pnl": 250.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-27",
+  "bot": "QQQ-RANGE",
+  "entry": "10:55",
+  "exit": "11:03",
+  "pnl": 560.0,
+  "exit_reason": "TARGET"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-28",
+  "bot": "IWM-RANGE",
+  "entry": "09:55",
+  "exit": "10:01",
+  "pnl": -180.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-28",
+  "bot": "QQQ-VWAP",
+  "entry": "10:06",
+  "exit": "10:07",
+  "pnl": -450.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-28",
+  "bot": "SPY-VWAP",
+  "entry": "10:14",
+  "exit": "10:26",
+  "pnl": -160.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-28",
+  "bot": "SPY-RANGE",
+  "entry": "10:41",
+  "exit": "10:43",
+  "pnl": -160.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-28",
+  "bot": "IWM-EMA50",
+  "entry": "10:45",
+  "exit": "10:56",
+  "pnl": -80.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-28",
+  "bot": "SPY-RANGE",
+  "entry": "10:50",
+  "exit": "11:04",
+  "pnl": -250.0,
+  "exit_reason": "STOP"
+ },
+ {
+  "variant": "all",
+  "day": "2026-10-28",
+  "bot": "QQQ-EMA50",
+  "entry": "10:55",
+  "exit": "11:05",
+  "pnl": -256.0,
+  "exit_reason": "STOP"
+ }
+]

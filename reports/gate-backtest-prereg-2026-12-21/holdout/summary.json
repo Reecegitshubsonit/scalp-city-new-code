@@ -1,0 +1,124 @@
+{
+ "root": "/home/ronaldsecret/scalp-city/data/webull",
+ "days": [
+  "2026-10-14",
+  "2026-10-15",
+  "2026-10-16",
+  "2026-10-19",
+  "2026-10-20",
+  "2026-10-21",
+  "2026-10-22",
+  "2026-10-23",
+  "2026-10-26",
+  "2026-10-27",
+  "2026-10-28"
+ ],
+ "n_days": 11,
+ "slope_cut": 0.368,
+ "variants": {
+  "baseline": {
+   "trades": 142,
+   "pnl": -3954.0,
+   "per_trade": -27.85,
+   "win_pct": 38.0,
+   "counts": {
+    "fired": 0,
+    "blocked_breadth": 0,
+    "blocked_slope": 0,
+    "be_armed": 0
+   },
+   "quotes_missing": 14
+  },
+  "breadth": {
+   "trades": 113,
+   "pnl": -2706.0,
+   "per_trade": -23.95,
+   "win_pct": 39.8,
+   "counts": {
+    "fired": 151,
+    "blocked_breadth": 56,
+    "blocked_slope": 0,
+    "be_armed": 0
+   },
+   "quotes_missing": 14
+  },
+  "slope": {
+   "trades": 121,
+   "pnl": -987.0,
+   "per_trade": -8.16,
+   "win_pct": 39.7,
+   "counts": {
+    "fired": 173,
+    "blocked_breadth": 0,
+    "blocked_slope": 36,
+    "be_armed": 0
+   },
+   "quotes_missing": 13
+  },
+  "breadth_slope": {
+   "trades": 93,
+   "pnl": -1382.0,
+   "per_trade": -14.86,
+   "win_pct": 39.8,
+   "counts": {
+    "fired": 121,
+    "blocked_breadth": 56,
+    "blocked_slope": 25,
+    "be_armed": 0
+   },
+   "quotes_missing": 12
+  },
+  "be0.50": {
+   "trades": 146,
+   "pnl": 3704.0,
+   "per_trade": 25.37,
+   "win_pct": 38.4,
+   "counts": {
+    "fired": 0,
+    "blocked_breadth": 0,
+    "blocked_slope": 0,
+    "be_armed": 64
+   },
+   "quotes_missing": 14
+  },
+  "be0.75": {
+   "trades": 144,
+   "pnl": 2344.0,
+   "per_trade": 16.28,
+   "win_pct": 38.2,
+   "counts": {
+    "fired": 0,
+    "blocked_breadth": 0,
+    "blocked_slope": 0,
+    "be_armed": 63
+   },
+   "quotes_missing": 14
+  },
+  "be1.00": {
+   "trades": 144,
+   "pnl": 274.0,
+   "per_trade": 1.9,
+   "win_pct": 38.2,
+   "counts": {
+    "fired": 0,
+    "blocked_breadth": 0,
+    "blocked_slope": 0,
+    "be_armed": 60
+   },
+   "quotes_missing": 14
+  },
+  "all": {
+   "trades": 93,
+   "pnl": 3108.0,
+   "per_trade": 33.42,
+   "win_pct": 37.6,
+   "counts": {
+    "fired": 121,
+    "blocked_breadth": 58,
+    "blocked_slope": 25,
+    "be_armed": 46
+   },
+   "quotes_missing": 12
+  }
+ }
+}

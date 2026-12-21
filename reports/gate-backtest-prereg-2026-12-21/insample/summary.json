@@ -1,0 +1,149 @@
+{
+ "root": "data/webull-ema5",
+ "days": [
+  "2026-10-29",
+  "2026-10-30",
+  "2026-11-02",
+  "2026-11-03",
+  "2026-11-04",
+  "2026-11-05",
+  "2026-11-06",
+  "2026-11-09",
+  "2026-11-10",
+  "2026-11-11",
+  "2026-11-12",
+  "2026-11-13",
+  "2026-11-16",
+  "2026-11-17",
+  "2026-11-18",
+  "2026-11-19",
+  "2026-11-20",
+  "2026-11-23",
+  "2026-11-24",
+  "2026-11-25",
+  "2026-11-30",
+  "2026-12-01",
+  "2026-12-02",
+  "2026-12-03",
+  "2026-12-04",
+  "2026-12-07",
+  "2026-12-08",
+  "2026-12-09",
+  "2026-12-10",
+  "2026-12-11",
+  "2026-12-14",
+  "2026-12-15",
+  "2026-12-16",
+  "2026-12-17",
+  "2026-12-18",
+  "2026-12-21"
+ ],
+ "n_days": 36,
+ "slope_cut": 0.368,
+ "variants": {
+  "baseline": {
+   "trades": 345,
+   "pnl": 11518.0,
+   "per_trade": 33.39,
+   "win_pct": 42.3,
+   "counts": {
+    "fired": 0,
+    "blocked_breadth": 0,
+    "blocked_slope": 0,
+    "be_armed": 0
+   },
+   "quotes_missing": 36
+  },
+  "breadth": {
+   "trades": 276,
+   "pnl": 16712.0,
+   "per_trade": 60.55,
+   "win_pct": 44.9,
+   "counts": {
+    "fired": 316,
+    "blocked_breadth": 97,
+    "blocked_slope": 0,
+    "be_armed": 0
+   },
+   "quotes_missing": 28
+  },
+  "slope": {
+   "trades": 253,
+   "pnl": 19613.0,
+   "per_trade": 77.52,
+   "win_pct": 45.8,
+   "counts": {
+    "fired": 288,
+    "blocked_breadth": 0,
+    "blocked_slope": 111,
+    "be_armed": 0
+   },
+   "quotes_missing": 31
+  },
+  "breadth_slope": {
+   "trades": 207,
+   "pnl": 23234.0,
+   "per_trade": 112.24,
+   "win_pct": 49.3,
+   "counts": {
+    "fired": 238,
+    "blocked_breadth": 103,
+    "blocked_slope": 76,
+    "be_armed": 0
+   },
+   "quotes_missing": 25
+  },
+  "be0.50": {
+   "trades": 369,
+   "pnl": 19970.0,
+   "per_trade": 54.12,
+   "win_pct": 39.8,
+   "counts": {
+    "fired": 0,
+    "blocked_breadth": 0,
+    "blocked_slope": 0,
+    "be_armed": 187
+   },
+   "quotes_missing": 37
+  },
+  "be0.75": {
+   "trades": 366,
+   "pnl": 18791.0,
+   "per_trade": 51.34,
+   "win_pct": 39.6,
+   "counts": {
+    "fired": 0,
+    "blocked_breadth": 0,
+    "blocked_slope": 0,
+    "be_armed": 183
+   },
+   "quotes_missing": 38
+  },
+  "be1.00": {
+   "trades": 360,
+   "pnl": 18253.0,
+   "per_trade": 50.7,
+   "win_pct": 41.1,
+   "counts": {
+    "fired": 0,
+    "blocked_breadth": 0,
+    "blocked_slope": 0,
+    "be_armed": 175
+   },
+   "quotes_missing": 37
+  },
+  "all": {
+   "trades": 218,
+   "pnl": 22634.0,
+   "per_trade": 103.83,
+   "win_pct": 44.0,
+   "counts": {
+    "fired": 245,
+    "blocked_breadth": 108,
+    "blocked_slope": 77,
+    "be_armed": 126
+   },
+   "quotes_missing": 24
+  }
+ }
+}
