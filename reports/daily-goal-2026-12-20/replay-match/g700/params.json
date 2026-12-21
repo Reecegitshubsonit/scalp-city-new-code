@@ -1,0 +1,77 @@
+{
+  "run_started": "2026-12-20T19:12:06.335148",
+  "argv": [
+    "backtest/replay_harness.py",
+    "--start",
+    "2026-11-11",
+    "--end",
+    "2026-12-18",
+    "--slippage",
+    "0.01",
+    "--fee",
+    "0.0",
+    "--set",
+    "daily_goal=700",
+    "--data-dir",
+    "backtest/data/match-v2",
+    "--out",
+    "/tmp/claude-1000/s/064692843506/scratchpad/onmatch/g700"
+  ],
+  "start": "2026-11-11",
+  "end": "2026-12-18",
+  "days": 26,
+  "slippage": 0.01,
+  "fee_per_contract_side": 0.0,
+  "latency_s": 0,
+  "offline": false,
+  "settings": {
+    "contracts": 10,
+    "daily_goal": 700.0,
+    "daily_loss": 800.0,
+    "cooldown_s": 120,
+    "loss_cap_exempt": [
+      "QQQ"
+    ],
+    "last_entry": "10:59:00",
+    "no_entry_from": "11:00:00",
+    "flat_by": "15:55:00",
+    "stale_idle_s": 120,
+    "stale_in_trade_s": 30,
+    "flatten_after_stale_s": 300,
+    "squeeze_atr": 0.15,
+    "stop_atr": 1.0,
+    "target_atr": 2.0,
+    "trail_enabled": true,
+    "trail_atr": 1.5,
+    "trail_arm_atr": 0.5,
+    "charge_range_atr": 1.0,
+    "forming_min_charge": 30.0,
+    "atr_period": 14,
+    "max_spread_pct": 0.15,
+    "cash_per_bot": 25000.0,
+    "risk_per_und_dollar": 0.75,
+    "ema50_fallback_contracts": 4,
+    "half_spread": {
+      "SPY": 0.005,
+      "QQQ": 0.01,
+      "IWM": 0.01
+    }
+  },
+  "underlying_files": {
+    "QQQ": "backtest/data/match-v2/QQQ_1m.json",
+    "SPY": "backtest/data/match-v2/SPY_1m.json",
+    "IWM": "backtest/data/match-v2/IWM_1m.json"
+  },
+  "short_days_repaired_from_alpaca": {},
+  "days_excluded_incomplete_data": [
+    "2026-11-27"
+  ],
+  "fill_model": "buy = option last close + half_spread + slippage; sell = close - half_spread - slippage; option close = last Alpaca 1m trade bar ended at fill time, max 5 min old",
+  "git": {
+    "commit": "0ac530a9104b5d3651123948fc3081e79aef6301",
+    "scalpcity_dirty_files": [
+      "scalpcity/recorder.py"
+    ],
+    "scalpcity_diff_sha256": "ce3e24f4045098a95a1b3ce6e80a6e2b48a22a15b0422ecc5203ca78267ed13f"
+  }
+}
