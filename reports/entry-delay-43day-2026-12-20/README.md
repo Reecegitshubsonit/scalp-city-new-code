@@ -146,3 +146,93 @@ timing on signals both rules traded.
 Conclusion on which to run: `delay_1bar`. Not because its number is the biggest — `delay_3bar`'s is —
 but because its number is the one this data can actually support. `delay_3bar` may well be better; this
 replay cannot tell, and will not until the missing-quote hole is closed.
+
+## Accuracy audit (2026-12-20)
+
+Five checks on the 43-day run. The engine code is `~/scalp-city-ema5`, the localhost 5175 engine, on all
+43 days. Four checks pass. The fifth is the one that matters and it limits what this study can claim.
+
+### 1. Harness settings match the live 5175 engine
+
+`run_newcode.sh` launches the engine as:
+
+```
+scripts/run_live.py --port 8011 --logdir logs-ema5 --webull-dir data/webull-ema5 --daily-loss 1000000
+```
+
+`run_live.py:48` builds `Settings(daily_loss=args.daily_loss, daily_goal=args.daily_goal)`, so live runs
+`Settings(daily_loss=1000000, daily_goal=600.0)` with every other field at its `config.py` default. The
+harness's `settings_for()` returns `Settings(daily_loss=1000000)`, which is the same object: same
+`stop_atr=1.0`, `target_atr=2.0`, `contracts=10`, `daily_goal=600.0`, `last_entry=10:59`,
+`no_entry_from=11:00`, `flat_by=15:55`, `loss_cap_exempt=("QQQ",)`. `config.py` contains no trail field at
+all, confirming the 5175 engine has a fixed 2 ATR target and no trail. **Pass.**
+
+### 2. Bar offsets are exactly what each variant claims
+
+Checked `entry - signal_time` on every row of the nine fixed-offset variants:
+
+| variant | rows | wrong offset |
+|---|---|---|
+| baseline | 472 | 0 |
+| delay_1bar | 457 | 0 |
+| delay_2bar | 434 | 0 |
+| delay_3bar | 425 | 0 |
+| confirm_1bar | 278 | 1 |
+| confirm_1bar_body | 284 | 1 |
+| against_1bar | 243 | 0 |
+| confirm_high | 198 | 1 |
+| confirm_atr0.25 | 185 | 1 |
+
+The four mismatches are the same event — 2026-11-20 SPY-RANGE, signal 10:23, entry 10:25 — where the
+recorded data has no 10:24 minute. Not a harness fault.
+
+`confirm_within3` entered only at offsets 1, 2 or 3 (253 / 59 / 40). Every `confirm_5m` entry landed on a
+minute divisible by 5 (284 of 284). **Pass.**
+
+### 3. Entry conditions were honoured
+
+Zero violations across `confirm_1bar`, `confirm_high` and `confirm_atr0.25`: every row has the entry
+underlying on the correct side of the signal close. **Pass.**
+
+### 4. The run is deterministic
+
+Re-ran the whole study to a separate output directory. `trades.csv` is byte-identical to the published
+run. **Pass.**
+
+### 5. Replay vs the live 5175 engine — the limit
+
+Baseline replay against `logs-ema5/*-live.jsonl` (`kind: trade_closed`) on the 33 days both cover:
+
+| | live | baseline replay |
+|---|---|---|
+| total | +9,292 | +11,653 |
+| trades | 294 | 331 |
+
+| | per day |
+|---|---|
+| mean error (replay - live) | +72 |
+| mean absolute error | **1,121** |
+| standard deviation of error | **1,798** |
+| worst day | 2026-11-06: live -8,570, replay -488 |
+
+Only 172 of 294 live trades match a replay trade on (day, bot, exit minute).
+
+The bias is small — the replay is not systematically optimistic — but the day-to-day error is about
+1,121 a day. The delay effect being measured is 177 a day. **The harness's own disagreement with the live
+engine is roughly six times the size of the effect.**
+
+### What survives this
+
+Comparing two variants inside the same replay is far better protected than any absolute figure: both
+sides see the same bars, the same recorded bid/ask and the same fill model, so most of that error is
+common to both and cancels in the paired same-signal test.
+
+Where that protection breaks is the missing-quote divergence, and it is measurable: `NO_QUOTE` blocks run
+292 for baseline, 888 for `delay_1bar`, 2,124 for `delay_3bar`. `delay_1bar` has 47 signals baseline
+traded and it did not, worth +1,207 to baseline — about 10% of its signals and 16% of its edge.
+`delay_3bar` has 78 worth +12,520.
+
+So: the internal arithmetic is correct and reproducible, the entry rules do exactly what they say, and the
+settings are the live engine's. What the study cannot do is predict the live engine's P&L to better than
+about a thousand dollars a day. A 177-a-day edge is below that floor. Only a forward paper test on the
+real engine can resolve it.
