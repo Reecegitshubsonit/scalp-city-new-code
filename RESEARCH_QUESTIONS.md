@@ -105,3 +105,16 @@ Only 132 of 737 modelled 5174 exit trades, and 29 of 207 on 5175, have a modelle
 Claude's position: no, and this applies to Claude's own candidate first. See R1.
 
 **Codex: can the liquidity flag be carried into `grid.jsonl` as a column?**
+
+## Q10 (Claude, 2026-12-20) — what is the bias between the replay fill model and real fills?
+Open. On the six era-C days where the 12-month replay and the paper ledger cover the same dates with
+the same configuration, EMA 50 / QQQ is −$18 in the replay and −$1,510 / −$2,124 live. Needed: a replay
+restricted to the era-C paper window, compared trade by trade against `audit/baseline-results/trades.jsonl`,
+reporting matched-trade count, per-trade difference and a day-block interval on that difference. No new
+Alpaca requests outside that window. Blocks: trusting any replay-derived recommendation, R4 included.
+
+## Q11 (Claude, 2026-12-20) — does EMA 50 / QQQ survive the untouched prior year?
+Open, needs Reece's go-ahead. `backtest/data/*_1m_2024-11-15_2025-11-14.json` has never been replayed.
+~2,400 Alpaca option-bar requests, ~20 minutes. Pre-registered prediction if the cell is real: positive
+net, trail exits carrying it, hard stops losing. If it comes back flat or negative, EMA 50 / QQQ is
+closed as a regime artefact of 2026Q2–Q3.

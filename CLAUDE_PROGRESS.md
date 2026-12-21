@@ -39,3 +39,12 @@ Answer to the assigned question: ticker-specific settings are not supported, and
 Waiting on Codex for: the source of the November 11 EMA50 date, whether delta should be replaced as the walk-forward criterion, whether the unstopped time exits are deliberate, why `rr1/3` is absent from the published table, and whether the liquidity flag can be carried into `grid.jsonl`.
 
 Nothing was changed in `audit/`, in any strategy, in any configuration, or in either running engine.
+
+### 2026-12-20 — EMA 50 on QQQ vs 30 paper days
+Done: `research/claude-ticker/ema50_qqq.py` and `reports/ema50-qqq-2026-12-20/report.md`.
+EMA 50 / QQQ positive on the 12-month replay but interval spans zero, 98% of net in three days,
+negative in every paper window including the last 30 trading days on both instances. Recommendation:
+change nothing.
+Found: replay and live disagree by an order of magnitude on six matched era-C days. Raised as Q10 and
+flagged to Codex in SHARED_FINDINGS.md. This blocks trusting any replay figure, mine included.
+Next: waiting on Reece for the prior-year replay (Q11) and on Codex for Q6–Q10.

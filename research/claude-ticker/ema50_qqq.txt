@@ -1,0 +1,91 @@
+=== 12-month option-priced replay (2025-11-17..2026-11-13) ===
+  EMA50/QQQ: n=111 days=76 net=$6,005 exp=$54.1/trade wr=45.0% pf=1.36 avgwin=$453 avgloss=$-273
+    dayblock 95% CI per trade: (-34.0, 151.3)  best 2026-07-27 $2,750  worst 2026-01-30 $-822  net w/o best $3,255  top3 share 98%
+    winning days 35/76  flips sign if drop best: no
+  EMA50/SPY: n=141 days=84 net=$-7,358 exp=$-52.2/trade wr=34.0% pf=0.59 avgwin=$223 avgloss=$-194
+    dayblock 95% CI per trade: (-95.5, -4.0)  best 2026-02-11 $1,284  worst 2026-01-30 $-1,114  net w/o best $-8,642  top3 share -42%
+    winning days 31/84  flips sign if drop best: no
+  EMA50/IWM: n=141 days=88 net=$-44 exp=$-0.3/trade wr=39.7% pf=1.00 avgwin=$171 avgloss=$-113
+    dayblock 95% CI per trade: (-29.4, 33.9)  best 2026-02-20 $763  worst 2025-11-21 $-614  net w/o best $-807  top3 share -4514%
+    winning days 40/88  flips sign if drop best: no
+
+  EMA50/QQQ exit reasons:
+    TRAIL_STOP     n=  81 net=$    18,736 exp=$   231.3
+    STOP           n=  30 net=$   -12,731 exp=$  -424.4
+
+  EMA50/QQQ by quarter:
+    2025Q4: n=16 days=11 net=$-2,494 exp=$-155.9/trade wr=25.0% pf=0.22 avgwin=$179 avgloss=$-268
+    dayblock 95% CI per trade: (-277.6, -39.6)  best 2025-12-08 $205  worst 2025-12-17 $-756  net w/o best $-2,699  top3 share -16%
+    winning days 2/11  flips sign if drop best: no
+    2026Q1: n=24 days=14 net=$87 exp=$3.6/trade wr=29.2% pf=1.02 avgwin=$669 avgloss=$-270
+    dayblock 95% CI per trade: (-150.7, 216.8)  best 2026-02-11 $1,636  worst 2026-01-30 $-822  net w/o best $-1,549  top3 share 3083%
+    winning days 5/14  flips sign if drop best: yes
+    2026Q2: n=30 days=23 net=$3,264 exp=$108.8/trade wr=63.3% pf=1.85 avgwin=$375 avgloss=$-350
+    dayblock 95% CI per trade: (-51.6, 291.0)  best 2026-05-19 $1,465  worst 2026-04-02 $-816  net w/o best $1,799  top3 share 104%
+    winning days 13/23  flips sign if drop best: no
+    2026Q3: n=32 days=20 net=$4,611 exp=$144.1/trade wr=46.9% pf=2.23 avgwin=$557 avgloss=$-220
+    dayblock 95% CI per trade: (-30.3, 372.4)  best 2026-07-27 $2,750  worst 2026-09-25 $-558  net w/o best $1,861  top3 share 106%
+    winning days 10/20  flips sign if drop best: no
+    2026Q4: n=9 days=8 net=$537 exp=$59.7/trade wr=55.6% pf=1.43 avgwin=$356 avgloss=$-310
+    dayblock 95% CI per trade: (-236.5, 291.0)  best 2026-10-20 $620  worst 2026-11-06 $-736  net w/o best $-83  top3 share 257%
+    winning days 5/8  flips sign if drop best: yes
+
+  EMA50/QQQ halves (chronological):
+    first half: n=55 days=36 net=$-1,230 exp=$-22.4/trade wr=34.5% pf=0.88 avgwin=$478 avgloss=$-286
+    dayblock 95% CI per trade: (-125.7, 102.6)  best 2026-02-11 $1,636  worst 2026-01-30 $-822  net w/o best $-2,866  top3 share -328%
+    winning days 12/36  flips sign if drop best: no
+    second half: n=56 days=40 net=$7,235 exp=$129.2/trade wr=55.4% pf=2.14 avgwin=$438 avgloss=$-253
+    dayblock 95% CI per trade: (3.1, 276.5)  best 2026-07-27 $2,750  worst 2026-06-08 $-776  net w/o best $4,485  top3 share 76%
+    winning days 23/40  flips sign if drop best: no
+
+=== Paper ledger ===
+  5174: 47 trading days 2026-10-09..2026-12-18
+  5175: 34 trading days 2026-10-29..2026-12-18
+  5174 EMA50/QQQ: n=94 days=27 net=$-4,250 exp=$-45.2/trade wr=38.3% pf=0.80 avgwin=$460 avgloss=$-359
+    dayblock 95% CI per trade: (-159.4, 58.0)  best 2026-10-29 $1,940  worst 2026-10-30 $-1,780  net w/o best $-6,190  top3 share -100%
+    winning days 12/27  flips sign if drop best: no
+  5174 EMA50/SPY: n=101 days=24 net=$-6,807 exp=$-67.4/trade wr=32.7% pf=0.62 avgwin=$333 avgloss=$-261
+    dayblock 95% CI per trade: (-145.7, -2.5)  best 2026-10-30 $780  worst 2026-11-05 $-1,840  net w/o best $-7,587  top3 share -33%
+    winning days 9/24  flips sign if drop best: no
+  5174 EMA50/IWM: n=165 days=27 net=$-4,606 exp=$-27.9/trade wr=37.6% pf=0.68 avgwin=$157 avgloss=$-139
+    dayblock 95% CI per trade: (-52.1, 1.6)  best 2026-10-12 $720  worst 2026-11-06 $-980  net w/o best $-5,326  top3 share -45%
+    winning days 9/27  flips sign if drop best: no
+  5175 EMA50/QQQ: n=13 days=11 net=$-673 exp=$-51.8/trade wr=38.5% pf=0.90 avgwin=$1,184 avgloss=$-824
+    dayblock 95% CI per trade: (-583.7, 550.3)  best 2026-12-10 $1,535  worst 2026-11-06 $-1,950  net w/o best $-2,208  top3 share -582%
+    winning days 5/11  flips sign if drop best: no
+  5175 EMA50/SPY: n=9 days=7 net=$-305 exp=$-33.9/trade wr=33.3% pf=0.91 avgwin=$1,034 avgloss=$-568
+    dayblock 95% CI per trade: (-467.6, 450.8)  best 2026-12-10 $1,108  worst 2026-11-06 $-1,140  net w/o best $-1,413  top3 share -701%
+    winning days 3/7  flips sign if drop best: no
+  5175 EMA50/IWM: n=11 days=7 net=$-550 exp=$-50.0/trade wr=36.4% pf=0.75 avgwin=$412 avgloss=$-314
+    dayblock 95% CI per trade: (-320.0, 195.5)  best 2026-12-01 $730  worst 2026-11-06 $-1,090  net w/o best $-1,280  top3 share -256%
+    winning days 3/7  flips sign if drop best: no
+
+=== Paper EMA50/QQQ last 30 trading days per instance ===
+  5174 EMA50/QQQ last30d: n=14 days=12 net=$-2,030 exp=$-145.0/trade wr=35.7% pf=0.58 avgwin=$555 avgloss=$-534
+    dayblock 95% CI per trade: (-484.2, 199.9)  best 2026-11-05 $1,200  worst 2026-11-06 $-1,260  net w/o best $-3,230  top3 share -112%
+    winning days 5/12  flips sign if drop best: no
+  5175 EMA50/QQQ last30d: n=12 days=10 net=$-93 exp=$-7.8/trade wr=41.7% pf=0.98 avgwin=$1,184 avgloss=$-859
+    dayblock 95% CI per trade: (-601.8, 599.3)  best 2026-12-10 $1,535  worst 2026-11-06 $-1,950  net w/o best $-1,628  top3 share -4210%
+    winning days 5/10  flips sign if drop best: no
+
+=== Paper EMA50/QQQ detail (5174) ===
+    {'id': '5174/2026-10-09/168', 'p': '5174 n=1
+    {'id': '5174/2026-10-09/337', 'p': '5174 n=1
+    {'id': '5174/2026-10-09/907', 'p': '5174 n=1
+    {'id': '5174/2026-10-09/1211', 'p': '517 n=1
+    {'id': '5174/2026-10-09/1584', 'p': '517 n=1
+    {'id': '5174/2026-10-09/1636', 'p': '517 n=1
+    {'id': '5174/2026-10-09/2146', 'p': '517 n=1
+    {'id': '5174/2026-10-09/2465', 'p': '517 n=1
+    {'id': '5174/2026-10-09/2522', 'p': '517 n=1
+    {'id': '5174/2026-10-09/2577', 'p': '517 n=1
+
+=== Replay vs paper on identical days, EMA50/QQQ ===
+Full overlap 2026-10-09..2026-11-13, 25 days: replay n=8 net=+785; paper 5174 n=85 net=-3,520.
+  Not comparable: paper days before 2026-11-06 ran eras A/B (one-minute EMA50, fixed 10 lots).
+Era C overlap only (2026-11-06..2026-11-13, 6 days), same config both sides:
+  replay      n=4 net=   -18
+  paper 5174  n=3 net=-1,510
+  paper 5175  n=4 net=-2,124
+Replay EMA50/QQQ qty values 4..8 -> risk-sized, so the replay is era C config, not era A.
+Replay trades on 76 of 248 days, max 3 per day.
