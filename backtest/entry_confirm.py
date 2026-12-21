@@ -191,7 +191,9 @@ class Patch:
 
 
 def settings_for(cfg: dict) -> Settings:
-    return Settings(daily_loss=DAILY_LOSS)
+    # ENTRY_CONFIRM_BARS exercises the real Settings.entry_confirm_bars path in scalpcity/bot.py, so the
+    # shipped flag can be checked against this harness's monkey-patched delay_Nbar variants.
+    return Settings(daily_loss=DAILY_LOSS, entry_confirm_bars=int(os.environ.get("ENTRY_CONFIRM_BARS", "0")))
 
 
 def run_variant(name, cfg, days, all_days, out):

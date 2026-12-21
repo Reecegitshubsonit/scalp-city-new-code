@@ -55,6 +55,7 @@ class Bot:
         self.exit_reason: str | None = None
         self.pending: str | None = None  # "entry" | "exit"
         self.cooldown_until: datetime | None = None
+        self._confirm_pending: tuple | None = None   # (side, bars left) while Settings.entry_confirm_bars holds an entry
         self.locked: str | None = None   # DAILY_GOAL | DAILY_LOSS
         self.pnl_day = 0.0
         self.trades = 0
@@ -95,6 +96,21 @@ class Bot:
 
     def _evaluate_flat(self, bar: Bar, now: datetime, ind: IndicatorSet, view) -> list:
         t = now.time()
+        pend = self._confirm_pending
+        if pend is not None:
+            side, left = pend[0], pend[1] - 1
+            if left > 0:
+                self._confirm_pending = (side, left)
+                self._set(State.IDLE, "AWAIT_CONFIRM", f"{side} signal held, {left} more bar(s) before entry")
+                return []
+            self._confirm_pending = None
+            if (not self.locked and not self.paused and not self.stale
+                    and t < self.s.no_entry_from
+                    and t <= (self.spec.last_entry or self.s.last_entry)
+                    and (self.cooldown_until is None or now >= self.cooldown_until)):
+                return self._fire(bar, ind, side, view)
+            self._set(State.IDLE, "CONFIRM_LAPSED", f"{side} signal dropped: entry window closed while waiting")
+            return []
         if self.locked:
             self._set(State.LOCKED, self.locked, f"locked for the day, day P&L {self.pnl_day:+.0f}")
         elif self.paused:
@@ -124,6 +140,11 @@ class Bot:
                 trend = "UNAVAILABLE" if e9 is None or e21 is None else ("CALL" if e9 > e21 else "PUT")
                 self._set(State.IDLE, "TREND_FILTER_SKIP",
                           f"trend-filter skip: {view.signal} trigger vs 9/21 {trend} (EMA9={e9}, EMA21={e21})")
+                return []
+            if self.s.entry_confirm_bars > 0:
+                self._confirm_pending = (side, self.s.entry_confirm_bars)
+                self._set(State.IDLE, "AWAIT_CONFIRM",
+                          f"{side} signal at {bar.close:.2f}; waiting {self.s.entry_confirm_bars} bar(s) before entry")
                 return []
             return self._fire(bar, ind, side, view)
         elif view.charge_pct is not None and view.charge_pct >= self.s.forming_min_charge:
