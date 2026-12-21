@@ -4,9 +4,10 @@
 Pairs the two engines' live event logs on (day, bot, signal minute) and reports what the one-bar wait did
 to the entry, then to the trade.
 
-Read the caveat before trusting the P&L column: 8011 places real Webull sandbox orders and 8012 models its
-fills from the live bid/ask, so a P&L difference mixes the entry rule with the fill model. The entry
-columns -- how often each engine entered at all, and at what underlying price -- do not have that problem.
+Both engines place real Webull sandbox orders, on separate paper accounts, so the entry rule is the only
+difference between them and the P&L comparison is apples to apples. The one thing to watch is the fill
+source: WebullPaperBroker falls back to ModeledBroker when the sandbox refuses an order, so a run with
+modeled fills on one side only is contaminated. This script counts them.
 
     ./backtest/compare_confirm.py [--days N]
 """
@@ -22,7 +23,7 @@ CONFIRM = os.path.expanduser("~/scalp-city-confirm/logs-confirm")
 
 def read(dirname):
     """day -> {"signals": [(minute, bot, text)], "entries": {(bot, minute)}, "closed": [(bot, minute, pnl)]}"""
-    out = defaultdict(lambda: {"signals": [], "entries": set(), "closed": []})
+    out = defaultdict(lambda: {"signals": [], "entries": set(), "closed": [], "sources": defaultdict(int)})
     for path in sorted(glob.glob(os.path.join(dirname, "*-live.jsonl"))):
         day = os.path.basename(path)[:10]
         for line in open(path):
@@ -31,6 +32,8 @@ def read(dirname):
             except ValueError:
                 continue
             minute, bot, kind = row.get("time", "")[11:16], row.get("bot"), row.get("kind")
+            if row.get("fill_source"):
+                out[day]["sources"][row["fill_source"]] += 1
             if kind == "trade_closed" and row.get("pnl") is not None:
                 out[day]["closed"].append((bot, minute, float(row["pnl"])))
             elif row.get("reason_code") == "SIGNAL":
@@ -64,7 +67,15 @@ def main():
     only_b = sum(len(base[d]["entries"] - conf[d]["entries"]) for d in days)
     only_c = sum(len(conf[d]["entries"] - base[d]["entries"]) for d in days)
     print(f"  8011 only: {only_b}    8012 only: {only_c}    (a one-bar shift puts most entries in 8012-only)")
-    print("\nP&L above mixes the entry rule with the fill model: 8011 places real sandbox orders, 8012 models fills.")
+    sb = defaultdict(int); sc = defaultdict(int)
+    for d in days:
+        for k, n in base[d]["sources"].items():
+            sb[k] += n
+        for k, n in conf[d]["sources"].items():
+            sc[k] += n
+    print(f"\nFill sources -- 8011: {dict(sb) or 'none recorded'}    8012: {dict(sc) or 'none recorded'}")
+    if sc.get("modeled") and not sb.get("modeled"):
+        print("  WARNING: the confirm engine filled from the model and 8011 did not. Check that DEA73GHB accepts orders.")
 
 
 if __name__ == "__main__":

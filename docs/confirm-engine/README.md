@@ -1,6 +1,6 @@
 # Scalp City CONFIRM engine (port 8012)
 
-A copy of the Scalp City new code (`~/scalp-city-ema5`) with one difference:
+A copy of the **Scalp City new code** — the localhost 5175 code, `~/scalp-city-ema5` — with one difference:
 
 ```python
 entry_confirm_bars: int = 1    # scalpcity/config.py
@@ -11,25 +11,31 @@ re-checks only the entry window — locked, paused, stale data, cooldown, `no_en
 does not re-check the trigger. This is the research harness's `delay_1bar`, measured in
 `~/scalp-city-ema5/reports/entry-delay-43day-2026-12-20`.
 
-## It places no orders
+Everything else is the 5175 code: the same bots, triggers, sizing, 1 ATR stop and 2 ATR fixed target.
 
-`run_confirm.sh` passes `--modeled`, so fills are modeled from the live bid/ask and nothing is sent to
-Webull. It therefore needs no paper account of its own and cannot interfere with:
+## Real sandbox orders, on its own account
 
-| engine | port | view | account | orders |
-|---|---|---|---|---|
-| Scalp City V2 | 8010 | 5174 | default | real sandbox |
-| Scalp City (new code) | 8011 | 5175 | DEA43J63 | real sandbox |
-| Scalp City CONFIRM | 8012 | — | DEA43J63 (read only) | **none, modeled** |
+| engine | repo | port | view | paper account | orders |
+|---|---|---|---|---|---|
+| Scalp City V2 | `~/scalp-city` | 8010 | 5174 | DEA33J5B (CASH) | real sandbox |
+| Scalp City (new code) | `~/scalp-city-ema5` | 8011 | 5175 | DEA43J63 (MARGIN) | real sandbox |
+| Scalp City CONFIRM | `~/scalp-city-confirm` | 8012 | none | **DEA73GHB (MARGIN)** | real sandbox |
 
-## Running it
+DEA73GHB is MARGIN, the same type as the 5175 engine's account, so buying power and settlement behave the
+same way. No two engines share an account.
+
+## It must start before the open, not mid-session
+
+Starting a third engine during market hours hit the sandbox's rate limit:
 
 ```
-systemctl --user status scalpcity-confirm.service
+webull.core.exception.exceptions.ServerException: HTTP Status: 429, Code: TOO_MANY_REQUESTS
 ```
 
-The timer starts it Mon-Fri at 07:14 America/Denver, after the other two engines. Logs are in
-`logs-confirm/`, recorded Webull data in `data/webull-confirm/`.
+The burst comes from `feed.startup`, which fetches history for all three tickers at once. The timer starts
+the service Mon-Fri at **07:14 America/Denver**, hours before the open, where that burst is harmless. Do not
+`systemctl --user restart scalpcity-confirm` while the market is open unless the 8011 engine is flat: the
+8011 engine takes 429s of its own under that load, and it is the one holding real positions.
 
 ## Reading the result
 
@@ -37,17 +43,18 @@ The timer starts it Mon-Fri at 07:14 America/Denver, after the other two engines
 ~/scalp-city-ema5/backtest/compare_confirm.py
 ```
 
-Pairs this engine's log against 8011's on (day, bot, minute).
+Both engines now place real orders, so the P&L comparison is apples to apples — the entry rule is the only
+difference between them.
 
-**The P&L column mixes two differences.** 8011 places real sandbox orders; 8012 models its fills. A P&L gap
-is the entry rule plus the fill model, not the entry rule alone. What the two logs compare cleanly is the
-entry itself: whether each engine entered at all, and the underlying price it entered at. That is also the
-thing the 43-day replay could not measure — it showed 888 `NO_QUOTE` blocks for `delay_1bar` against 292 for
-baseline, and 172 of 294 live trades matching a replay trade.
+One thing to watch: `WebullPaperBroker` is built with `fallback=ModeledBroker()`, so an order that the
+sandbox refuses is filled from the modeled bid/ask instead, and the fill is recorded with
+`source = "modeled"` rather than the broker's own source. `compare_confirm.py` counts fills by source. If
+the confirm engine shows modeled fills and 8011 does not, the comparison is contaminated and the account is
+probably unfunded or refusing orders.
 
 ## Why it exists
 
-The replay says the one-bar wait is worth about +177 a day. The replay's own disagreement with the live
-engine is about 1,121 a day. The backtest cannot resolve the effect; this engine is the instrument that can.
-Expect it to take a long time: at roughly 1,900 a day of day-to-day spread, separating a 180-a-day effect
-from zero needs hundreds of trading days.
+The 43-day replay says the one-bar wait is worth about +177 a day. The replay's own disagreement with the
+live engine is about 1,121 a day, so the backtest cannot resolve the effect; this engine can. Expect it to
+take a long time: at roughly 1,900 a day of day-to-day spread, separating a 180-a-day effect from zero needs
+hundreds of trading days. Read the entry columns long before the P&L column means anything.
