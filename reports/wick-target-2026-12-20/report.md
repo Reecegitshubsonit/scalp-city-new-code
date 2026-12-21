@@ -78,3 +78,78 @@ the table above is.
 - If intrabar ever goes live, both sides move together. `wick_tgt` alone is 13 up days against 19 down days — its
   positive mean comes from a handful of trades (26 better, 49 worse), which is the shape of a rule that is fitting
   noise.
+
+---
+
+## Added 2026-12-20: per-bot results, and the reversal case Reece described
+
+Paired against live on the same 335 trades (same signals, only the exit differs).
+
+| bot | trades | live $/trade | wick $/trade | diff | better | worse | t |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| QQQ-RANGE | 44 | +50 | +148 | **+98** | 15 | 8 | 0.96 |
+| QQQ-VWAP | 50 | +29 | +87 | +58 | 14 | 8 | 0.59 |
+| SPY-EMA50 | 11 | 0 | +51 | +51 | 6 | 1 | 2.35 |
+| SPY-VWAP | 54 | +25 | +69 | +44 | 16 | 10 | 0.80 |
+| IWM-EMA50 | 10 | -102 | -59 | +43 | 2 | 0 | 1.37 |
+| SPY-RANGE | 57 | -17 | +14 | +31 | 18 | 11 | 0.55 |
+| QQQ-EMA50 | 13 | -21 | -19 | +2 | 3 | 3 | 0.06 |
+| IWM-VWAP | 49 | +72 | +35 | -37 | 10 | 13 | -1.48 |
+| **IWM-RANGE** | 47 | +71 | +8 | **-63** | 8 | 13 | **-2.40** |
+| ALL | 335 | +29 | +51 | +23 | 92 | 67 | 0.92 |
+
+Seven of nine bots improve. The only cell whose t clears 2 in either direction is **IWM-RANGE, and it is
+negative**. With nine bots tested, one |t| of 2.4 is about what chance produces, so this is a flag for a
+per-ticker look, not a finding.
+
+### The case Reece described, counted
+
+Trades where the wick rule took profit and live did not:
+
+| | n | total | avg |
+|---|---:|---:|---:|
+| what live actually made on them | 14 | **-9,784** | -699 |
+| what the wick rule makes on them | 14 | +8,080 | +577 |
+| gain | | **+17,864** | |
+
+**All 14 of those trades ended as losers under the live rule.** The pattern is exactly as described: price
+touched take-profit, the candle closed back under it, the trade reversed and stopped out.
+
+But the mirror case exists and is slightly bigger:
+
+| | n | total | avg |
+|---|---:|---:|---:|
+| what live actually made on them | 21 | **+16,480** | +785 |
+| what the wick rule makes on them | 21 | -2,240 | -107 |
+| cost | | **-18,720** | |
+
+Those are trades where the wick dipped through the STOP, no candle closed past it, and the position recovered
+into a winner averaging +785. An intrabar stop kills all 21.
+
++17,864 against -18,720: the two cases very nearly cancel. The net edge of `wick_both` comes from the other
+300 trades, where both rules exit the same way at different prices, not from either headline group.
+
+This is why the pattern feels one-sided from the chart. A wick through take-profit that then reverses is
+memorable, because the trade ends red and the near-miss is visible. A wick through the stop that then recovers
+produces an ordinary green trade and is never noticed.
+
+### Can this be run live? Not as tested.
+
+1. The engine only ever sees finished 1-minute bars. `LiveFeed.poll` skips any bar whose end is less than
+   `lag` (2 s) old, so nothing mid-candle reaches `Bot._manage`. As written, the live engine cannot react to a
+   wick at all. It would have to poll far faster or move to a streaming feed.
+2. Even then it would be reading a forming bar's high from Webull's 1-minute endpoint, which is not the same as
+   a trade-by-trade touch.
+3. The way this is normally done in the real world is a **resting limit sell left with the broker**, which fills
+   without the engine watching. But the target here is a level on the UNDERLYING (`QQQ = 654.5847`) and an
+   options broker can only hold a resting order on the OPTION's premium. "Sell when QQQ touches 654.58" is not
+   an order that exists.
+4. So the implementable cousin is a premium target computed at entry from the 2 ATR distance and the quoted
+   delta, rested as a limit order. That is a **different rule** from the one tested here, and it drifts as delta
+   and theta move. It has not been tested. The nearest existing run, `reports/premium-exit-2026-12-20`, tests
+   +100% / -50% premium levels, which are far wider than 2 ATR, and those are heavily negative
+   (-289.8 per trade, t -2.30); it is not a proxy for this.
+
+**Conclusion unchanged: do not take this live.** The honest next step is to test the restable version — a
+delta-converted premium target at the 2 ATR distance — because that is the only form of this idea the engine and
+the broker can actually execute.
