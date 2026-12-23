@@ -1,5 +1,12 @@
 # Entry delay: the backtest is finished, and it cannot answer the question (2026-12-21)
 
+> **Superseded in part by `entry-delay-window-sweep-2026-12-22`.** This report compared two quote windows,
+> 60s and 150s, and concluded from the ranking change that all the variants sit inside the harness's
+> modeling noise. Two corrections: the window can be calibrated against the live engine and 60s is close to
+> the best value, so the two readings are not equals; and across five windows only `delay_3bar` is unstable
+> -- `delay_1bar` and `delay_2bar` stay positive at every one. The conclusion that nothing here is
+> statistically significant still stands.
+
 Engine: the Scalp City new code, `~/scalp-city-ema5`, the localhost 5175 code. 44 recorded days,
 2026-10-14 to 2026-12-18. Earlier passes: `entry-delay-ema5-2026-12-18` (33 days),
 `entry-delay-43day-2026-12-20` (43 days + accuracy audit), `entry-delay-snapped-2026-12-21`.
