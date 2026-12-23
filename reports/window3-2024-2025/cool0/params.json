@@ -1,0 +1,84 @@
+{
+  "run_started": "2026-12-22T20:08:44.770661",
+  "argv": [
+    "backtest/replay_harness.py",
+    "--start",
+    "2024-11-15",
+    "--end",
+    "2025-11-14",
+    "--slippage",
+    "0.01",
+    "--fee",
+    "0.0",
+    "--set",
+    "daily_loss=100000000",
+    "daily_goal=100000000",
+    "cooldown_s=0",
+    "--data-dir",
+    "reports/window3-2024-2025/data",
+    "--cache-dir",
+    "/home/ronaldsecret/scalp-city/data/cache",
+    "--out",
+    "reports/window3-2024-2025/cool0"
+  ],
+  "start": "2024-11-15",
+  "end": "2025-11-14",
+  "days": 247,
+  "slippage": 0.01,
+  "fee_per_contract_side": 0.0,
+  "latency_s": 0,
+  "offline": false,
+  "settings": {
+    "contracts": 10,
+    "daily_goal": 100000000.0,
+    "daily_loss": 100000000.0,
+    "cooldown_s": 0,
+    "loss_cap_exempt": [
+      "QQQ"
+    ],
+    "last_entry": "10:59:00",
+    "no_entry_from": "11:00:00",
+    "flat_by": "15:55:00",
+    "stale_idle_s": 120,
+    "stale_in_trade_s": 30,
+    "flatten_after_stale_s": 300,
+    "squeeze_atr": 0.15,
+    "stop_atr": 1.0,
+    "target_atr": 2.0,
+    "charge_range_atr": 1.0,
+    "forming_min_charge": 30.0,
+    "atr_period": 14,
+    "max_spread_pct": 0.15,
+    "cash_per_bot": 25000.0,
+    "risk_per_und_dollar": 0.75,
+    "ema50_fallback_contracts": 4,
+    "entry_confirm_bars": 0,
+    "half_spread": {
+      "SPY": 0.005,
+      "QQQ": 0.01,
+      "IWM": 0.01
+    }
+  },
+  "underlying_files": {
+    "QQQ": "reports/window3-2024-2025/data/QQQ_1m.json",
+    "SPY": "reports/window3-2024-2025/data/SPY_1m.json",
+    "IWM": "reports/window3-2024-2025/data/IWM_1m.json"
+  },
+  "short_days_repaired_from_alpaca": {},
+  "days_excluded_incomplete_data": [
+    "2024-11-29",
+    "2024-12-24",
+    "2025-07-03"
+  ],
+  "fill_model": "buy = option last close + half_spread + slippage; sell = close - half_spread - slippage; option close = last Alpaca 1m trade bar ended at fill time, max 5 min old",
+  "git": {
+    "commit": "a4365d242bcfca8ac52c2fecfe75bf7fbe8478b9",
+    "scalpcity_dirty_files": [
+      "scalpcity/bot.py",
+      "scalpcity/engine.py",
+      "scalpcity/live.py",
+      "scalpcity/server.py"
+    ],
+    "scalpcity_diff_sha256": "17bdc5b5e85ceaeb3bd5e991574768bab1a86283fd30911e4a77ca3ae044eac0"
+  }
+}

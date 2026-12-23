@@ -1,0 +1,262 @@
+{
+  "total": {
+    "trades": 2983,
+    "net_pnl": -93932.0,
+    "gross_pnl_before_fees": -93932.0,
+    "fees": 0.0,
+    "win_rate": 0.3788,
+    "avg_pnl": -31.49,
+    "avg_win": 448.33,
+    "avg_loss": -324.1,
+    "profit_factor": 0.844,
+    "max_drawdown_daily": -102687.0,
+    "days_traded": 247,
+    "positive_days": 108,
+    "by_exit_reason": {
+      "TARGET": {
+        "trades": 1130,
+        "pnl": 499167.0
+      },
+      "TIME": {
+        "trades": 2,
+        "pnl": -354.0
+      },
+      "STOP": {
+        "trades": 1851,
+        "pnl": -592745.0
+      }
+    }
+  },
+  "unclosed_trades": 0,
+  "by_bot": {
+    "IWM-EMA50": {
+      "trades": 113,
+      "net_pnl": -5974.0,
+      "gross_pnl_before_fees": -5974.0,
+      "fees": 0.0,
+      "win_rate": 0.3009,
+      "avg_pnl": -52.87,
+      "avg_win": 216.85,
+      "avg_loss": -168.95,
+      "profit_factor": 0.552,
+      "max_drawdown_daily": -7293.0,
+      "days_traded": 247,
+      "positive_days": 33,
+      "by_exit_reason": {
+        "STOP": {
+          "trades": 78,
+          "pnl": -13237.0
+        },
+        "TARGET": {
+          "trades": 34,
+          "pnl": 7373.0
+        },
+        "TIME": {
+          "trades": 1,
+          "pnl": -110.0
+        }
+      }
+    },
+    "IWM-RANGE": {
+      "trades": 388,
+      "net_pnl": -5320.0,
+      "gross_pnl_before_fees": -5320.0,
+      "fees": 0.0,
+      "win_rate": 0.4072,
+      "avg_pnl": -13.71,
+      "avg_win": 250.7,
+      "avg_loss": -195.35,
+      "profit_factor": 0.882,
+      "max_drawdown_daily": -7900.0,
+      "days_traded": 247,
+      "positive_days": 111,
+      "by_exit_reason": {
+        "TARGET": {
+          "trades": 159,
+          "pnl": 39610.0
+        },
+        "STOP": {
+          "trades": 229,
+          "pnl": -44930.0
+        }
+      }
+    },
+    "IWM-VWAP": {
+      "trades": 492,
+      "net_pnl": -19380.0,
+      "gross_pnl_before_fees": -19380.0,
+      "fees": 0.0,
+      "win_rate": 0.3699,
+      "avg_pnl": -39.39,
+      "avg_win": 248.13,
+      "avg_loss": -208.19,
+      "profit_factor": 0.7,
+      "max_drawdown_daily": -20040.0,
+      "days_traded": 247,
+      "positive_days": 86,
+      "by_exit_reason": {
+        "TARGET": {
+          "trades": 181,
+          "pnl": 45080.0
+        },
+        "STOP": {
+          "trades": 311,
+          "pnl": -64460.0
+        }
+      }
+    },
+    "QQQ-EMA50": {
+      "trades": 116,
+      "net_pnl": -16932.0,
+      "gross_pnl_before_fees": -16932.0,
+      "fees": 0.0,
+      "win_rate": 0.2759,
+      "avg_pnl": -145.97,
+      "avg_win": 481.75,
+      "avg_loss": -385.1,
+      "profit_factor": 0.477,
+      "max_drawdown_daily": -18994.0,
+      "days_traded": 247,
+      "positive_days": 31,
+      "by_exit_reason": {
+        "TARGET": {
+          "trades": 32,
+          "pnl": 15416.0
+        },
+        "STOP": {
+          "trades": 83,
+          "pnl": -32104.0
+        },
+        "TIME": {
+          "trades": 1,
+          "pnl": -244.0
+        }
+      }
+    },
+    "QQQ-RANGE": {
+      "trades": 390,
+      "net_pnl": -10930.0,
+      "gross_pnl_before_fees": -10930.0,
+      "fees": 0.0,
+      "win_rate": 0.4051,
+      "avg_pnl": -28.03,
+      "avg_win": 551.9,
+      "avg_loss": -422.97,
+      "profit_factor": 0.889,
+      "max_drawdown_daily": -17850.0,
+      "days_traded": 247,
+      "positive_days": 122,
+      "by_exit_reason": {
+        "STOP": {
+          "trades": 232,
+          "pnl": -98130.0
+        },
+        "TARGET": {
+          "trades": 158,
+          "pnl": 87200.0
+        }
+      }
+    },
+    "QQQ-VWAP": {
+      "trades": 471,
+      "net_pnl": -6960.0,
+      "gross_pnl_before_fees": -6960.0,
+      "fees": 0.0,
+      "win_rate": 0.3928,
+      "avg_pnl": -14.78,
+      "avg_win": 637.35,
+      "avg_loss": -436.61,
+      "profit_factor": 0.944,
+      "max_drawdown_daily": -15000.0,
+      "days_traded": 247,
+      "positive_days": 115,
+      "by_exit_reason": {
+        "STOP": {
+          "trades": 286,
+          "pnl": -117500.0
+        },
+        "TARGET": {
+          "trades": 185,
+          "pnl": 110540.0
+        }
+      }
+    },
+    "SPY-EMA50": {
+      "trades": 116,
+      "net_pnl": -10646.0,
+      "gross_pnl_before_fees": -10646.0,
+      "fees": 0.0,
+      "win_rate": 0.3534,
+      "avg_pnl": -91.78,
+      "avg_win": 398.0,
+      "avg_loss": -359.52,
+      "profit_factor": 0.605,
+      "max_drawdown_daily": -14032.0,
+      "days_traded": 247,
+      "positive_days": 36,
+      "by_exit_reason": {
+        "STOP": {
+          "trades": 75,
+          "pnl": -26964.0
+        },
+        "TARGET": {
+          "trades": 41,
+          "pnl": 16318.0
+        }
+      }
+    },
+    "SPY-RANGE": {
+      "trades": 422,
+      "net_pnl": -11720.0,
+      "gross_pnl_before_fees": -11720.0,
+      "fees": 0.0,
+      "win_rate": 0.3886,
+      "avg_pnl": -27.77,
+      "avg_win": 468.84,
+      "avg_loss": -343.45,
+      "profit_factor": 0.868,
+      "max_drawdown_daily": -17180.0,
+      "days_traded": 247,
+      "positive_days": 124,
+      "by_exit_reason": {
+        "TARGET": {
+          "trades": 164,
+          "pnl": 76890.0
+        },
+        "STOP": {
+          "trades": 258,
+          "pnl": -88610.0
+        }
+      }
+    },
+    "SPY-VWAP": {
+      "trades": 475,
+      "net_pnl": -6070.0,
+      "gross_pnl_before_fees": -6070.0,
+      "fees": 0.0,
+      "win_rate": 0.3705,
+      "avg_pnl": -12.78,
+      "avg_win": 572.39,
+      "avg_loss": -357.22,
+      "profit_factor": 0.943,
+      "max_drawdown_daily": -12510.0,
+      "days_traded": 247,
+      "positive_days": 99,
+      "by_exit_reason": {
+        "TARGET": {
+          "trades": 176,
+          "pnl": 100740.0
+        },
+        "STOP": {
+          "trades": 299,
+          "pnl": -106810.0
+        }
+      }
+    }
+  },
+  "rejects_by_reason": {
+    "NO_QUOTE": 25
+  },
+  "option_bars_fetched": 4,
+  "option_bars_missing_offline": 0
+}

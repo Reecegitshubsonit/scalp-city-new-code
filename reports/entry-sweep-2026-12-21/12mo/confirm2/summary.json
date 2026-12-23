@@ -1,0 +1,266 @@
+{
+  "total": {
+    "trades": 2660,
+    "net_pnl": -88825.0,
+    "gross_pnl_before_fees": -88825.0,
+    "fees": 0.0,
+    "win_rate": 0.3726,
+    "avg_pnl": -33.39,
+    "avg_win": 540.77,
+    "avg_loss": -374.31,
+    "profit_factor": 0.858,
+    "max_drawdown_daily": -100020.0,
+    "days_traded": 248,
+    "positive_days": 109,
+    "by_exit_reason": {
+      "STOP": {
+        "trades": 1670,
+        "pnl": -623666.0
+      },
+      "TIME": {
+        "trades": 4,
+        "pnl": -195.0
+      },
+      "TARGET": {
+        "trades": 986,
+        "pnl": 535036.0
+      }
+    }
+  },
+  "unclosed_trades": 0,
+  "by_bot": {
+    "IWM-EMA50": {
+      "trades": 109,
+      "net_pnl": 113.0,
+      "gross_pnl_before_fees": 113.0,
+      "fees": 0.0,
+      "win_rate": 0.3853,
+      "avg_pnl": 1.04,
+      "avg_win": 292.86,
+      "avg_loss": -181.9,
+      "profit_factor": 1.009,
+      "max_drawdown_daily": -1655.0,
+      "days_traded": 248,
+      "positive_days": 39,
+      "by_exit_reason": {
+        "TARGET": {
+          "trades": 40,
+          "pnl": 11986.0
+        },
+        "TIME": {
+          "trades": 1,
+          "pnl": 44.0
+        },
+        "STOP": {
+          "trades": 68,
+          "pnl": -11917.0
+        }
+      }
+    },
+    "IWM-RANGE": {
+      "trades": 376,
+      "net_pnl": -18100.0,
+      "gross_pnl_before_fees": -18100.0,
+      "fees": 0.0,
+      "win_rate": 0.3697,
+      "avg_pnl": -48.14,
+      "avg_win": 291.73,
+      "avg_loss": -247.47,
+      "profit_factor": 0.691,
+      "max_drawdown_daily": -20320.0,
+      "days_traded": 248,
+      "positive_days": 102,
+      "by_exit_reason": {
+        "STOP": {
+          "trades": 238,
+          "pnl": -58640.0
+        },
+        "TARGET": {
+          "trades": 138,
+          "pnl": 40540.0
+        }
+      }
+    },
+    "IWM-VWAP": {
+      "trades": 425,
+      "net_pnl": -19630.0,
+      "gross_pnl_before_fees": -19630.0,
+      "fees": 0.0,
+      "win_rate": 0.3647,
+      "avg_pnl": -46.19,
+      "avg_win": 296.0,
+      "avg_loss": -242.63,
+      "profit_factor": 0.7,
+      "max_drawdown_daily": -21470.0,
+      "days_traded": 248,
+      "positive_days": 86,
+      "by_exit_reason": {
+        "TARGET": {
+          "trades": 155,
+          "pnl": 45710.0
+        },
+        "STOP": {
+          "trades": 270,
+          "pnl": -65340.0
+        }
+      }
+    },
+    "QQQ-EMA50": {
+      "trades": 92,
+      "net_pnl": -5588.0,
+      "gross_pnl_before_fees": -5588.0,
+      "fees": 0.0,
+      "win_rate": 0.3478,
+      "avg_pnl": -60.74,
+      "avg_win": 676.09,
+      "avg_loss": -453.72,
+      "profit_factor": 0.795,
+      "max_drawdown_daily": -9312.0,
+      "days_traded": 248,
+      "positive_days": 28,
+      "by_exit_reason": {
+        "STOP": {
+          "trades": 59,
+          "pnl": -26831.0
+        },
+        "TIME": {
+          "trades": 2,
+          "pnl": -287.0
+        },
+        "TARGET": {
+          "trades": 31,
+          "pnl": 21530.0
+        }
+      }
+    },
+    "QQQ-RANGE": {
+      "trades": 379,
+      "net_pnl": -13370.0,
+      "gross_pnl_before_fees": -13370.0,
+      "fees": 0.0,
+      "win_rate": 0.3931,
+      "avg_pnl": -35.28,
+      "avg_win": 783.49,
+      "avg_loss": -565.7,
+      "profit_factor": 0.897,
+      "max_drawdown_daily": -22890.0,
+      "days_traded": 248,
+      "positive_days": 111,
+      "by_exit_reason": {
+        "STOP": {
+          "trades": 230,
+          "pnl": -130110.0
+        },
+        "TARGET": {
+          "trades": 149,
+          "pnl": 116740.0
+        }
+      }
+    },
+    "QQQ-VWAP": {
+      "trades": 349,
+      "net_pnl": -680.0,
+      "gross_pnl_before_fees": -680.0,
+      "fees": 0.0,
+      "win_rate": 0.3983,
+      "avg_pnl": -1.95,
+      "avg_win": 807.91,
+      "avg_loss": -538.0,
+      "profit_factor": 0.994,
+      "max_drawdown_daily": -13450.0,
+      "days_traded": 248,
+      "positive_days": 98,
+      "by_exit_reason": {
+        "STOP": {
+          "trades": 210,
+          "pnl": -112760.0
+        },
+        "TARGET": {
+          "trades": 139,
+          "pnl": 112080.0
+        }
+      }
+    },
+    "SPY-EMA50": {
+      "trades": 104,
+      "net_pnl": -3310.0,
+      "gross_pnl_before_fees": -3310.0,
+      "fees": 0.0,
+      "win_rate": 0.3269,
+      "avg_pnl": -31.83,
+      "avg_win": 508.76,
+      "avg_loss": -294.4,
+      "profit_factor": 0.839,
+      "max_drawdown_daily": -4690.0,
+      "days_traded": 248,
+      "positive_days": 33,
+      "by_exit_reason": {
+        "TARGET": {
+          "trades": 33,
+          "pnl": 17250.0
+        },
+        "STOP": {
+          "trades": 70,
+          "pnl": -20608.0
+        },
+        "TIME": {
+          "trades": 1,
+          "pnl": 48.0
+        }
+      }
+    },
+    "SPY-RANGE": {
+      "trades": 413,
+      "net_pnl": -10650.0,
+      "gross_pnl_before_fees": -10650.0,
+      "fees": 0.0,
+      "win_rate": 0.3632,
+      "avg_pnl": -25.79,
+      "avg_win": 562.87,
+      "avg_loss": -361.52,
+      "profit_factor": 0.888,
+      "max_drawdown_daily": -13600.0,
+      "days_traded": 248,
+      "positive_days": 114,
+      "by_exit_reason": {
+        "STOP": {
+          "trades": 263,
+          "pnl": -95080.0
+        },
+        "TARGET": {
+          "trades": 150,
+          "pnl": 84430.0
+        }
+      }
+    },
+    "SPY-VWAP": {
+      "trades": 413,
+      "net_pnl": -17610.0,
+      "gross_pnl_before_fees": -17610.0,
+      "fees": 0.0,
+      "win_rate": 0.3656,
+      "avg_pnl": -42.64,
+      "avg_win": 561.39,
+      "avg_loss": -390.76,
+      "profit_factor": 0.828,
+      "max_drawdown_daily": -19810.0,
+      "days_traded": 248,
+      "positive_days": 97,
+      "by_exit_reason": {
+        "TARGET": {
+          "trades": 151,
+          "pnl": 84770.0
+        },
+        "STOP": {
+          "trades": 262,
+          "pnl": -102380.0
+        }
+      }
+    }
+  },
+  "rejects_by_reason": {
+    "NO_QUOTE": 313
+  },
+  "option_bars_fetched": 0,
+  "option_bars_missing_offline": 208
+}
