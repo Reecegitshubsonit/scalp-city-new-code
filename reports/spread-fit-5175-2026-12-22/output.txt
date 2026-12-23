@@ -1,0 +1,23 @@
+contracts the live engine filled: 253
+quotes kept 441,627  dropped 8,543  days 37
+
+ticker  scope                   n  median full  mean full     p75  -> half_spread
+SPY     all               150,385       0.0200     0.0223  0.0200          0.0100
+SPY     window             36,305       0.0200     0.0250  0.0300          0.0100
+SPY     traded             17,557       0.0200     0.0198  0.0200          0.0100
+SPY     traded_window       5,898       0.0200     0.0204  0.0200          0.0100
+QQQ     all               149,749       0.0300     0.0328  0.0400          0.0150
+QQQ     window             36,065       0.0400     0.0446  0.0500          0.0200
+QQQ     traded             14,408       0.0300     0.0319  0.0400          0.0150
+QQQ     traded_window       5,367       0.0300     0.0391  0.0400          0.0150
+IWM     all               141,493       0.0200     0.0212  0.0200          0.0100
+IWM     window             35,427       0.0200     0.0241  0.0300          0.0100
+IWM     traded             26,130       0.0200     0.0199  0.0200          0.0100
+IWM     traded_window       7,959       0.0200     0.0213  0.0200          0.0100
+
+ticker   live half_spread  fitted (traded_window)   ratio
+SPY                0.0050                  0.0100    2.00x
+QQQ                0.0100                  0.0150    1.50x
+IWM                0.0100                  0.0100    1.00x
+
+recommended Settings.half_spread = {"SPY": 0.01, "QQQ": 0.015, "IWM": 0.01}

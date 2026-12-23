@@ -1,0 +1,713 @@
+[
+ {
+  "variant": "baseline",
+  "trades": 347,
+  "trade_change": 0,
+  "net": 8939,
+  "per_trade": 25.8,
+  "t": 0.66,
+  "win_pct": 42.1,
+  "avg_win": 741,
+  "wins": 146,
+  "avg_loss": -494,
+  "losses": 201,
+  "median_hold_min": 8,
+  "half1_per_trade": 6.8,
+  "half2_per_trade": 47.2,
+  "up_days_per_trade": 27.2,
+  "down_days_per_trade": 24.5,
+  "worst_trade": -1690,
+  "worst_day": -4900,
+  "best_day": 9607,
+  "losing_days": 18,
+  "by_reason": {
+   "STOP": {
+    "trades": 203,
+    "net": -99110
+   },
+   "TARGET": {
+    "trades": 143,
+    "net": 107993
+   },
+   "TIME": {
+    "trades": 1,
+    "net": 56
+   }
+  },
+  "by_bot": {
+   "IWM-EMA50": {
+    "trades": 11,
+    "net": -965,
+    "per_trade": -87.7
+   },
+   "IWM-RANGE": {
+    "trades": 48,
+    "net": 3790,
+    "per_trade": 79.0
+   },
+   "IWM-VWAP": {
+    "trades": 50,
+    "net": 3750,
+    "per_trade": 75.0
+   },
+   "QQQ-EMA50": {
+    "trades": 15,
+    "net": -916,
+    "per_trade": -61.1
+   },
+   "QQQ-RANGE": {
+    "trades": 45,
+    "net": 1080,
+    "per_trade": 24.0
+   },
+   "QQQ-VWAP": {
+    "trades": 53,
+    "net": 1880,
+    "per_trade": 35.5
+   },
+   "SPY-EMA50": {
+    "trades": 11,
+    "net": 0,
+    "per_trade": 0.0
+   },
+   "SPY-RANGE": {
+    "trades": 59,
+    "net": -1760,
+    "per_trade": -29.8
+   },
+   "SPY-VWAP": {
+    "trades": 55,
+    "net": 2080,
+    "per_trade": 37.8
+   }
+  },
+  "by_side": {
+   "CALL": {
+    "trades": 173,
+    "per_trade": -11.4
+   },
+   "PUT": {
+    "trades": 174,
+    "per_trade": 62.7
+   }
+  },
+  "exit_counts": {
+   "no_delta": 0,
+   "target": 0,
+   "stop": 0,
+   "time": 0,
+   "tgt_wick_only": 0,
+   "stop_wick_only": 0,
+   "tgt_by_optbid": 0
+  },
+  "blocked": {
+   "NO_QUOTE": 146
+  },
+  "unpriced_open": 4,
+  "unpriced_contracts": 37
+ },
+ {
+  "variant": "rest_tgt",
+  "trades": 353,
+  "trade_change": 6,
+  "net": 9237,
+  "per_trade": 26.2,
+  "t": 0.79,
+  "win_pct": 47.6,
+  "avg_win": 579,
+  "wins": 168,
+  "avg_loss": -476,
+  "losses": 185,
+  "median_hold_min": 7,
+  "half1_per_trade": -14.2,
+  "half2_per_trade": 71.7,
+  "up_days_per_trade": 19.0,
+  "down_days_per_trade": 32.4,
+  "worst_trade": -1680,
+  "worst_day": -3820,
+  "best_day": 7439,
+  "losing_days": 18,
+  "by_reason": {
+   "STOP": {
+    "trades": 187,
+    "net": -87946
+   },
+   "TARGET": {
+    "trades": 165,
+    "net": 97127
+   },
+   "TIME": {
+    "trades": 1,
+    "net": 56
+   }
+  },
+  "by_bot": {
+   "IWM-EMA50": {
+    "trades": 11,
+    "net": -709,
+    "per_trade": -64.5
+   },
+   "IWM-RANGE": {
+    "trades": 48,
+    "net": 2870,
+    "per_trade": 59.8
+   },
+   "IWM-VWAP": {
+    "trades": 51,
+    "net": 2150,
+    "per_trade": 42.2
+   },
+   "QQQ-EMA50": {
+    "trades": 15,
+    "net": -1561,
+    "per_trade": -104.1
+   },
+   "QQQ-RANGE": {
+    "trades": 46,
+    "net": 4560,
+    "per_trade": 99.1
+   },
+   "QQQ-VWAP": {
+    "trades": 56,
+    "net": 4200,
+    "per_trade": 75.0
+   },
+   "SPY-EMA50": {
+    "trades": 11,
+    "net": -403,
+    "per_trade": -36.6
+   },
+   "SPY-RANGE": {
+    "trades": 59,
+    "net": -3490,
+    "per_trade": -59.2
+   },
+   "SPY-VWAP": {
+    "trades": 56,
+    "net": 1620,
+    "per_trade": 28.9
+   }
+  },
+  "by_side": {
+   "CALL": {
+    "trades": 175,
+    "per_trade": -8.8
+   },
+   "PUT": {
+    "trades": 178,
+    "per_trade": 60.5
+   }
+  },
+  "exit_counts": {
+   "no_delta": 0,
+   "target": 165,
+   "stop": 187,
+   "time": 1,
+   "tgt_wick_only": 83,
+   "stop_wick_only": 0,
+   "tgt_by_optbid": 0,
+   "fill_filled_TARGET": 165,
+   "fill_vs_bid": -12.96
+  },
+  "blocked": {
+   "NO_QUOTE": 149
+  },
+  "unpriced_open": 4,
+  "unpriced_contracts": 35,
+  "vs_baseline_paired": {
+   "paired_trades": 346,
+   "base_only": 1,
+   "variant_only": 7,
+   "mean_diff_per_trade": -3.6,
+   "net_diff": -1242,
+   "t_paired": -0.18,
+   "better": 53,
+   "worse": 100,
+   "same": 193
+  }
+ },
+ {
+  "variant": "rest_both",
+  "trades": 374,
+  "trade_change": 27,
+  "net": 14093,
+  "per_trade": 37.7,
+  "t": 1.38,
+  "win_pct": 40.1,
+  "avg_win": 597,
+  "wins": 150,
+  "avg_loss": -337,
+  "losses": 224,
+  "median_hold_min": 6,
+  "half1_per_trade": -26.0,
+  "half2_per_trade": 111.7,
+  "up_days_per_trade": 39.4,
+  "down_days_per_trade": 36.2,
+  "worst_trade": -880,
+  "worst_day": -3990,
+  "best_day": 7469,
+  "losing_days": 15,
+  "by_reason": {
+   "STOP": {
+    "trades": 225,
+    "net": -75200
+   },
+   "TARGET": {
+    "trades": 148,
+    "net": 89237
+   },
+   "TIME": {
+    "trades": 1,
+    "net": 56
+   }
+  },
+  "by_bot": {
+   "IWM-EMA50": {
+    "trades": 11,
+    "net": 111,
+    "per_trade": 10.1
+   },
+   "IWM-RANGE": {
+    "trades": 54,
+    "net": 1360,
+    "per_trade": 25.2
+   },
+   "IWM-VWAP": {
+    "trades": 54,
+    "net": 1760,
+    "per_trade": 32.6
+   },
+   "QQQ-EMA50": {
+    "trades": 16,
+    "net": -232,
+    "per_trade": -14.5
+   },
+   "QQQ-RANGE": {
+    "trades": 46,
+    "net": 6050,
+    "per_trade": 131.5
+   },
+   "QQQ-VWAP": {
+    "trades": 58,
+    "net": 6200,
+    "per_trade": 106.9
+   },
+   "SPY-EMA50": {
+    "trades": 13,
+    "net": 994,
+    "per_trade": 76.5
+   },
+   "SPY-RANGE": {
+    "trades": 62,
+    "net": -1710,
+    "per_trade": -27.6
+   },
+   "SPY-VWAP": {
+    "trades": 60,
+    "net": -440,
+    "per_trade": -7.3
+   }
+  },
+  "by_side": {
+   "CALL": {
+    "trades": 180,
+    "per_trade": 5.9
+   },
+   "PUT": {
+    "trades": 194,
+    "per_trade": 67.2
+   }
+  },
+  "exit_counts": {
+   "no_delta": 0,
+   "target": 148,
+   "stop": 225,
+   "time": 1,
+   "tgt_wick_only": 71,
+   "stop_wick_only": 114,
+   "tgt_by_optbid": 0,
+   "fill_filled_STOP": 225,
+   "fill_vs_bid": -8.95,
+   "fill_filled_TARGET": 148
+  },
+  "blocked": {
+   "NO_QUOTE": 156
+  },
+  "unpriced_open": 2,
+  "unpriced_contracts": 36,
+  "vs_baseline_paired": {
+   "paired_trades": 346,
+   "base_only": 1,
+   "variant_only": 28,
+   "mean_diff_per_trade": 6.3,
+   "net_diff": 2168,
+   "t_paired": 0.22,
+   "better": 186,
+   "worse": 147,
+   "same": 13
+  }
+ },
+ {
+  "variant": "rest_both_slip",
+  "trades": 374,
+  "trade_change": 27,
+  "net": 11749,
+  "per_trade": 31.4,
+  "t": 1.14,
+  "win_pct": 40.1,
+  "avg_win": 597,
+  "wins": 150,
+  "avg_loss": -348,
+  "losses": 224,
+  "median_hold_min": 6,
+  "half1_per_trade": -32.9,
+  "half2_per_trade": 106.1,
+  "up_days_per_trade": 33.6,
+  "down_days_per_trade": 29.5,
+  "worst_trade": -900,
+  "worst_day": -4140,
+  "best_day": 7439,
+  "losing_days": 15,
+  "by_reason": {
+   "STOP": {
+    "trades": 225,
+    "net": -77544
+   },
+   "TARGET": {
+    "trades": 148,
+    "net": 89237
+   },
+   "TIME": {
+    "trades": 1,
+    "net": 56
+   }
+  },
+  "by_bot": {
+   "IWM-EMA50": {
+    "trades": 11,
+    "net": 89,
+    "per_trade": 8.1
+   },
+   "IWM-RANGE": {
+    "trades": 54,
+    "net": 1080,
+    "per_trade": 20.0
+   },
+   "IWM-VWAP": {
+    "trades": 54,
+    "net": 1430,
+    "per_trade": 26.5
+   },
+   "QQQ-EMA50": {
+    "trades": 16,
+    "net": -309,
+    "per_trade": -19.3
+   },
+   "QQQ-RANGE": {
+    "trades": 46,
+    "net": 5660,
+    "per_trade": 123.0
+   },
+   "QQQ-VWAP": {
+    "trades": 58,
+    "net": 5710,
+    "per_trade": 98.4
+   },
+   "SPY-EMA50": {
+    "trades": 13,
+    "net": 959,
+    "per_trade": 73.8
+   },
+   "SPY-RANGE": {
+    "trades": 62,
+    "net": -2060,
+    "per_trade": -33.2
+   },
+   "SPY-VWAP": {
+    "trades": 60,
+    "net": -810,
+    "per_trade": -13.5
+   }
+  },
+  "by_side": {
+   "CALL": {
+    "trades": 180,
+    "per_trade": -0.1
+   },
+   "PUT": {
+    "trades": 194,
+    "per_trade": 60.7
+   }
+  },
+  "exit_counts": {
+   "no_delta": 0,
+   "target": 148,
+   "stop": 225,
+   "time": 1,
+   "tgt_wick_only": 71,
+   "stop_wick_only": 114,
+   "tgt_by_optbid": 0,
+   "fill_filled_STOP": 225,
+   "fill_vs_bid": -11.54,
+   "fill_filled_TARGET": 148
+  },
+  "blocked": {
+   "NO_QUOTE": 156
+  },
+  "unpriced_open": 2,
+  "unpriced_contracts": 36,
+  "vs_baseline_paired": {
+   "paired_trades": 346,
+   "base_only": 1,
+   "variant_only": 28,
+   "mean_diff_per_trade": -0.1,
+   "net_diff": -32,
+   "t_paired": -0.0,
+   "better": 184,
+   "worse": 152,
+   "same": 10
+  }
+ },
+ {
+  "variant": "rest_both_slip_optbid",
+  "trades": 373,
+  "trade_change": 26,
+  "net": 13379,
+  "per_trade": 35.9,
+  "t": 1.28,
+  "win_pct": 40.2,
+  "avg_win": 607,
+  "wins": 150,
+  "avg_loss": -349,
+  "losses": 223,
+  "median_hold_min": 5,
+  "half1_per_trade": -28.4,
+  "half2_per_trade": 111.0,
+  "up_days_per_trade": 37.0,
+  "down_days_per_trade": 34.9,
+  "worst_trade": -900,
+  "worst_day": -4140,
+  "best_day": 7439,
+  "losing_days": 15,
+  "by_reason": {
+   "STOP": {
+    "trades": 224,
+    "net": -77424
+   },
+   "TARGET": {
+    "trades": 148,
+    "net": 90747
+   },
+   "TIME": {
+    "trades": 1,
+    "net": 56
+   }
+  },
+  "by_bot": {
+   "IWM-EMA50": {
+    "trades": 11,
+    "net": 89,
+    "per_trade": 8.1
+   },
+   "IWM-RANGE": {
+    "trades": 54,
+    "net": 1570,
+    "per_trade": 29.1
+   },
+   "IWM-VWAP": {
+    "trades": 54,
+    "net": 1940,
+    "per_trade": 35.9
+   },
+   "QQQ-EMA50": {
+    "trades": 16,
+    "net": -309,
+    "per_trade": -19.3
+   },
+   "QQQ-RANGE": {
+    "trades": 46,
+    "net": 5690,
+    "per_trade": 123.7
+   },
+   "QQQ-VWAP": {
+    "trades": 58,
+    "net": 6800,
+    "per_trade": 117.2
+   },
+   "SPY-EMA50": {
+    "trades": 13,
+    "net": 959,
+    "per_trade": 73.8
+   },
+   "SPY-RANGE": {
+    "trades": 61,
+    "net": -2550,
+    "per_trade": -41.8
+   },
+   "SPY-VWAP": {
+    "trades": 60,
+    "net": -810,
+    "per_trade": -13.5
+   }
+  },
+  "by_side": {
+   "CALL": {
+    "trades": 180,
+    "per_trade": 5.1
+   },
+   "PUT": {
+    "trades": 193,
+    "per_trade": 64.5
+   }
+  },
+  "exit_counts": {
+   "no_delta": 0,
+   "target": 148,
+   "stop": 224,
+   "time": 1,
+   "tgt_wick_only": 51,
+   "stop_wick_only": 113,
+   "tgt_by_optbid": 43,
+   "fill_filled_STOP": 224,
+   "fill_vs_bid": -8.41,
+   "fill_filled_TARGET": 148
+  },
+  "blocked": {
+   "NO_QUOTE": 156
+  },
+  "unpriced_open": 2,
+  "unpriced_contracts": 34,
+  "vs_baseline_paired": {
+   "paired_trades": 345,
+   "base_only": 2,
+   "variant_only": 28,
+   "mean_diff_per_trade": 6.7,
+   "net_diff": 2298,
+   "t_paired": 0.23,
+   "better": 184,
+   "worse": 151,
+   "same": 10
+  }
+ },
+ {
+  "variant": "rest_both_optbid",
+  "trades": 373,
+  "trade_change": 26,
+  "net": 15723,
+  "per_trade": 42.2,
+  "t": 1.52,
+  "win_pct": 40.2,
+  "avg_win": 607,
+  "wins": 150,
+  "avg_loss": -338,
+  "losses": 223,
+  "median_hold_min": 5,
+  "half1_per_trade": -21.5,
+  "half2_per_trade": 116.6,
+  "up_days_per_trade": 42.8,
+  "down_days_per_trade": 41.6,
+  "worst_trade": -880,
+  "worst_day": -3990,
+  "best_day": 7469,
+  "losing_days": 15,
+  "by_reason": {
+   "STOP": {
+    "trades": 224,
+    "net": -75080
+   },
+   "TARGET": {
+    "trades": 148,
+    "net": 90747
+   },
+   "TIME": {
+    "trades": 1,
+    "net": 56
+   }
+  },
+  "by_bot": {
+   "IWM-EMA50": {
+    "trades": 11,
+    "net": 111,
+    "per_trade": 10.1
+   },
+   "IWM-RANGE": {
+    "trades": 54,
+    "net": 1850,
+    "per_trade": 34.3
+   },
+   "IWM-VWAP": {
+    "trades": 54,
+    "net": 2270,
+    "per_trade": 42.0
+   },
+   "QQQ-EMA50": {
+    "trades": 16,
+    "net": -232,
+    "per_trade": -14.5
+   },
+   "QQQ-RANGE": {
+    "trades": 46,
+    "net": 6080,
+    "per_trade": 132.2
+   },
+   "QQQ-VWAP": {
+    "trades": 58,
+    "net": 7290,
+    "per_trade": 125.7
+   },
+   "SPY-EMA50": {
+    "trades": 13,
+    "net": 994,
+    "per_trade": 76.5
+   },
+   "SPY-RANGE": {
+    "trades": 61,
+    "net": -2200,
+    "per_trade": -36.1
+   },
+   "SPY-VWAP": {
+    "trades": 60,
+    "net": -440,
+    "per_trade": -7.3
+   }
+  },
+  "by_side": {
+   "CALL": {
+    "trades": 180,
+    "per_trade": 11.1
+   },
+   "PUT": {
+    "trades": 193,
+    "per_trade": 71.1
+   }
+  },
+  "exit_counts": {
+   "no_delta": 0,
+   "target": 148,
+   "stop": 224,
+   "time": 1,
+   "tgt_wick_only": 51,
+   "stop_wick_only": 113,
+   "tgt_by_optbid": 43,
+   "fill_filled_STOP": 224,
+   "fill_vs_bid": -5.82,
+   "fill_filled_TARGET": 148
+  },
+  "blocked": {
+   "NO_QUOTE": 156
+  },
+  "unpriced_open": 2,
+  "unpriced_contracts": 34,
+  "vs_baseline_paired": {
+   "paired_trades": 345,
+   "base_only": 2,
+   "variant_only": 28,
+   "mean_diff_per_trade": 13.0,
+   "net_diff": 4498,
+   "t_paired": 0.45,
+   "better": 186,
+   "worse": 146,
+   "same": 13
+  }
+ }
+]

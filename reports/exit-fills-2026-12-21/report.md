@@ -39,18 +39,18 @@ halves were right** — the ceiling came in at +12.7 and the delay did not just 
 
 ## The arithmetic checks out
 
-Measured average full spread at exit, over 334 exits: **0.0269**. Half of that is 0.0135, and on 10 contracts
+Measured average full spread at exit, over the 334 exits of `exit_mid_ideal`: **0.0269** (0.0271 over the 341 of `exit_mid_1bar`). Half of that is 0.0135, and on 10 contracts
 that is **$13.50 per trade**. The `exit_mid_ideal` result is +12.7. The ceiling is exactly one half-spread,
 as it must be, which is a useful confirmation that the run is doing what it claims.
 
 Fill rates for the worked orders, which is where the loss comes from:
 
-| leg | limits posted | taken at mid | missed | hit rate |
-|---|---:|---:|---:|---:|
-| exit | 334 | 149 | 185 | **45%** |
-| entry | 345 | 156 | 189 | **45%** |
+| leg | limits posted | taken at mid | missed | no next quote | hit rate |
+|---|---:|---:|---:|---:|---:|
+| exit | 341 | 149 | 185 | 7 | **43.7%** |
+| entry | 347 | 156 | 189 | 2 | **44.9%** |
 
-A 45% hit rate is not a coin flip in your favour — it is adverse selection. The 55% that miss are the trades
+A 44% hit rate is not a coin flip in your favour — it is adverse selection. The 55% that miss are the trades
 where the price moved against you, which is the whole reason the limit was not taken.
 
 `exit_mid_1bar` is worse than baseline in all three thirds of the sample (-26.8 / -135.6 / +36.6 against
@@ -73,3 +73,13 @@ What is left is not a rule change at all: the prize can only be reached by payin
 — tighter-spread contracts, a better venue, or not trading the widest moments — none of which this data can test.
 With the five exit experiments now closed (wick target, give-back, resting premium, resting stop, worked orders),
 nothing in the exit path beat the rule already running.
+
+
+---
+
+## Corrected and re-verified 2026-12-22
+
+The fill-rate table above originally read "334 limits posted" for the exit leg and "345" for the entry leg.
+Those were the `exit_mid_ideal` exit count and a miscount; the correct figures from `summary.json` are **341 and
+347**, giving hit rates of 43.7% and 44.9% rather than 45%. The taken and missed counts were right, every P&L
+figure was right, and nothing in the conclusion moves. See `reports/verification-2026-12-22/report.md`.
