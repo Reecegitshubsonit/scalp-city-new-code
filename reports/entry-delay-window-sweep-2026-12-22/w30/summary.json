@@ -1,0 +1,235 @@
+[
+ {
+  "variant": "baseline",
+  "trades": 473,
+  "trade_change": 0,
+  "net": 17,
+  "per_trade": 0.0,
+  "t": 0.0,
+  "win_pct": 41.0,
+  "avg_win": 656,
+  "wins": 194,
+  "avg_loss": -456,
+  "losses": 279,
+  "half1_per_trade": -17.8,
+  "half2_per_trade": 20.8,
+  "up_days_per_trade": -19.8,
+  "up_trades": 258,
+  "down_days_per_trade": 23.8,
+  "down_trades": 215,
+  "worst_trade": -1690,
+  "worst_day": -4390,
+  "best_day": 9607,
+  "losing_days": 23,
+  "by_reason": {
+   "STOP": {
+    "trades": 281,
+    "net": -126921
+   },
+   "TARGET": {
+    "trades": 191,
+    "net": 126906
+   },
+   "TIME": {
+    "trades": 1,
+    "net": 32
+   }
+  },
+  "by_side": {
+   "CALL": {
+    "trades": 233,
+    "per_trade": 4.7
+   },
+   "PUT": {
+    "trades": 240,
+    "per_trade": -4.5
+   }
+  },
+  "confirm_counts": {
+   "signals": 0,
+   "confirmed": 0,
+   "failed": 0,
+   "out_of_window": 0
+  },
+  "blocked": {
+   "NO_QUOTE": 1746
+  },
+  "unpriced_open": 8,
+  "unpriced_contracts": 136
+ },
+ {
+  "variant": "delay_1bar",
+  "trades": 454,
+  "trade_change": -19,
+  "net": 7483,
+  "per_trade": 16.5,
+  "t": 0.56,
+  "win_pct": 41.9,
+  "avg_win": 627,
+  "wins": 190,
+  "avg_loss": -423,
+  "losses": 264,
+  "half1_per_trade": -10.1,
+  "half2_per_trade": 47.1,
+  "up_days_per_trade": -7.0,
+  "up_trades": 252,
+  "down_days_per_trade": 45.7,
+  "down_trades": 202,
+  "worst_trade": -1740,
+  "worst_day": -4070,
+  "best_day": 5586,
+  "losing_days": 20,
+  "by_reason": {
+   "STOP": {
+    "trades": 264,
+    "net": -111211
+   },
+   "TARGET": {
+    "trades": 189,
+    "net": 118662
+   },
+   "TIME": {
+    "trades": 1,
+    "net": 32
+   }
+  },
+  "by_side": {
+   "CALL": {
+    "trades": 224,
+    "per_trade": 1.5
+   },
+   "PUT": {
+    "trades": 230,
+    "per_trade": 31.0
+   }
+  },
+  "confirm_counts": {
+   "signals": 535,
+   "confirmed": 532,
+   "failed": 0,
+   "out_of_window": 3
+  },
+  "blocked": {
+   "NO_QUOTE": 2223
+  },
+  "unpriced_open": 12,
+  "unpriced_contracts": 150
+ },
+ {
+  "variant": "delay_2bar",
+  "trades": 437,
+  "trade_change": -36,
+  "net": 9286,
+  "per_trade": 21.2,
+  "t": 0.67,
+  "win_pct": 42.8,
+  "avg_win": 645,
+  "wins": 187,
+  "avg_loss": -445,
+  "losses": 250,
+  "half1_per_trade": -6.1,
+  "half2_per_trade": 53.3,
+  "up_days_per_trade": 26.6,
+  "up_trades": 238,
+  "down_days_per_trade": 14.8,
+  "down_trades": 199,
+  "worst_trade": -1670,
+  "worst_day": -5584,
+  "best_day": 7420,
+  "losing_days": 20,
+  "by_reason": {
+   "STOP": {
+    "trades": 249,
+    "net": -111156
+   },
+   "TARGET": {
+    "trades": 187,
+    "net": 120410
+   },
+   "TIME": {
+    "trades": 1,
+    "net": 32
+   }
+  },
+  "by_side": {
+   "CALL": {
+    "trades": 222,
+    "per_trade": 26.8
+   },
+   "PUT": {
+    "trades": 215,
+    "per_trade": 15.6
+   }
+  },
+  "confirm_counts": {
+   "signals": 508,
+   "confirmed": 503,
+   "failed": 0,
+   "out_of_window": 5
+  },
+  "blocked": {
+   "NO_QUOTE": 2797,
+   "BAD_QUOTE": 1
+  },
+  "unpriced_open": 12,
+  "unpriced_contracts": 139
+ },
+ {
+  "variant": "delay_3bar",
+  "trades": 422,
+  "trade_change": -51,
+  "net": -3734,
+  "per_trade": -8.8,
+  "t": -0.29,
+  "win_pct": 40.8,
+  "avg_win": 609,
+  "wins": 172,
+  "avg_loss": -434,
+  "losses": 250,
+  "half1_per_trade": -24.2,
+  "half2_per_trade": 9.3,
+  "up_days_per_trade": -4.4,
+  "up_trades": 232,
+  "down_days_per_trade": -14.3,
+  "down_trades": 190,
+  "worst_trade": -1500,
+  "worst_day": -6044,
+  "best_day": 4166,
+  "losing_days": 20,
+  "by_reason": {
+   "STOP": {
+    "trades": 249,
+    "net": -108141
+   },
+   "TARGET": {
+    "trades": 172,
+    "net": 104423
+   },
+   "TIME": {
+    "trades": 1,
+    "net": -16
+   }
+  },
+  "by_side": {
+   "CALL": {
+    "trades": 210,
+    "per_trade": -5.3
+   },
+   "PUT": {
+    "trades": 212,
+    "per_trade": -12.4
+   }
+  },
+  "confirm_counts": {
+   "signals": 499,
+   "confirmed": 491,
+   "failed": 0,
+   "out_of_window": 8
+  },
+  "blocked": {
+   "NO_QUOTE": 2751
+  },
+  "unpriced_open": 10,
+  "unpriced_contracts": 143
+ }
+]
