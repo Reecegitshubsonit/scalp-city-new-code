@@ -90,8 +90,11 @@ def main():
                     engine.on_bar(bar)
                 for bot in engine.bots:
                     if bot.position is not None and bot.position.contract:
-                        if client.option_quote(bot.position.contract):
-                            quote_wall[bot.bot_id] = now
+                        try:
+                            if client.option_quote(bot.position.contract):
+                                quote_wall[bot.bot_id] = now
+                        except Exception:   # a freshness probe must not abort the poll before check_stale runs;
+                            pass            # a quote it cannot fetch simply leaves the wall clock where it was
             engine.check_stale(now, feed.last_bar_wall, quote_wall)
         except Exception:   # one bad poll must not kill the run; the traceback is printed and the loop continues
             import traceback

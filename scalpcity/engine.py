@@ -1,4 +1,5 @@
 import threading
+import traceback
 from datetime import date
 
 from .bot import Bot, State
@@ -28,6 +29,7 @@ class Engine:
         self.stale: set[str] = set()
         self.halted = False
         self.day: date | None = None
+        self._sent = False   # True once the intent being executed has reached the broker (read by on_bar's guard)
         # Live: the bar loop, the stale checks and the pause endpoint all touch the engine from different threads.
         self.lock = threading.RLock()
 
@@ -113,7 +115,18 @@ class Engine:
                             ev.update(held)
                 self._write(bar.end, bot, out.events)
                 for intent in out.intents:
-                    self._execute(bot, intent, bar, ind)
+                    self._sent = False
+                    try:
+                        self._execute(bot, intent, bar, ind)
+                    except Exception:
+                        # The bot has already set pending ("entry"/"exit") and will neither manage nor exit until it
+                        # clears, so a fault before the order reaches the broker must release it and retry next bar.
+                        # Once the order has gone out the position is real: re-raise instead, because retrying would
+                        # buy or sell the same contracts twice.
+                        if self._sent:
+                            raise
+                        traceback.print_exc()
+                        self._write(bar.end, bot, bot.on_order_failed(intent.kind, "ORDER_ERROR"))
 
     def _held(self, bot: Bot, bar: Bar) -> dict:
         """Open position fields for the bar's tick, so the view can show side, stop/target progress and open P&L. Empty when flat."""
@@ -139,7 +152,10 @@ class Engine:
             contract = occ_symbol(intent.ticker, expiry, intent.right, atm_strike(bar.close))
         else:
             contract = intent.contract
-        quote = self.quotes.get(contract, bar.end)
+        try:
+            quote = self.quotes.get(contract, bar.end)
+        except Exception:   # a QuoteSource that breaks its Quote | None contract is still just "no quote"
+            quote = None
         inputs = ind.as_dict()
         if intent.kind == "BUY_OPEN":
             ok, why = self.risk.check(intent, quote, self.stale, self.halted)
@@ -159,13 +175,16 @@ class Engine:
                 self._write(bar.end, bot, bot.on_order_failed("BUY_OPEN", why))
                 return
         elif quote is None:
+            cause = getattr(self.quotes, "last_error", None)
             self._write(bar.end, bot, [{"kind": "order_rejected", "state": bot.state.value, "reason_code": "NO_QUOTE",
-                                        "reason_text": "no quote to exit; retrying next bar", "inputs": inputs, "charge_pct": None, "contract": contract}])
+                                        "reason_text": f"no quote to exit; retrying next bar{f' ({cause})' if cause else ''}",
+                                        "inputs": inputs, "charge_pct": None, "contract": contract, "quote_error": cause}])
             self._write(bar.end, bot, bot.on_order_failed("SELL_CLOSE", "NO_QUOTE"))
             return
         levels = {}
         if intent.kind == "BUY_OPEN" and bot.position is not None:   # so a restart rebuilds the same stop/target
             levels = {"stop_und": round(bot.position.stop_und, 4), "target_und": round(bot.position.target_und, 4)}
+        self._sent = True   # past this point an order exists at the broker: see the guard in on_bar
         self._write(bar.end, bot, [{"kind": "order_sent", "state": bot.state.value, "reason_code": intent.kind,
                                     "reason_text": f"{intent.kind} {intent.qty} {contract} bid/ask {quote.bid}/{quote.ask}",
                                     "inputs": inputs, "charge_pct": None, "contract": contract, "qty": intent.qty, **levels}])

@@ -60,10 +60,22 @@ class LiveQuoteSource:
     def __init__(self, client, now_fn=None, max_age_s: float = 30.0):
         self.client, self.max_age_s = client, max_age_s
         self.now_fn = now_fn or (lambda: datetime.now(ET))
+        self.last_error: str | None = None   # why the last get() returned None, for the engine's NO_QUOTE event
 
     def get(self, contract: str, ts: datetime):
-        """None (no trade) when Webull reports the quote as delayed or older than max_age_s: only live data is used."""
-        got = self.client.option_quote(contract)
+        """None (no trade) when Webull reports the quote as delayed or older than max_age_s: only live data is used.
+
+        A request failure is also no quote, never an exception. The QuoteSource protocol promises Quote | None, and
+        every replay source keeps that promise; raising here used to leave a bot that had already set pending="exit"
+        stuck in EXITING for the rest of the session, holding a position with no stop, target or flatten. The reason
+        is kept in last_error so the engine's NO_QUOTE event names the cause instead of failing silently.
+        """
+        self.last_error = None
+        try:
+            got = self.client.option_quote(contract)
+        except Exception as error:   # HTTP 429 after the client's own retries, a timeout, or an unreadable payload
+            self.last_error = f"{type(error).__name__}: {error}"
+            return None
         if not got:
             return None
         quote, delay_minutes = got
